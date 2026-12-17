@@ -21,15 +21,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: gradle
-      - name: Grant execute permission
-        run: chmod +x gradlew || true
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
       - name: Build and test
         run: gradle clean test shadowJar --no-daemon
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
           name: AETHERIUM-ECONOMY-AC-0.1.0
-          path: build/libs/*-all.jar
+          path: build/libs/*.jar
           if-no-files-found: error
           retention-days: 14
