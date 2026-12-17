@@ -6,7 +6,7 @@ Sistema económico modular para AETHERIUM MMORPG.
 - Java: 21
 - Moneda única: Aether Coins (AC)
 - Persistencia inicial: SQLite (diseñada para futura migración a MySQL)
-- Versión: 0.2.0
+- Versión: 0.3.0
 
 ## Estado de esta base
 
