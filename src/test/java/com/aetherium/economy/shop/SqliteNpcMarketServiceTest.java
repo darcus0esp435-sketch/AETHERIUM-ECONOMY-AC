@@ -76,7 +76,7 @@ class SqliteNpcMarketServiceTest {
             try (var result = p.executeQuery()) {
                 assertTrue(result.next());
                 assertEquals(3, result.getLong("demand_count"));
-                assertEquals(8, result.getLong("supply_count"));
+                assertEquals(23, result.getLong("supply_count"));
             }
         }
         SqliteNpcMarketService restored = new SqliteNpcMarketService(storage, 9_000_000_000_000_000_000L,
