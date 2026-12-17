@@ -9,6 +9,12 @@ commands:
     description: Consulta tu saldo de Aether Coins.
     usage: /saldo
     aliases: [balance, money]
+  pagar:
+    description: Envía Aether Coins a un jugador conectado.
+    usage: /pagar <jugador> <cantidad_AC>
+  historial:
+    description: Consulta tus últimos movimientos económicos.
+    usage: /historial
   economia:
     description: Administración del sistema económico.
     usage: /economia reload|info
