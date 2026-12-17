@@ -36,7 +36,7 @@ class SqliteNpcMarketServiceTest {
     }
 
     @Test void purchaseDebitsBuyerCreditsMerchantAndReservesStockAtomically() throws Exception {
-        var purchase = market.purchase(buyer, "constellation:merchant", "DIAMOND", 3, 0, 0);
+        var purchase = market.purchase(buyer, "constellation:merchant", "DIAMOND", 3);
         EconomyService economy = new EconomyService(storage, 9_000_000_000_000_000_000L);
         assertEquals(30, purchase.totalPriceAc());
         assertEquals(970, economy.getBalance(buyer));
@@ -51,7 +51,7 @@ class SqliteNpcMarketServiceTest {
             p.setString(1, buyer.toString()); p.executeUpdate();
         }
         assertThrows(IllegalStateException.class,
-                () -> market.purchase(buyer, "constellation:merchant", "DIAMOND", 12, 0, 0));
+                () -> market.purchase(buyer, "constellation:merchant", "DIAMOND", 12));
         EconomyService economy = new EconomyService(storage, 9_000_000_000_000_000_000L);
         assertEquals(10, economy.getBalance(buyer));
         assertEquals(0, economy.getBalance(seller));
@@ -60,7 +60,7 @@ class SqliteNpcMarketServiceTest {
     }
 
     @Test void deliveryCanOnlyBeMarkedByItsOwnerAndOnce() throws Exception {
-        var purchase = market.purchase(buyer, "constellation:merchant", "DIAMOND", 1, 0, 0);
+        var purchase = market.purchase(buyer, "constellation:merchant", "DIAMOND", 1);
         assertThrows(IllegalStateException.class, () -> market.markDelivered(seller, purchase.deliveryId()));
         market.markDelivered(buyer, purchase.deliveryId());
         assertTrue(market.pendingDeliveries(buyer).isEmpty());
