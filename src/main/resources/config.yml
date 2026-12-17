@@ -1,4 +1,4 @@
-# AETHERIUM ECONOMY 0.1.0
+# AETHERIUM ECONOMY 0.3.0
 storage:
   type: sqlite
   sqlite-file: economy.db
@@ -19,3 +19,7 @@ limits:
 security:
   audit-transactions: true
   reject-negative-amounts: true
+
+shops:
+  min-price-multiplier: 0.50
+  max-price-multiplier: 2.50
