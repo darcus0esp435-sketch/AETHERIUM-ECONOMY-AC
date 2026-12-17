@@ -1,0 +1,19 @@
+name: AetheriumEconomy
+version: '${version}'
+main: com.aetherium.economy.AetheriumEconomyPlugin
+api-version: '1.21'
+author: AETHERIUM Team
+description: Sistema económico modular de AETHERIUM.
+commands:
+  saldo:
+    description: Consulta tu saldo de Aether Coins.
+    usage: /saldo
+    aliases: [balance, money]
+  economia:
+    description: Administración del sistema económico.
+    usage: /economia reload|info
+    permission: aetherium.economy.admin
+permissions:
+  aetherium.economy.admin:
+    description: Administración de AETHERIUM Economy.
+    default: op
