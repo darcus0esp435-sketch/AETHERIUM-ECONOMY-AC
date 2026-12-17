@@ -1,10 +1,10 @@
-## Novedad 0.3.0
+# Economy AC 0.3.0 — tiendas y precios dinámicos
 
-Se incorpora `ShopPricingService`, una regla determinista de precios para futuras tiendas de jugadores y NPC.
+- Servicio de precios dinámicos para tiendas de jugadores y NPC.
+- Factores: precio base, existencias, stock objetivo, demanda y oferta.
+- Multiplicadores mínimo/máximo configurables en `config.yml`.
+- Comando administrativo `/tienda precio <base_AC> <stock> <stock_objetivo> <demanda> <oferta>`.
+- El cálculo ocurre en Paper; el cliente no puede enviar un precio ni modificar saldos.
+- Pruebas unitarias para mercado equilibrado, escasez, límite máximo y datos inválidos.
 
-- Calcula el precio desde precio base, stock, stock objetivo, demanda y oferta.
-- Aplica límites mínimo y máximo para evitar oscilaciones abusivas.
-- Mantiene el cálculo en el servidor y devuelve importes enteros AC.
-- No reemplaza ni modifica el saldo de las cuentas.
-
-**Integración pendiente:** conectar este servicio al inventario persistente de tiendas, registrar compras/ventas y añadir pruebas de mercado y concurrencia.
+**Alcance:** el comando es una herramienta de cálculo/diagnóstico del mercado. La compra/venta real, stock persistente y conexión con NPC se implementarán en la siguiente fase; no se marcan como terminados.
