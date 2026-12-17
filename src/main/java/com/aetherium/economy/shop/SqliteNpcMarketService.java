@@ -89,6 +89,7 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
             c.setAutoCommit(false);
             try {
                 ShopData shop = shop(c, shopId);
+                if (buyer.equals(shop.seller())) throw new IllegalArgumentException("No puedes comprar en tu propia tienda.");
                 long currentStock = stock(c, shopId, itemKey);
                 if (currentStock < quantity) throw new IllegalStateException("Stock insuficiente.");
                 long unit = pricing.calculatePrice(new ShopPricingService.MarketSnapshot(shop.basePrice(), currentStock,
