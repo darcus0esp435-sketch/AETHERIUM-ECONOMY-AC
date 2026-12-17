@@ -25,6 +25,7 @@ class SqliteNpcMarketServiceTest {
         storage.initialize();
         market = new SqliteNpcMarketService(storage, 9_000_000_000_000_000_000L,
                 new ShopPricingService(), 1.0, 1.0);
+        new ShopStockService(storage).initialize();
         market.initialize();
         market.registerShop("constellation:merchant", seller, 10, 64);
         market.setStock("constellation:merchant", "DIAMOND", 12);
