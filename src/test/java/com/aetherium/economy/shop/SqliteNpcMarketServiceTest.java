@@ -1,6 +1,7 @@
 package com.aetherium.economy.shop;
 
 import com.aetherium.economy.storage.SqliteStorage;
+import com.aetherium.economy.service.EconomyService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -18,6 +19,7 @@ class SqliteNpcMarketServiceTest {
     private SqliteNpcMarketService market;
     private final UUID buyer = UUID.randomUUID();
     private final UUID seller = UUID.randomUUID();
+    private final EconomyService accounts = null;
 
     @BeforeEach void setup() throws Exception {
         storage = new SqliteStorage(temp.resolve("economy.db").toFile());
@@ -35,19 +37,25 @@ class SqliteNpcMarketServiceTest {
 
     @Test void purchaseDebitsBuyerCreditsMerchantAndReservesStockAtomically() throws Exception {
         var purchase = market.purchase(buyer, "constellation:merchant", "DIAMOND", 3, 0, 0);
+        EconomyService economy = new EconomyService(storage, 9_000_000_000_000_000_000L);
         assertEquals(30, purchase.totalPriceAc());
-        assertEquals(970, new com.aetherium.economy.service.EconomyService(storage, 9_000_000_000_000_000_000L).getBalance(buyer));
-        assertEquals(30, new com.aetherium.economy.service.EconomyService(storage, 9_000_000_000_000_000_000L).getBalance(seller));
+        assertEquals(970, economy.getBalance(buyer));
+        assertEquals(30, economy.getBalance(seller));
         assertEquals(9, new ShopStockService(storage).get("constellation:merchant", "DIAMOND").quantity());
         assertEquals(1, market.pendingDeliveries(buyer).size());
     }
 
-    @Test void insufficientFundsLeaveStockAndMerchantBalanceUntouched() throws Exception {
+    @Test void insufficientFundsRollBackDebitCreditStockAndDelivery() throws Exception {
+        try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
+                "UPDATE economy_accounts SET balance_ac=10 WHERE uuid=?")) {
+            p.setString(1, buyer.toString()); p.executeUpdate();
+        }
         assertThrows(IllegalStateException.class,
                 () -> market.purchase(buyer, "constellation:merchant", "DIAMOND", 12, 0, 0));
+        EconomyService economy = new EconomyService(storage, 9_000_000_000_000_000_000L);
+        assertEquals(10, economy.getBalance(buyer));
+        assertEquals(0, economy.getBalance(seller));
         assertEquals(12, new ShopStockService(storage).get("constellation:merchant", "DIAMOND").quantity());
-        assertEquals(1000, new com.aetherium.economy.service.EconomyService(storage, 9_000_000_000_000_000_000L).getBalance(buyer));
-        assertEquals(0, new com.aetherium.economy.service.EconomyService(storage, 9_000_000_000_000_000_000L).getBalance(seller));
         assertTrue(market.pendingDeliveries(buyer).isEmpty());
     }
 
