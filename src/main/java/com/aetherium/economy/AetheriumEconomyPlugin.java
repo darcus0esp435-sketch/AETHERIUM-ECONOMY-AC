@@ -103,7 +103,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
                 final Material material=Material.matchMaterial(args[2]);
                 final long quantity;
                 try{quantity=Long.parseLong(args[3]);}
-                catch(NumberFormatException ex){player.sendMessage("§cCantidad/demanda/oferta inválida.");return true;}
+                catch(NumberFormatException ex){player.sendMessage("§cCantidad inválida.");return true;}
                 if(material==null||material.isAir()||quantity<1||quantity>material.getMaxStackSize()){player.sendMessage("§cArtículo o parámetros inválidos. La cantidad máxima por compra es "+(material==null?64:material.getMaxStackSize())+".");return true;}
                 Bukkit.getScheduler().runTaskAsynchronously(this,()->{
                     try{var purchase=npcMarket.purchase(player.getUniqueId(),args[1],material.name(),quantity);
