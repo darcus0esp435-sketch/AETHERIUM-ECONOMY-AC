@@ -67,4 +67,24 @@ class SqliteNpcMarketServiceTest {
         assertTrue(market.pendingDeliveries(buyer).isEmpty());
         assertThrows(IllegalStateException.class, () -> market.markDelivered(buyer, purchase.deliveryId()));
     }
+    @Test void marketDemandAndSupplyMetricsPersistAcrossServiceRecreation() throws Exception {
+        market.purchase(buyer, "constellation:merchant", "DIAMOND", 3);
+        market.setStock("constellation:merchant", "DIAMOND", 20);
+        try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
+                "SELECT demand_count,supply_count FROM npc_market_metrics WHERE shop_id=? AND item_key=?")) {
+            p.setString(1, "constellation:merchant"); p.setString(2, "DIAMOND");
+            try (var result = p.executeQuery()) {
+                assertTrue(result.next());
+                assertEquals(3, result.getLong("demand_count"));
+                assertEquals(8, result.getLong("supply_count"));
+            }
+        }
+        SqliteNpcMarketService restored = new SqliteNpcMarketService(storage, 9_000_000_000_000_000_000L,
+                new ShopPricingService(), 1.0, 1.0);
+        restored.initialize();
+        assertEquals(20, restored.stockSnapshot("constellation:merchant").get("DIAMOND"));
+        var quote = restored.quote("constellation:merchant", "DIAMOND", 1);
+        assertTrue(quote.unitPriceAc() > 0);
+    }
+
 }
