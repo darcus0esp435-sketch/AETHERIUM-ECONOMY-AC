@@ -35,7 +35,9 @@ test { useJUnitPlatform() }
 
 shadowJar {
     archiveClassifier = ''
-    relocate 'org.sqlite', 'com.aetherium.economy.libs.sqlite'
+    // No se reubica org.sqlite: el driver llama a código nativo (JNI) cuyos símbolos están ligados al
+    // nombre de paquete original; reubicarlo provoca UnsatisfiedLinkError al abrir la base de datos.
+    // CI ejecuta .github/smoke/ShadedJarSmoke.java contra el JAR final para comprobarlo.
 }
 
 build { dependsOn shadowJar }

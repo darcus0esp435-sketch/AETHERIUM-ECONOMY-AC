@@ -171,6 +171,13 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         }
     }
 
+    @Override public void releaseDelivery(UUID buyer, UUID deliveryId) throws SQLException {
+        try(Connection c=storage.open();PreparedStatement p=c.prepareStatement("UPDATE npc_market_deliveries SET delivered=0 WHERE delivery_uuid=? AND buyer_uuid=? AND delivered=1")){
+            p.setString(1,deliveryId.toString());p.setString(2,buyer.toString());
+            if(p.executeUpdate()!=1)throw new IllegalStateException("Entrega inexistente o no reclamada.");
+        }
+    }
+
     private record Metrics(long demand, long supply) {}
     private Metrics metrics(Connection c, String shopId, String itemKey) throws SQLException {
         try (PreparedStatement p = c.prepareStatement("SELECT demand_count,supply_count FROM npc_market_metrics WHERE shop_id=? AND item_key=?")) {

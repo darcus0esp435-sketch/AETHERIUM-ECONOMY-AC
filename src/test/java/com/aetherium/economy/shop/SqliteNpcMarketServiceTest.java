@@ -87,4 +87,78 @@ class SqliteNpcMarketServiceTest {
         assertTrue(quote.unitPriceAc() > 0);
     }
 
+
+    @Test void releasedDeliveryReturnsToPendingAndCanBeClaimedAgain() throws Exception {
+        var purchase = market.purchase(buyer, "constellation:merchant", "DIAMOND", 2);
+        market.markDelivered(buyer, purchase.deliveryId());
+        assertTrue(market.pendingDeliveries(buyer).isEmpty());
+        assertThrows(IllegalStateException.class, () -> market.releaseDelivery(seller, purchase.deliveryId()));
+        market.releaseDelivery(buyer, purchase.deliveryId());
+        assertEquals(1, market.pendingDeliveries(buyer).size());
+        assertThrows(IllegalStateException.class, () -> market.releaseDelivery(buyer, purchase.deliveryId()));
+        market.markDelivered(buyer, purchase.deliveryId());
+        assertTrue(market.pendingDeliveries(buyer).isEmpty());
+    }
+
+    @Test void concurrentClaimsOfTheSameDeliveryHaveExactlyOneWinner() throws Exception {
+        var purchase = market.purchase(buyer, "constellation:merchant", "DIAMOND", 1);
+        int threads = 8;
+        var pool = java.util.concurrent.Executors.newFixedThreadPool(threads);
+        var start = new java.util.concurrent.CountDownLatch(1);
+        var winners = new java.util.concurrent.atomic.AtomicInteger();
+        var unexpected = new java.util.concurrent.atomic.AtomicInteger();
+        var futures = new java.util.ArrayList<java.util.concurrent.Future<?>>();
+        for (int i = 0; i < threads; i++) {
+            futures.add(pool.submit(() -> {
+                start.await();
+                try { market.markDelivered(buyer, purchase.deliveryId()); winners.incrementAndGet(); }
+                catch (IllegalStateException expected) { /* perdió la carrera */ }
+                catch (Exception other) { unexpected.incrementAndGet(); }
+                return null;
+            }));
+        }
+        start.countDown();
+        for (var f : futures) f.get(30, java.util.concurrent.TimeUnit.SECONDS);
+        pool.shutdown();
+        assertEquals(1, winners.get());
+        assertEquals(0, unexpected.get());
+    }
+
+    @Test void concurrentPurchasesNeverOversellAndConserveMoney() throws Exception {
+        int buyers = 20;
+        java.util.List<UUID> ids = new java.util.ArrayList<>();
+        try (Connection c = storage.open()) {
+            for (int i = 0; i < buyers; i++) {
+                UUID id = UUID.randomUUID();
+                ids.add(id);
+                try (PreparedStatement p = c.prepareStatement("INSERT INTO economy_accounts(uuid,balance_ac) VALUES(?,100)")) {
+                    p.setString(1, id.toString()); p.executeUpdate();
+                }
+            }
+        }
+        var pool = java.util.concurrent.Executors.newFixedThreadPool(buyers);
+        var start = new java.util.concurrent.CountDownLatch(1);
+        var sold = new java.util.concurrent.atomic.AtomicInteger();
+        var unexpected = new java.util.concurrent.atomic.AtomicInteger();
+        var futures = new java.util.ArrayList<java.util.concurrent.Future<?>>();
+        for (UUID id : ids) {
+            futures.add(pool.submit(() -> {
+                start.await();
+                try { market.purchase(id, "constellation:merchant", "DIAMOND", 1); sold.incrementAndGet(); }
+                catch (IllegalStateException outOfStock) { /* stock agotado: resultado válido */ }
+                catch (Exception other) { unexpected.incrementAndGet(); }
+                return null;
+            }));
+        }
+        start.countDown();
+        for (var f : futures) f.get(60, java.util.concurrent.TimeUnit.SECONDS);
+        pool.shutdown();
+        EconomyService economy = new EconomyService(storage, 9_000_000_000_000_000_000L);
+        long total = economy.getBalance(seller);
+        for (UUID id : ids) total += economy.getBalance(id);
+        assertEquals(0, unexpected.get(), "ninguna compra debe fallar por bloqueo de base de datos");
+        assertEquals(12, sold.get(), "se venden exactamente las 12 unidades en stock");
+        assertEquals(0, new ShopStockService(storage).get("constellation:merchant", "DIAMOND").quantity());
+        assertEquals(buyers * 100L, total, "el dinero total (compradores + comerciante) se conserva");
+    }
 }

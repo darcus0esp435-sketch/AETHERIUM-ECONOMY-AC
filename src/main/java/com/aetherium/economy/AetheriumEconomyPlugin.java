@@ -56,7 +56,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         deliveryKey = new NamespacedKey(this,"market_delivery");
         npcMarket.setPurchaseListener(purchase -> Bukkit.getScheduler().runTask(this, () -> recordDivinityMarketPurchase(purchase)));
         getServer().getServicesManager().register(NpcMarketApi.class,npcMarket,this,ServicePriority.Normal);
-        getLogger().info("AETHERIUM Economy 0.4.3 habilitado. Checkout NPC transaccional y API de mercados.");
+        getLogger().info("AETHERIUM Economy "+getPluginMeta().getVersion()+" habilitado. Checkout NPC transaccional y API de mercados.");
     }
     @Override public void onDisable() {
         if(npcMarket!=null)getServer().getServicesManager().unregister(NpcMarketApi.class,npcMarket);
@@ -137,7 +137,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         if (command.getName().equalsIgnoreCase("economia")) {
             if (!sender.hasPermission("aetherium.economy.admin")) { sender.sendMessage("§cNo tienes permiso."); return true; }
             if(args.length==1 && args[0].equalsIgnoreCase("reload")){reloadConfig();sender.sendMessage("§aConfiguración recargada.");return true;}
-            sender.sendMessage("§6AETHERIUM Economy §7v0.4.2 §8| §fAC · SQLite + mercados NPC transaccionales"); sender.sendMessage("§7Uso: /economia info | /economia reload"); return true;
+            sender.sendMessage("§6AETHERIUM Economy §7v"+getPluginMeta().getVersion()+" §8| §fAC · SQLite + mercados NPC transaccionales"); sender.sendMessage("§7Uso: /economia info | /economia reload"); return true;
         }
         return false;
     }
@@ -160,33 +160,54 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         }
     }
 
+    /**
+     * Entrega de compras NPC sin duplicación: primero se RECLAMA la entrega en la base de datos (operación
+     * atómica: solo una ejecución puede ganar, aunque el jugador repita el comando), y solo después se da
+     * el objeto en el hilo principal. Si no se puede entregar (inventario lleno, desconexión, artículo
+     * inválido) la entrega se libera y vuelve a estar pendiente. Un corte del servidor entre reclamar y
+     * entregar nunca duplica: como máximo deja una entrega reclamada sin objeto, recuperable por un admin.
+     */
     private void claimDeliveries(Player player){
+        final UUID buyer=player.getUniqueId();
         Bukkit.getScheduler().runTaskAsynchronously(this,()->{
             try{
-                var deliveries=npcMarket.pendingDeliveries(player.getUniqueId());
-                Bukkit.getScheduler().runTask(this,()->{
-                    if(!player.isOnline())return;
-                    if(deliveries.isEmpty()){player.sendMessage("§7No tienes entregas pendientes.");return;}
-                    for(var delivery:deliveries){
-                        Material material=Material.matchMaterial(delivery.itemKey());
-                        if(material==null||material.isAir()||delivery.quantity()>material.getMaxStackSize()){player.sendMessage("§cEntrega "+delivery.deliveryId()+" requiere revisión administrativa.");continue;}
-                        boolean already=java.util.Arrays.stream(player.getInventory().getContents()).filter(java.util.Objects::nonNull)
-                                .anyMatch(stack->delivery.deliveryId().toString().equals(stack.getItemMeta().getPersistentDataContainer().get(deliveryKey,PersistentDataType.STRING)));
-                        if(already){markDelivery(player,delivery.deliveryId());continue;}
-                        ItemStack stack=new ItemStack(material,(int)delivery.quantity());
-                        var meta=stack.getItemMeta();meta.getPersistentDataContainer().set(deliveryKey,PersistentDataType.STRING,delivery.deliveryId().toString());stack.setItemMeta(meta);
-                        if(!player.getInventory().addItem(stack).isEmpty()){player.sendMessage("§cLibera espacio para reclamar "+delivery.itemKey()+".");continue;}
-                        markDelivery(player,delivery.deliveryId());
-                        player.sendMessage("§aEntrega recibida: §e"+delivery.quantity()+"x "+delivery.itemKey()+" §7(compra "+delivery.deliveryId()+")");
-                    }
-                });
+                var pending=npcMarket.pendingDeliveries(buyer);
+                java.util.List<NpcMarketApi.Delivery> claimed=new java.util.ArrayList<>();
+                for(var delivery:pending){
+                    try{npcMarket.markDelivered(buyer,delivery.deliveryId());claimed.add(delivery);}
+                    catch(IllegalStateException alreadyClaimed){/* otra ejecución la reclamó primero */}
+                }
+                Bukkit.getScheduler().runTask(this,()->giveClaimed(player,pending.isEmpty(),claimed));
             }catch(Exception ex){Bukkit.getScheduler().runTask(this,()->player.sendMessage("§cNo se pudieron consultar tus entregas."));}
         });
     }
-    private void markDelivery(Player player,UUID deliveryId){
+    private void giveClaimed(Player player,boolean nothingPending,java.util.List<NpcMarketApi.Delivery> claimed){
+        if(player.isOnline()&&nothingPending){player.sendMessage("§7No tienes entregas pendientes.");return;}
+        for(var delivery:claimed){
+            Material material=Material.matchMaterial(delivery.itemKey());
+            boolean invalid=material==null||material.isAir()||delivery.quantity()>material.getMaxStackSize();
+            if(invalid){
+                if(player.isOnline())player.sendMessage("§cEntrega "+delivery.deliveryId()+" requiere revisión administrativa.");
+                releaseDelivery(player.getUniqueId(),delivery.deliveryId());continue;
+            }
+            // El objeto lleva el id de entrega en su PDC, por lo que nunca se fusiona con otras pilas: addItem
+            // ocupa un hueco libre entero o no hace nada.
+            if(!player.isOnline()||player.getInventory().firstEmpty()==-1){
+                if(player.isOnline())player.sendMessage("§cLibera espacio para reclamar "+delivery.itemKey()+".");
+                releaseDelivery(player.getUniqueId(),delivery.deliveryId());continue;
+            }
+            ItemStack stack=new ItemStack(material,(int)delivery.quantity());
+            var meta=stack.getItemMeta();meta.getPersistentDataContainer().set(deliveryKey,PersistentDataType.STRING,delivery.deliveryId().toString());stack.setItemMeta(meta);
+            if(!player.getInventory().addItem(stack).isEmpty()){
+                releaseDelivery(player.getUniqueId(),delivery.deliveryId());continue;
+            }
+            player.sendMessage("§aEntrega recibida: §e"+delivery.quantity()+"x "+delivery.itemKey()+" §7(compra "+delivery.deliveryId()+")");
+        }
+    }
+    private void releaseDelivery(UUID buyer,UUID deliveryId){
         Bukkit.getScheduler().runTaskAsynchronously(this,()->{
-            try{npcMarket.markDelivered(player.getUniqueId(),deliveryId);}
-            catch(Exception ex){getLogger().warning("No se pudo confirmar entrega "+deliveryId+": "+ex.getMessage());}
+            try{npcMarket.releaseDelivery(buyer,deliveryId);}
+            catch(Exception ex){getLogger().severe("No se pudo liberar la entrega "+deliveryId+" de "+buyer+": "+ex.getMessage()+" (revisión administrativa necesaria)");}
         });
     }
 }

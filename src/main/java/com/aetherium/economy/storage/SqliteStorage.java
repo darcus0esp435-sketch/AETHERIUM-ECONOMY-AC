@@ -30,7 +30,11 @@ public final class SqliteStorage {
     }
 
     public Connection open() throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:sqlite:" + databaseFile.getAbsolutePath());
+        // transaction_mode=IMMEDIATE: con setAutoCommit(false) cada transacción toma el bloqueo de escritura
+        // al empezar (respetando busy_timeout). Con BEGIN diferido, una transacción que primero lee y luego
+        // escribe puede fallar al instante con SQLITE_BUSY_SNAPSHOT si otra escribió entre medias.
+        Connection connection = DriverManager.getConnection(
+                "jdbc:sqlite:" + databaseFile.getAbsolutePath() + "?transaction_mode=IMMEDIATE");
         try (Statement statement = connection.createStatement()) {
             statement.execute("PRAGMA foreign_keys=ON");
             statement.execute("PRAGMA busy_timeout=5000");

@@ -19,5 +19,10 @@ public interface NpcMarketApi {
     Quote quote(String shopId, String itemKey, long quantity) throws SQLException;
     Purchase purchase(UUID buyer, String shopId, String itemKey, long quantity) throws SQLException;
     List<Delivery> pendingDeliveries(UUID buyer) throws SQLException;
+    /** Reclama atómicamente una entrega: solo una llamada puede ganar; las demás lanzan IllegalStateException. */
     void markDelivered(UUID buyer, UUID deliveryId) throws SQLException;
+    /** Devuelve a pendiente una entrega reclamada que no pudo entregarse (inventario lleno, jugador desconectado). */
+    default void releaseDelivery(UUID buyer, UUID deliveryId) throws SQLException {
+        throw new UnsupportedOperationException("releaseDelivery no soportado por esta implementación");
+    }
 }
