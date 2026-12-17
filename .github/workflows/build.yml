@@ -1,0 +1,35 @@
+name: Build AETHERIUM Economy
+
+on:
+  push:
+    branches: [ main, 'feature/**', 'develop' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Grant execute permission
+        run: chmod +x gradlew || true
+      - name: Build and test
+        run: gradle clean test shadowJar --no-daemon
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: AETHERIUM-ECONOMY-AC-0.1.0
+          path: build/libs/*-all.jar
+          if-no-files-found: error
+          retention-days: 14
