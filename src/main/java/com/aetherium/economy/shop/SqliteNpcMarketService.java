@@ -31,6 +31,7 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
     public void initialize() throws SQLException {
         try (Connection c = storage.open(); var s = c.createStatement()) {
             s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_shops (shop_id TEXT PRIMARY KEY, seller_uuid TEXT NOT NULL, base_price_ac INTEGER NOT NULL CHECK(base_price_ac>0), target_stock INTEGER NOT NULL CHECK(target_stock>0))");
+            s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_metrics (shop_id TEXT NOT NULL, item_key TEXT NOT NULL, demand_count INTEGER NOT NULL DEFAULT 0, supply_count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(shop_id,item_key))");
             s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_deliveries (delivery_uuid TEXT PRIMARY KEY, buyer_uuid TEXT NOT NULL, shop_id TEXT NOT NULL, item_key TEXT NOT NULL, quantity INTEGER NOT NULL CHECK(quantity>0), total_price_ac INTEGER NOT NULL CHECK(total_price_ac>0), created_at INTEGER NOT NULL, delivered INTEGER NOT NULL DEFAULT 0)");
             s.executeUpdate("CREATE INDEX IF NOT EXISTS idx_npc_market_deliveries_buyer ON npc_market_deliveries(buyer_uuid,delivered,created_at)");
         }
@@ -51,9 +52,26 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
     @Override public void setStock(String shopId, String itemKey, long quantity) throws SQLException {
         validateShop(shopId); validateItem(itemKey);
         if (quantity < 0) throw new IllegalArgumentException("Stock negativo.");
-        try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
-                "INSERT INTO shop_stock(shop_id,item_key,quantity,updated_at) VALUES(?,?,?,?) ON CONFLICT(shop_id,item_key) DO UPDATE SET quantity=excluded.quantity,updated_at=excluded.updated_at")) {
-            p.setString(1, shopId); p.setString(2, itemKey); p.setLong(3, quantity); p.setLong(4, System.currentTimeMillis()); p.executeUpdate();
+        try (Connection c = storage.open()) {
+            c.setAutoCommit(false);
+            try {
+                long previous = stock(c, shopId, itemKey);
+                try (PreparedStatement p = c.prepareStatement(
+                        "INSERT INTO shop_stock(shop_id,item_key,quantity,updated_at) VALUES(?,?,?,?) ON CONFLICT(shop_id,item_key) DO UPDATE SET quantity=excluded.quantity,updated_at=excluded.updated_at")) {
+                    p.setString(1, shopId); p.setString(2, itemKey); p.setLong(3, quantity); p.setLong(4, System.currentTimeMillis()); p.executeUpdate();
+                }
+                long added = Math.max(0L, quantity - previous);
+                try (PreparedStatement p = c.prepareStatement(
+                        "INSERT INTO npc_market_metrics(shop_id,item_key,demand_count,supply_count) VALUES(?,?,0,?) ON CONFLICT(shop_id,item_key) DO UPDATE SET supply_count=supply_count+excluded.supply_count")) {
+                    p.setString(1, shopId); p.setString(2, itemKey); p.setLong(3, added); p.executeUpdate();
+                }
+                c.commit();
+            } catch (Exception ex) {
+                c.rollback();
+                if (ex instanceof SQLException sql) throw sql;
+                if (ex instanceof RuntimeException runtime) throw runtime;
+                throw new SQLException("No se pudo actualizar el stock.", ex);
+            } finally { c.setAutoCommit(true); }
         }
     }
 
@@ -70,18 +88,19 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         return java.util.Map.copyOf(items);
     }
 
-    @Override public Quote quote(String shopId, String itemKey, long quantity, long demand, long supply) throws SQLException {
+    @Override public Quote quote(String shopId, String itemKey, long quantity) throws SQLException {
         if (quantity <= 0) throw new IllegalArgumentException("La cantidad debe ser positiva.");
         ShopData shop = shop(shopId);
         long stock = stock(shopId, itemKey);
         if (stock < quantity) throw new IllegalStateException("Stock insuficiente.");
+        Metrics metrics;
+        try (Connection c = storage.open()) { metrics = metrics(c, shopId, itemKey); }
         long unit = pricing.calculatePrice(new ShopPricingService.MarketSnapshot(shop.basePrice(), stock,
-                shop.targetStock(), demand, supply, minMultiplier, maxMultiplier));
+                shop.targetStock(), metrics.demand(), metrics.supply(), minMultiplier, maxMultiplier));
         return new Quote(shopId, itemKey, unit, stock, quantity, Math.multiplyExact(unit, quantity), System.currentTimeMillis());
     }
 
-    @Override public Purchase purchase(UUID buyer, String shopId, String itemKey, long quantity,
-                                       long demand, long supply) throws SQLException {
+    @Override public Purchase purchase(UUID buyer, String shopId, String itemKey, long quantity) throws SQLException {
         Objects.requireNonNull(buyer); validateShop(shopId); validateItem(itemKey);
         if (quantity <= 0) throw new IllegalArgumentException("La cantidad debe ser positiva.");
         UUID deliveryId = UUID.randomUUID();
@@ -92,8 +111,9 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
                 if (buyer.equals(shop.seller())) throw new IllegalArgumentException("No puedes comprar en tu propia tienda.");
                 long currentStock = stock(c, shopId, itemKey);
                 if (currentStock < quantity) throw new IllegalStateException("Stock insuficiente.");
+                Metrics marketMetrics = metrics(c, shopId, itemKey);
                 long unit = pricing.calculatePrice(new ShopPricingService.MarketSnapshot(shop.basePrice(), currentStock,
-                        shop.targetStock(), demand, supply, minMultiplier, maxMultiplier));
+                        shop.targetStock(), marketMetrics.demand(), marketMetrics.supply(), minMultiplier, maxMultiplier));
                 long total = Math.multiplyExact(unit, quantity);
                 ensureAccount(c, buyer);
                 ensureAccount(c, shop.seller());
@@ -116,6 +136,7 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
                     delivery.setString(1,deliveryId.toString()); delivery.setString(2,buyer.toString()); delivery.setString(3,shopId); delivery.setString(4,itemKey);
                     delivery.setLong(5,quantity); delivery.setLong(6,total); delivery.setLong(7,System.currentTimeMillis()); delivery.executeUpdate();
                 }
+                recordDemand(c, shopId, itemKey, quantity);
                 c.commit();
                 return new Purchase(deliveryId,buyer,shopId,itemKey,quantity,total,shop.seller());
             } catch (Exception ex) {
@@ -140,6 +161,20 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         try(Connection c=storage.open();PreparedStatement p=c.prepareStatement("UPDATE npc_market_deliveries SET delivered=1 WHERE delivery_uuid=? AND buyer_uuid=? AND delivered=0")){
             p.setString(1,deliveryId.toString());p.setString(2,buyer.toString());
             if(p.executeUpdate()!=1)throw new IllegalStateException("Entrega inexistente o ya reclamada.");
+        }
+    }
+
+    private record Metrics(long demand, long supply) {}
+    private Metrics metrics(Connection c, String shopId, String itemKey) throws SQLException {
+        try (PreparedStatement p = c.prepareStatement("SELECT demand_count,supply_count FROM npc_market_metrics WHERE shop_id=? AND item_key=?")) {
+            p.setString(1, shopId); p.setString(2, itemKey);
+            try (ResultSet r = p.executeQuery()) { return r.next() ? new Metrics(r.getLong(1), r.getLong(2)) : new Metrics(0, 0); }
+        }
+    }
+    private void recordDemand(Connection c, String shopId, String itemKey, long quantity) throws SQLException {
+        try (PreparedStatement p = c.prepareStatement(
+                "INSERT INTO npc_market_metrics(shop_id,item_key,demand_count,supply_count) VALUES(?,?,?,0) ON CONFLICT(shop_id,item_key) DO UPDATE SET demand_count=demand_count+excluded.demand_count")) {
+            p.setString(1, shopId); p.setString(2, itemKey); p.setLong(3, quantity); p.executeUpdate();
         }
     }
 
