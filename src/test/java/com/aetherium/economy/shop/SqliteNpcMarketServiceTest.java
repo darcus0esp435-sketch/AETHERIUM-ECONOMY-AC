@@ -39,6 +39,7 @@ class SqliteNpcMarketServiceTest {
         var purchase = market.purchase(buyer, "constellation:merchant", "DIAMOND", 3);
         EconomyService economy = new EconomyService(storage, 9_000_000_000_000_000_000L);
         assertEquals(30, purchase.totalPriceAc());
+        assertEquals("constellation-entity-1", purchase.ownerEntityId());
         assertEquals(970, economy.getBalance(buyer));
         assertEquals(30, economy.getBalance(seller));
         assertEquals(9, new ShopStockService(storage).get("constellation:merchant", "DIAMOND").quantity());
