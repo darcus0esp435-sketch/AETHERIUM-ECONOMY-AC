@@ -1,9 +1,6 @@
 package com.aetherium.economy.shop;
 
-/**
- * Deterministic server-side price calculation for player and NPC shops.
- * Store prices as integer AC; never accept a price calculated by the client.
- */
+/** Deterministic server-side price calculation for player and NPC shops. */
 public final class ShopPricingService {
     public record MarketSnapshot(long basePriceAc, long stock, long targetStock,
                                  long demandLastPeriod, long supplyLastPeriod,
@@ -21,12 +18,12 @@ public final class ShopPricingService {
     public long calculatePrice(MarketSnapshot market) {
         double stockPressure = 1.0 + ((double) market.targetStock() - market.stock())
                 / market.targetStock() * 0.35;
-        double demandPressure = 1.0 + (market.demandLastPeriod() - market.supplyLastPeriod())
-                / (double) Math.max(1L, market.targetStock()) * 0.20;
+        double demandPressure = 1.0 + ((double) market.demandLastPeriod() - market.supplyLastPeriod())
+                / Math.max(1.0, (double) market.targetStock()) * 0.20;
         double multiplier = Math.max(market.minMultiplier(),
                 Math.min(market.maxMultiplier(), stockPressure * demandPressure));
         double calculated = market.basePriceAc() * multiplier;
-        if (calculated >= Long.MAX_VALUE) return Long.MAX_VALUE;
+        if (!Double.isFinite(calculated) || calculated >= Long.MAX_VALUE) return Long.MAX_VALUE;
         return Math.max(1L, Math.round(calculated));
     }
 }
