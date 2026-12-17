@@ -16,6 +16,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.ServicePriority;
+import org.bukkit.plugin.RegisteredServiceProvider;
+import java.lang.reflect.Method;
 import org.bukkit.plugin.java.JavaPlugin;
 import java.io.File;
 import java.sql.SQLException;
@@ -52,6 +54,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this); return;
         }
         deliveryKey = new NamespacedKey(this,"market_delivery");
+        npcMarket.setPurchaseListener(purchase -> Bukkit.getScheduler().runTask(this, () -> recordDivinityMarketPurchase(purchase)));
         getServer().getServicesManager().register(NpcMarketApi.class,npcMarket,this,ServicePriority.Normal);
         getLogger().info("AETHERIUM Economy 0.4.2 habilitado. Checkout NPC transaccional y API de mercados.");
     }
@@ -137,6 +140,24 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
             sender.sendMessage("§6AETHERIUM Economy §7v0.4.2 §8| §fAC · SQLite + mercados NPC transaccionales"); sender.sendMessage("§7Uso: /economia info | /economia reload"); return true;
         }
         return false;
+    }
+
+    private void recordDivinityMarketPurchase(NpcMarketApi.Purchase purchase) {
+        if (purchase.ownerEntityId() == null || purchase.ownerEntityId().isBlank()) return;
+        var divinities = Bukkit.getPluginManager().getPlugin("AETHERIUM-DIVINIDADES");
+        if (divinities == null || !divinities.isEnabled()) return;
+        try {
+            Class<?> bridgeType = Class.forName("com.aetherium.divinidades.DivinityWorldEventBridge", true,
+                    divinities.getClass().getClassLoader());
+            RegisteredServiceProvider<?> registration = Bukkit.getServicesManager().getRegistration(bridgeType);
+            if (registration == null) return;
+            Method marketPurchase = bridgeType.getMethod("marketPurchase", String.class, UUID.class,
+                    String.class, String.class, long.class);
+            marketPurchase.invoke(registration.getProvider(), purchase.ownerEntityId(), purchase.buyer(),
+                    purchase.shopId(), purchase.itemKey(), purchase.totalPriceAc());
+        } catch (ReflectiveOperationException ex) {
+            getLogger().warning("La compra se confirmó, pero no se pudo registrar la memoria divina: " + ex.getMessage());
+        }
     }
 
     private void claimDeliveries(Player player){
