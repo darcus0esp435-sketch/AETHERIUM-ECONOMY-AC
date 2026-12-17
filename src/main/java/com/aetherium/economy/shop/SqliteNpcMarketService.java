@@ -57,6 +57,19 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         }
     }
 
+    @Override public java.util.Map<String, Long> stockSnapshot(String shopId) throws SQLException {
+        validateShop(shopId);
+        java.util.Map<String, Long> items = new java.util.LinkedHashMap<>();
+        try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
+                "SELECT item_key,quantity FROM shop_stock WHERE shop_id=? ORDER BY item_key")) {
+            p.setString(1, shopId);
+            try (ResultSet r = p.executeQuery()) {
+                while (r.next()) items.put(r.getString(1), r.getLong(2));
+            }
+        }
+        return java.util.Map.copyOf(items);
+    }
+
     @Override public Quote quote(String shopId, String itemKey, long quantity, long demand, long supply) throws SQLException {
         if (quantity <= 0) throw new IllegalArgumentException("La cantidad debe ser positiva.");
         ShopData shop = shop(shopId);
