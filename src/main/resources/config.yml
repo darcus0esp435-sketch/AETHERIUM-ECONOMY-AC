@@ -1,0 +1,21 @@
+# AETHERIUM ECONOMY 0.1.0
+storage:
+  type: sqlite
+  sqlite-file: economy.db
+currency:
+  code: AC
+  name: Aether Coins
+  physical-denominations:
+    copper: 1
+    iron: 100
+    silver: 10000
+    gold: 1000000
+    platinum: 100000000
+    mithril: 10000000000
+    aetherium: 1000000000000
+limits:
+  starting-balance: 0
+  max-balance: 9000000000000000000
+security:
+  audit-transactions: true
+  reject-negative-amounts: true
