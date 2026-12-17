@@ -1,0 +1,141 @@
+package com.aetherium.economy.shop;
+
+import com.aetherium.economy.storage.SqliteStorage;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
+
+/** Atomic AC checkout: account debit, merchant credit, stock decrement and delivery receipt share one SQLite transaction. */
+public final class SqliteNpcMarketService implements NpcMarketApi {
+    private final SqliteStorage storage;
+    private final long maxBalance;
+    private final ShopPricingService pricing;
+    private final double minMultiplier;
+    private final double maxMultiplier;
+
+    public SqliteNpcMarketService(SqliteStorage storage, long maxBalance, ShopPricingService pricing,
+                                  double minMultiplier, double maxMultiplier) {
+        this.storage = Objects.requireNonNull(storage);
+        this.pricing = Objects.requireNonNull(pricing);
+        this.maxBalance = maxBalance;
+        this.minMultiplier = minMultiplier;
+        this.maxMultiplier = maxMultiplier;
+    }
+
+    public void initialize() throws SQLException {
+        try (Connection c = storage.open(); var s = c.createStatement()) {
+            s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_shops (shop_id TEXT PRIMARY KEY, seller_uuid TEXT NOT NULL, base_price_ac INTEGER NOT NULL CHECK(base_price_ac>0), target_stock INTEGER NOT NULL CHECK(target_stock>0))");
+            s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_deliveries (delivery_uuid TEXT PRIMARY KEY, buyer_uuid TEXT NOT NULL, shop_id TEXT NOT NULL, item_key TEXT NOT NULL, quantity INTEGER NOT NULL CHECK(quantity>0), total_price_ac INTEGER NOT NULL CHECK(total_price_ac>0), created_at INTEGER NOT NULL, delivered INTEGER NOT NULL DEFAULT 0)");
+            s.executeUpdate("CREATE INDEX IF NOT EXISTS idx_npc_market_deliveries_buyer ON npc_market_deliveries(buyer_uuid,delivered,created_at)");
+        }
+    }
+
+    @Override public void registerShop(String shopId, UUID sellerAccount, long basePriceAc, long targetStock) throws SQLException {
+        validateShop(shopId);
+        Objects.requireNonNull(sellerAccount);
+        if (sellerAccount.equals(new UUID(0, 0)) || basePriceAc <= 0 || targetStock <= 0)
+            throw new IllegalArgumentException("Datos de tienda inválidos.");
+        try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
+                "INSERT INTO npc_market_shops(shop_id,seller_uuid,base_price_ac,target_stock) VALUES(?,?,?,?) ON CONFLICT(shop_id) DO UPDATE SET seller_uuid=excluded.seller_uuid,base_price_ac=excluded.base_price_ac,target_stock=excluded.target_stock")) {
+            p.setString(1, shopId); p.setString(2, sellerAccount.toString()); p.setLong(3, basePriceAc); p.setLong(4, targetStock); p.executeUpdate();
+        }
+        ensureAccount(sellerAccount);
+    }
+
+    @Override public void setStock(String shopId, String itemKey, long quantity) throws SQLException {
+        validateShop(shopId); validateItem(itemKey);
+        if (quantity < 0) throw new IllegalArgumentException("Stock negativo.");
+        try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
+                "INSERT INTO shop_stock(shop_id,item_key,quantity,updated_at) VALUES(?,?,?,?) ON CONFLICT(shop_id,item_key) DO UPDATE SET quantity=excluded.quantity,updated_at=excluded.updated_at")) {
+            p.setString(1, shopId); p.setString(2, itemKey); p.setLong(3, quantity); p.setLong(4, System.currentTimeMillis()); p.executeUpdate();
+        }
+    }
+
+    @Override public Quote quote(String shopId, String itemKey, long quantity, long demand, long supply) throws SQLException {
+        if (quantity <= 0) throw new IllegalArgumentException("La cantidad debe ser positiva.");
+        ShopData shop = shop(shopId);
+        long stock = stock(shopId, itemKey);
+        if (stock < quantity) throw new IllegalStateException("Stock insuficiente.");
+        long unit = pricing.calculatePrice(new ShopPricingService.MarketSnapshot(shop.basePrice(), stock,
+                shop.targetStock(), demand, supply, minMultiplier, maxMultiplier));
+        return new Quote(shopId, itemKey, unit, stock, quantity, Math.multiplyExact(unit, quantity), System.currentTimeMillis());
+    }
+
+    @Override public Purchase purchase(UUID buyer, String shopId, String itemKey, long quantity,
+                                       long demand, long supply) throws SQLException {
+        Objects.requireNonNull(buyer); validateShop(shopId); validateItem(itemKey);
+        if (quantity <= 0) throw new IllegalArgumentException("La cantidad debe ser positiva.");
+        UUID deliveryId = UUID.randomUUID();
+        try (Connection c = storage.open()) {
+            c.setAutoCommit(false);
+            try {
+                ShopData shop = shop(c, shopId);
+                long currentStock = stock(c, shopId, itemKey);
+                if (currentStock < quantity) throw new IllegalStateException("Stock insuficiente.");
+                long unit = pricing.calculatePrice(new ShopPricingService.MarketSnapshot(shop.basePrice(), currentStock,
+                        shop.targetStock(), demand, supply, minMultiplier, maxMultiplier));
+                long total = Math.multiplyExact(unit, quantity);
+                ensureAccount(c, buyer);
+                ensureAccount(c, shop.seller());
+                try (PreparedStatement debit = c.prepareStatement("UPDATE economy_accounts SET balance_ac=balance_ac-?,updated_at=CURRENT_TIMESTAMP WHERE uuid=? AND balance_ac>=?")) {
+                    debit.setLong(1,total); debit.setString(2,buyer.toString()); debit.setLong(3,total);
+                    if (debit.executeUpdate()!=1) throw new IllegalStateException("Saldo insuficiente.");
+                }
+                try (PreparedStatement credit = c.prepareStatement("UPDATE economy_accounts SET balance_ac=balance_ac+?,updated_at=CURRENT_TIMESTAMP WHERE uuid=? AND balance_ac<=?")) {
+                    credit.setLong(1,total); credit.setString(2,shop.seller().toString()); credit.setLong(3,maxBalance-total);
+                    if (credit.executeUpdate()!=1) throw new IllegalStateException("La cuenta del comerciante alcanzó su límite.");
+                }
+                try (PreparedStatement reserve = c.prepareStatement("UPDATE shop_stock SET quantity=quantity-?,updated_at=? WHERE shop_id=? AND item_key=? AND quantity>=?")) {
+                    reserve.setLong(1,quantity); reserve.setLong(2,System.currentTimeMillis()); reserve.setString(3,shopId); reserve.setString(4,itemKey); reserve.setLong(5,quantity);
+                    if (reserve.executeUpdate()!=1) throw new IllegalStateException("El stock cambió; vuelve a intentar la compra.");
+                }
+                try (PreparedStatement audit = c.prepareStatement("INSERT INTO economy_transactions(transaction_type,source_uuid,target_uuid,amount_ac,reason) VALUES('SHOP_PURCHASE',?,?,?,'npc-shop-purchase')")) {
+                    audit.setString(1,buyer.toString()); audit.setString(2,shop.seller().toString()); audit.setLong(3,total); audit.executeUpdate();
+                }
+                try (PreparedStatement delivery = c.prepareStatement("INSERT INTO npc_market_deliveries(delivery_uuid,buyer_uuid,shop_id,item_key,quantity,total_price_ac,created_at,delivered) VALUES(?,?,?,?,?,?,?,0)")) {
+                    delivery.setString(1,deliveryId.toString()); delivery.setString(2,buyer.toString()); delivery.setString(3,shopId); delivery.setString(4,itemKey);
+                    delivery.setLong(5,quantity); delivery.setLong(6,total); delivery.setLong(7,System.currentTimeMillis()); delivery.executeUpdate();
+                }
+                c.commit();
+                return new Purchase(deliveryId,buyer,shopId,itemKey,quantity,total,shop.seller());
+            } catch (Exception ex) {
+                c.rollback();
+                if (ex instanceof SQLException sql) throw sql;
+                if (ex instanceof RuntimeException runtime) throw runtime;
+                throw new SQLException("No se pudo completar la compra.",ex);
+            } finally { c.setAutoCommit(true); }
+        }
+    }
+
+    @Override public List<Delivery> pendingDeliveries(UUID buyer) throws SQLException {
+        List<Delivery> out = new ArrayList<>();
+        try (Connection c=storage.open(); PreparedStatement p=c.prepareStatement("SELECT delivery_uuid,shop_id,item_key,quantity,total_price_ac,created_at FROM npc_market_deliveries WHERE buyer_uuid=? AND delivered=0 ORDER BY created_at")) {
+            p.setString(1,buyer.toString());
+            try(ResultSet r=p.executeQuery()){while(r.next())out.add(new Delivery(UUID.fromString(r.getString(1)),r.getString(2),r.getString(3),r.getLong(4),r.getLong(5),r.getLong(6)));}
+        }
+        return List.copyOf(out);
+    }
+
+    @Override public void markDelivered(UUID buyer, UUID deliveryId) throws SQLException {
+        try(Connection c=storage.open();PreparedStatement p=c.prepareStatement("UPDATE npc_market_deliveries SET delivered=1 WHERE delivery_uuid=? AND buyer_uuid=? AND delivered=0")){
+            p.setString(1,deliveryId.toString());p.setString(2,buyer.toString());
+            if(p.executeUpdate()!=1)throw new IllegalStateException("Entrega inexistente o ya reclamada.");
+        }
+    }
+
+    private void ensureAccount(UUID id)throws SQLException{try(Connection c=storage.open()){ensureAccount(c,id);}}
+    private void ensureAccount(Connection c,UUID id)throws SQLException{try(PreparedStatement p=c.prepareStatement("INSERT OR IGNORE INTO economy_accounts(uuid,balance_ac) VALUES(?,0)")){p.setString(1,id.toString());p.executeUpdate();}}
+    private long stock(String shop,String item)throws SQLException{try(Connection c=storage.open()){return stock(c,shop,item);}}
+    private long stock(Connection c,String shop,String item)throws SQLException{try(PreparedStatement p=c.prepareStatement("SELECT quantity FROM shop_stock WHERE shop_id=? AND item_key=?")){p.setString(1,shop);p.setString(2,item);try(ResultSet r=p.executeQuery()){return r.next()?r.getLong(1):0;}}}
+    private ShopData shop(String id)throws SQLException{try(Connection c=storage.open()){return shop(c,id);}}
+    private ShopData shop(Connection c,String id)throws SQLException{try(PreparedStatement p=c.prepareStatement("SELECT seller_uuid,base_price_ac,target_stock FROM npc_market_shops WHERE shop_id=?")){p.setString(1,id);try(ResultSet r=p.executeQuery()){if(!r.next())throw new IllegalArgumentException("Tienda desconocida: "+id);return new ShopData(UUID.fromString(r.getString(1)),r.getLong(2),r.getLong(3));}}}
+    private record ShopData(UUID seller,long basePrice,long targetStock){}
+    private static void validateShop(String id){if(id==null||!id.matches("[a-z0-9_.:-]{2,96}"))throw new IllegalArgumentException("ID de tienda inválido.");}
+    private static void validateItem(String id){if(id==null||!id.matches("[A-Z0-9_]{1,64}"))throw new IllegalArgumentException("Artículo inválido.");}
+}
