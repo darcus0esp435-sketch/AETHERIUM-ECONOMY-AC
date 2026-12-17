@@ -99,14 +99,14 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         if (command.getName().equalsIgnoreCase("tienda")) {
             if(args.length>=1 && args[0].equalsIgnoreCase("comprar")) {
                 if(!(sender instanceof Player player)){sender.sendMessage("Solo jugadores pueden comprar.");return true;}
-                if(args.length!=6){player.sendMessage("§eUso: /tienda comprar <tienda> <MATERIAL> <cantidad> <demanda> <oferta>");return true;}
+                if(args.length!=4){player.sendMessage("§eUso: /tienda comprar <tienda> <MATERIAL> <cantidad>");return true;}
                 final Material material=Material.matchMaterial(args[2]);
-                final long quantity,demand,supply;
-                try{quantity=Long.parseLong(args[3]);demand=Long.parseLong(args[4]);supply=Long.parseLong(args[5]);}
+                final long quantity;
+                try{quantity=Long.parseLong(args[3]);}
                 catch(NumberFormatException ex){player.sendMessage("§cCantidad/demanda/oferta inválida.");return true;}
-                if(material==null||material.isAir()||quantity<1||quantity>material.getMaxStackSize()||demand<0||supply<0){player.sendMessage("§cArtículo o parámetros inválidos. La cantidad máxima por compra es "+(material==null?64:material.getMaxStackSize())+".");return true;}
+                if(material==null||material.isAir()||quantity<1||quantity>material.getMaxStackSize()){player.sendMessage("§cArtículo o parámetros inválidos. La cantidad máxima por compra es "+(material==null?64:material.getMaxStackSize())+".");return true;}
                 Bukkit.getScheduler().runTaskAsynchronously(this,()->{
-                    try{var purchase=npcMarket.purchase(player.getUniqueId(),args[1],material.name(),quantity,demand,supply);
+                    try{var purchase=npcMarket.purchase(player.getUniqueId(),args[1],material.name(),quantity);
                         Bukkit.getScheduler().runTask(this,()->player.sendMessage("§aCompra confirmada por §e"+purchase.totalPriceAc()+" AC§a. Entrega pendiente: §f"+purchase.deliveryId()+"§a. Usa §e/tienda reclamar§a."));
                     }catch(Exception ex){String msg=ex.getMessage()==null?"Error de compra.":ex.getMessage();Bukkit.getScheduler().runTask(this,()->player.sendMessage("§cCompra cancelada: "+msg));}
                 });return true;
@@ -125,7 +125,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
             if (args.length == 3 && args[0].equalsIgnoreCase("ver")) {
                 Bukkit.getScheduler().runTaskAsynchronously(this,()->{try{var stock=shopStock.get(args[1],args[2].toUpperCase(java.util.Locale.ROOT)); Bukkit.getScheduler().runTask(this,()->sender.sendMessage("§6Stock §e"+stock.shopId()+"/"+stock.itemKey()+"§7: §f"+stock.quantity()));}catch(Exception ex){Bukkit.getScheduler().runTask(this,()->sender.sendMessage("§cError consultando stock."));}});return true;
             }
-            if (args.length != 6 || !args[0].equalsIgnoreCase("precio")) { sender.sendMessage("§eUso: /tienda precio <base_AC> <stock> <stock_objetivo> <demanda> <oferta> | stock <tienda> <MATERIAL> <cantidad> | ver <tienda> <MATERIAL> | comprar <tienda> <MATERIAL> <cantidad> <demanda> <oferta> | reclamar"); return true; }
+            if (args.length != 6 || !args[0].equalsIgnoreCase("precio")) { sender.sendMessage("§eUso: /tienda precio <base_AC> <stock> <stock_objetivo> <demanda> <oferta> | stock <tienda> <MATERIAL> <cantidad> | ver <tienda> <MATERIAL> | comprar <tienda> <MATERIAL> <cantidad> | reclamar"); return true; }
             try { long base=Long.parseLong(args[1]),stock=Long.parseLong(args[2]),target=Long.parseLong(args[3]),demand=Long.parseLong(args[4]),supply=Long.parseLong(args[5]);
                 var market=new ShopPricingService.MarketSnapshot(base,stock,target,demand,supply,getConfig().getDouble("shops.min-price-multiplier",0.50),getConfig().getDouble("shops.max-price-multiplier",2.50));
                 sender.sendMessage("§6AETHERIUM Mercado §8» §fPrecio calculado: §e"+shopPricing.calculatePrice(market)+" AC");
