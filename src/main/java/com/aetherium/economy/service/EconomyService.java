@@ -6,9 +6,12 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.UUID;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Transaction-safe AC account operations. Invoke from an asynchronous executor. */
 public final class EconomyService {
+    public record TransactionRecord(long id, String type, UUID source, UUID target, long amount, String reason, String createdAt) {}
     private final SqliteStorage storage;
     private final long maxBalance;
 
@@ -61,6 +64,29 @@ public final class EconomyService {
                 throw new SQLException("Falló la transferencia", exception);
             } finally { connection.setAutoCommit(true); }
         }
+    }
+
+    public List<TransactionRecord> getRecentTransactions(UUID playerId, int requestedLimit) throws SQLException {
+        int limit = Math.max(1, Math.min(50, requestedLimit));
+        List<TransactionRecord> records = new ArrayList<>();
+        String sql = "SELECT id, transaction_type, source_uuid, target_uuid, amount_ac, reason, created_at " +
+                "FROM economy_transactions WHERE source_uuid = ? OR target_uuid = ? ORDER BY id DESC LIMIT ?";
+        try (Connection connection = storage.open(); PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, playerId.toString());
+            statement.setString(2, playerId.toString());
+            statement.setInt(3, limit);
+            try (ResultSet result = statement.executeQuery()) {
+                while (result.next()) {
+                    String source = result.getString("source_uuid");
+                    String target = result.getString("target_uuid");
+                    records.add(new TransactionRecord(result.getLong("id"), result.getString("transaction_type"),
+                            source == null ? null : UUID.fromString(source),
+                            target == null ? null : UUID.fromString(target),
+                            result.getLong("amount_ac"), result.getString("reason"), result.getString("created_at")));
+                }
+            }
+        }
+        return List.copyOf(records);
     }
 
     private void ensureAccountInTransaction(Connection connection, UUID playerId) throws SQLException {
