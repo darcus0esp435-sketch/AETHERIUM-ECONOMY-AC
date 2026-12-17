@@ -19,7 +19,6 @@ class SqliteNpcMarketServiceTest {
     private SqliteNpcMarketService market;
     private final UUID buyer = UUID.randomUUID();
     private final UUID seller = UUID.randomUUID();
-    private final EconomyService accounts = null;
 
     @BeforeEach void setup() throws Exception {
         storage = new SqliteStorage(temp.resolve("economy.db").toFile());
