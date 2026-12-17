@@ -27,7 +27,7 @@ class SqliteNpcMarketServiceTest {
                 new ShopPricingService(), 1.0, 1.0);
         new ShopStockService(storage).initialize();
         market.initialize();
-        market.registerShop("constellation:merchant", seller, 10, 64);
+        market.registerShop("constellation:merchant", seller, "constellation-entity-1", 10, 64);
         market.setStock("constellation:merchant", "DIAMOND", 12);
         try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
                 "INSERT INTO economy_accounts(uuid,balance_ac) VALUES(?,1000)")) {
