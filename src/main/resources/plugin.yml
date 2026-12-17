@@ -4,11 +4,21 @@ main: com.aetherium.economy.AetheriumEconomyPlugin
 api-version: '1.21'
 author: AETHERIUM Team
 description: Sistema económico modular de AETHERIUM.
+softdepend: [AETHERIUM-DIVINIDADES]
 commands:
   saldo:
     description: Consulta tu saldo de Aether Coins.
     usage: /saldo
     aliases: [balance, money]
+  pagar:
+    description: Envía Aether Coins a un jugador conectado.
+    usage: /pagar <jugador> <cantidad_AC>
+  historial:
+    description: Consulta tus últimos movimientos económicos.
+    usage: /historial
+  tienda:
+    description: Compra en mercados NPC y reclama entregas.
+    usage: /tienda comprar|reclamar|precio|stock|ver
   economia:
     description: Administración del sistema económico.
     usage: /economia reload|info
