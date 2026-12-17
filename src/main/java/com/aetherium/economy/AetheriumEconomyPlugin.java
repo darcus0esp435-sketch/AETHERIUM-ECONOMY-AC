@@ -4,6 +4,7 @@ import com.aetherium.economy.service.EconomyService;
 import com.aetherium.economy.storage.SqliteStorage;
 import com.aetherium.economy.shop.ShopPricingService;
 import com.aetherium.economy.shop.ShopStockService;
+import com.aetherium.economy.shop.NpcShopQuoteService;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -18,6 +19,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     private EconomyService economy;
     private ShopStockService shopStock;
     private final ShopPricingService shopPricing = new ShopPricingService();
+    private NpcShopQuoteService npcShopQuotes;
 
     @Override public void onEnable() {
         saveDefaultConfig();
@@ -28,12 +30,16 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         try { storage.initialize(); shopStock = new ShopStockService(storage); shopStock.initialize(); }
         catch (SQLException exception) { getLogger().severe("No se pudo inicializar SQLite/stock: " + exception.getMessage()); getServer().getPluginManager().disablePlugin(this); return; }
         economy = new EconomyService(storage, maxBalance);
-        getLogger().info("AETHERIUM Economy 0.3.0 habilitado. Moneda: AC.");
+        npcShopQuotes = new NpcShopQuoteService(shopStock, shopPricing,
+                getConfig().getDouble("shops.min-price-multiplier", 0.50),
+                getConfig().getDouble("shops.max-price-multiplier", 2.50));
+        getLogger().info("AETHERIUM Economy 0.4.1 habilitado. Moneda: AC.");
     }
     @Override public void onDisable() { getLogger().info("AETHERIUM Economy detenido."); }
     public EconomyService economy() { return economy; }
     public ShopStockService shopStock() { return shopStock; }
     public ShopPricingService shopPricing() { return shopPricing; }
+    public NpcShopQuoteService npcShopQuotes() { return npcShopQuotes; }
 
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (command.getName().equalsIgnoreCase("saldo")) {
@@ -86,7 +92,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         if (command.getName().equalsIgnoreCase("economia")) {
             if (!sender.hasPermission("aetherium.economy.admin")) { sender.sendMessage("§cNo tienes permiso."); return true; }
             if(args.length==1 && args[0].equalsIgnoreCase("reload")){reloadConfig();sender.sendMessage("§aConfiguración recargada.");return true;}
-            sender.sendMessage("§6AETHERIUM Economy §7v0.3.0 §8| §fAC · SQLite + stock persistente"); sender.sendMessage("§7Uso: /economia info | /economia reload"); return true;
+            sender.sendMessage("§6AETHERIUM Economy §7v0.4.1 §8| §fAC · SQLite + stock persistente"); sender.sendMessage("§7Uso: /economia info | /economia reload"); return true;
         }
         return false;
     }
