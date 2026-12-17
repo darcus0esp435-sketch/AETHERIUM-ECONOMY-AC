@@ -6,11 +6,11 @@ Sistema económico modular para AETHERIUM MMORPG.
 - Java: 21
 - Moneda única: Aether Coins (AC)
 - Persistencia inicial: SQLite (diseñada para futura migración a MySQL)
-- Versión inicial: 0.1.0
+- Versión: 0.2.0
 
 ## Estado de esta base
 
-Incluye estructura Gradle, plugin Paper, configuración, denominaciones AC, almacenamiento SQLite, servicio de cuentas y transferencias transaccionales con auditoría, comandos iniciales y workflow CI.
+Incluye estructura Gradle, plugin Paper, configuración, siete denominaciones AC, almacenamiento SQLite, cuentas, transferencias transaccionales, pagos entre jugadores e historial auditado, con workflow CI.
 
 **No representa todavía el sistema económico completo.** Bancos, tiendas, subastas, empresas, NPC, reinos, préstamos, rutas, simulación y GUI se incorporarán por etapas.
 
@@ -27,6 +27,8 @@ El JAR final se genera en `build/libs/`.
 ## Comandos
 
 - `/saldo`: crea la cuenta si no existe y consulta el saldo.
+- `/pagar <jugador> <cantidad_AC>`: transfiere AC a un jugador conectado con débito/crédito atómicos.
+- `/historial`: consulta los últimos diez movimientos auditados.
 - `/economia info`: muestra información del plugin (permiso admin).
 - `/economia reload`: recarga config.yml (permiso admin).
 
