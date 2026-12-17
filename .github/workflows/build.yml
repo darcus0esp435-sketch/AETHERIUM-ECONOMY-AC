@@ -23,6 +23,8 @@ jobs:
           java-version: '21'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12.1'
       - name: Build and test
         run: gradle clean test shadowJar --no-daemon
       - name: Upload plugin JAR
