@@ -2,6 +2,7 @@ package com.aetherium.economy;
 
 import com.aetherium.economy.service.EconomyService;
 import com.aetherium.economy.storage.SqliteStorage;
+import com.aetherium.economy.shop.ShopPricingService;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -15,6 +16,7 @@ import java.util.UUID;
 public final class AetheriumEconomyPlugin extends JavaPlugin {
     private SqliteStorage storage;
     private EconomyService economy;
+    private final ShopPricingService shopPricing = new ShopPricingService();
 
     @Override public void onEnable() {
         saveDefaultConfig();
@@ -25,7 +27,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         try { storage.initialize(); }
         catch (SQLException exception) { getLogger().severe("No se pudo inicializar SQLite: " + exception.getMessage()); getServer().getPluginManager().disablePlugin(this); return; }
         economy = new EconomyService(storage, maxBalance);
-        getLogger().info("AETHERIUM Economy 0.2.0 habilitado. Moneda: AC.");
+        getLogger().info("AETHERIUM Economy 0.3.0 habilitado. Moneda: AC.");
     }
 
     @Override public void onDisable() { getLogger().info("AETHERIUM Economy detenido."); }
@@ -95,12 +97,28 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
             return true;
         }
 
+        if (command.getName().equalsIgnoreCase("tienda")) {
+            if (!sender.hasPermission("aetherium.economy.admin")) { sender.sendMessage("§cNo tienes permiso para consultar precios de mercado."); return true; }
+            if (args.length != 6 || !args[0].equalsIgnoreCase("precio")) {
+                sender.sendMessage("§eUso: /tienda precio <base_AC> <stock> <stock_objetivo> <demanda> <oferta>"); return true;
+            }
+            try {
+                long base = Long.parseLong(args[1]), stock = Long.parseLong(args[2]);
+                long target = Long.parseLong(args[3]), demand = Long.parseLong(args[4]), supply = Long.parseLong(args[5]);
+                var market = new ShopPricingService.MarketSnapshot(base, stock, target, demand, supply,
+                        getConfig().getDouble("shops.min-price-multiplier", 0.50),
+                        getConfig().getDouble("shops.max-price-multiplier", 2.50));
+                sender.sendMessage("§6AETHERIUM Mercado §8» §fPrecio calculado: §e" + shopPricing.calculatePrice(market) + " AC");
+            } catch (IllegalArgumentException ex) { sender.sendMessage("§cDatos de mercado inválidos: " + ex.getMessage()); }
+            return true;
+        }
+
         if (command.getName().equalsIgnoreCase("economia")) {
             if (!sender.hasPermission("aetherium.economy.admin")) { sender.sendMessage("§cNo tienes permiso."); return true; }
             if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
                 reloadConfig(); sender.sendMessage("§aConfiguración de AETHERIUM Economy recargada."); return true;
             }
-            sender.sendMessage("§6AETHERIUM Economy §7v0.2.0 §8| §fMoneda: AC §8| §fAlmacenamiento: SQLite");
+            sender.sendMessage("§6AETHERIUM Economy §7v0.3.0 §8| §fMoneda: AC §8| §fAlmacenamiento: SQLite");
             sender.sendMessage("§7Uso: /economia info | /economia reload");
             return true;
         }
