@@ -30,7 +30,7 @@ jobs:
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
-          name: AETHERIUM-ECONOMY-AC-0.2.0
+          name: AETHERIUM-ECONOMY-AC-${{ github.sha }}
           path: build/libs/*.jar
           if-no-files-found: error
           retention-days: 14
