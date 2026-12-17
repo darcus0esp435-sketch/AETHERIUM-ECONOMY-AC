@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 /** Atomic AC checkout: account debit, merchant credit, stock decrement and delivery receipt share one SQLite transaction. */
 public final class SqliteNpcMarketService implements NpcMarketApi {
@@ -18,6 +19,7 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
     private final ShopPricingService pricing;
     private final double minMultiplier;
     private final double maxMultiplier;
+    private volatile Consumer<Purchase> purchaseListener = ignored -> {};
 
     public SqliteNpcMarketService(SqliteStorage storage, long maxBalance, ShopPricingService pricing,
                                   double minMultiplier, double maxMultiplier) {
@@ -28,23 +30,26 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         this.maxMultiplier = maxMultiplier;
     }
 
+    public void setPurchaseListener(Consumer<Purchase> listener) { this.purchaseListener = listener == null ? ignored -> {} : listener; }
+
     public void initialize() throws SQLException {
         try (Connection c = storage.open(); var s = c.createStatement()) {
-            s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_shops (shop_id TEXT PRIMARY KEY, seller_uuid TEXT NOT NULL, base_price_ac INTEGER NOT NULL CHECK(base_price_ac>0), target_stock INTEGER NOT NULL CHECK(target_stock>0))");
+            s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_shops (shop_id TEXT PRIMARY KEY, seller_uuid TEXT NOT NULL, owner_entity_id TEXT NOT NULL DEFAULT '', base_price_ac INTEGER NOT NULL CHECK(base_price_ac>0), target_stock INTEGER NOT NULL CHECK(target_stock>0))");
+            try { s.executeUpdate("ALTER TABLE npc_market_shops ADD COLUMN owner_entity_id TEXT NOT NULL DEFAULT ''"); } catch (SQLException ignored) { /* column already exists on new schema */ }
             s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_metrics (shop_id TEXT NOT NULL, item_key TEXT NOT NULL, demand_count INTEGER NOT NULL DEFAULT 0, supply_count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(shop_id,item_key))");
             s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_deliveries (delivery_uuid TEXT PRIMARY KEY, buyer_uuid TEXT NOT NULL, shop_id TEXT NOT NULL, item_key TEXT NOT NULL, quantity INTEGER NOT NULL CHECK(quantity>0), total_price_ac INTEGER NOT NULL CHECK(total_price_ac>0), created_at INTEGER NOT NULL, delivered INTEGER NOT NULL DEFAULT 0)");
             s.executeUpdate("CREATE INDEX IF NOT EXISTS idx_npc_market_deliveries_buyer ON npc_market_deliveries(buyer_uuid,delivered,created_at)");
         }
     }
 
-    @Override public void registerShop(String shopId, UUID sellerAccount, long basePriceAc, long targetStock) throws SQLException {
+    @Override public void registerShop(String shopId, UUID sellerAccount, String ownerEntityId, long basePriceAc, long targetStock) throws SQLException {
         validateShop(shopId);
         Objects.requireNonNull(sellerAccount);
         if (sellerAccount.equals(new UUID(0, 0)) || basePriceAc <= 0 || targetStock <= 0)
             throw new IllegalArgumentException("Datos de tienda inválidos.");
         try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
-                "INSERT INTO npc_market_shops(shop_id,seller_uuid,base_price_ac,target_stock) VALUES(?,?,?,?) ON CONFLICT(shop_id) DO UPDATE SET seller_uuid=excluded.seller_uuid,base_price_ac=excluded.base_price_ac,target_stock=excluded.target_stock")) {
-            p.setString(1, shopId); p.setString(2, sellerAccount.toString()); p.setLong(3, basePriceAc); p.setLong(4, targetStock); p.executeUpdate();
+                "INSERT INTO npc_market_shops(shop_id,seller_uuid,owner_entity_id,base_price_ac,target_stock) VALUES(?,?,?,?,?) ON CONFLICT(shop_id) DO UPDATE SET seller_uuid=excluded.seller_uuid,owner_entity_id=excluded.owner_entity_id,base_price_ac=excluded.base_price_ac,target_stock=excluded.target_stock")) {
+            p.setString(1, shopId); p.setString(2, sellerAccount.toString()); p.setString(3, ownerEntityId == null ? "" : ownerEntityId); p.setLong(4, basePriceAc); p.setLong(5, targetStock); p.executeUpdate();
         }
         ensureAccount(sellerAccount);
     }
@@ -138,7 +143,9 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
                 }
                 recordDemand(c, shopId, itemKey, quantity);
                 c.commit();
-                return new Purchase(deliveryId,buyer,shopId,itemKey,quantity,total,shop.seller());
+                Purchase receipt = new Purchase(deliveryId,buyer,shopId,itemKey,quantity,total,shop.seller(),shop.ownerEntityId());
+                try { purchaseListener.accept(receipt); } catch (RuntimeException ignored) { /* committed trade is never rolled back by notifications */ }
+                return receipt;
             } catch (Exception ex) {
                 c.rollback();
                 if (ex instanceof SQLException sql) throw sql;
@@ -183,8 +190,8 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
     private long stock(String shop,String item)throws SQLException{try(Connection c=storage.open()){return stock(c,shop,item);}}
     private long stock(Connection c,String shop,String item)throws SQLException{try(PreparedStatement p=c.prepareStatement("SELECT quantity FROM shop_stock WHERE shop_id=? AND item_key=?")){p.setString(1,shop);p.setString(2,item);try(ResultSet r=p.executeQuery()){return r.next()?r.getLong(1):0;}}}
     private ShopData shop(String id)throws SQLException{try(Connection c=storage.open()){return shop(c,id);}}
-    private ShopData shop(Connection c,String id)throws SQLException{try(PreparedStatement p=c.prepareStatement("SELECT seller_uuid,base_price_ac,target_stock FROM npc_market_shops WHERE shop_id=?")){p.setString(1,id);try(ResultSet r=p.executeQuery()){if(!r.next())throw new IllegalArgumentException("Tienda desconocida: "+id);return new ShopData(UUID.fromString(r.getString(1)),r.getLong(2),r.getLong(3));}}}
-    private record ShopData(UUID seller,long basePrice,long targetStock){}
+    private ShopData shop(Connection c,String id)throws SQLException{try(PreparedStatement p=c.prepareStatement("SELECT seller_uuid,base_price_ac,target_stock,owner_entity_id FROM npc_market_shops WHERE shop_id=?")){p.setString(1,id);try(ResultSet r=p.executeQuery()){if(!r.next())throw new IllegalArgumentException("Tienda desconocida: "+id);return new ShopData(UUID.fromString(r.getString(1)),r.getLong(2),r.getLong(3),r.getString(4));}}}
+    private record ShopData(UUID seller,long basePrice,long targetStock,String ownerEntityId){}
     private static void validateShop(String id){if(id==null||!id.matches("[a-z0-9_.:-]{2,96}"))throw new IllegalArgumentException("ID de tienda inválido.");}
     private static void validateItem(String id){if(id==null||!id.matches("[A-Z0-9_]{1,64}"))throw new IllegalArgumentException("Artículo inválido.");}
 }
