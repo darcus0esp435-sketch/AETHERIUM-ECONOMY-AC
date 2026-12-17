@@ -15,6 +15,10 @@ commands:
   historial:
     description: Consulta tus últimos movimientos económicos.
     usage: /historial
+  tienda:
+    description: Calcula un precio de mercado dinámico (administración).
+    usage: /tienda precio <base_AC> <stock> <stock_objetivo> <demanda> <oferta>
+    permission: aetherium.economy.admin
   economia:
     description: Administración del sistema económico.
     usage: /economia reload|info
