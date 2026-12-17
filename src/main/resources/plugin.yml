@@ -16,9 +16,8 @@ commands:
     description: Consulta tus últimos movimientos económicos.
     usage: /historial
   tienda:
-    description: Administra stock y consulta precios de mercado.
-    usage: /tienda precio|stock|ver
-    permission: aetherium.economy.admin
+    description: Compra en mercados NPC y reclama entregas.
+    usage: /tienda comprar|reclamar|precio|stock|ver
   economia:
     description: Administración del sistema económico.
     usage: /economia reload|info
