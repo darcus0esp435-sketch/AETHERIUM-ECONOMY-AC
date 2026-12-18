@@ -22,6 +22,8 @@ import java.util.Optional;
  * objeto creado por comandos de otros plugins, copiado o editado no puede convertirse en dinero.
  */
 public final class CoinItems {
+    private static final java.util.Set<String> KNOWN_MODELS =
+            java.util.Set.of("copper", "iron", "silver", "gold", "platinum", "mithril", "aetherium");
     private final NamespacedKey serialKey, denominationKey, valueKey, signatureKey;
 
     public CoinItems(Plugin plugin) {
@@ -54,6 +56,8 @@ public final class CoinItems {
                 Component.text("Serie: " + token.serial().substring(0, 8), NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false),
                 Component.text("Canjea con /depositar", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false)));
         meta.setMaxStackSize(1);
+        if (KNOWN_MODELS.contains(token.denomination())) // textura del resource pack (opcional en el cliente)
+            meta.setItemModel(new NamespacedKey("aetherium", "coin_" + token.denomination()));
         PersistentDataContainer pdc = meta.getPersistentDataContainer();
         pdc.set(serialKey, PersistentDataType.STRING, token.serial());
         pdc.set(denominationKey, PersistentDataType.STRING, token.denomination());
