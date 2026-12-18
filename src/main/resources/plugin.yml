@@ -21,9 +21,33 @@ commands:
     usage: /tienda comprar|reclamar|precio|stock|ver
   economia:
     description: Administración del sistema económico.
-    usage: /economia reload|info
+    usage: /economia info|reload|dar|quitar|bloquear|desbloquear|auditoria|integridad|respaldo
     permission: aetherium.economy.admin
+  retirar:
+    description: Convierte saldo en monedas físicas firmadas.
+    usage: /retirar <cantidad_AC>
+    permission: aetherium.economy.coins
+  depositar:
+    description: Canjea las monedas físicas de tu inventario por saldo.
+    usage: /depositar
+    permission: aetherium.economy.coins
 permissions:
+  aetherium.economy.coins:
+    description: Usar monedas físicas (/retirar, /depositar).
+    default: true
   aetherium.economy.admin:
-    description: Administración de AETHERIUM Economy.
+    description: Administración de AETHERIUM Economy (incluye todos los permisos admin).
     default: op
+    children:
+      aetherium.economy.admin.mint: true
+      aetherium.economy.admin.burn: true
+      aetherium.economy.admin.freeze: true
+      aetherium.economy.admin.audit: true
+      aetherium.economy.admin.integrity: true
+      aetherium.economy.admin.backup: true
+  aetherium.economy.admin.mint: {description: Emitir AC, default: false}
+  aetherium.economy.admin.burn: {description: Destruir AC, default: false}
+  aetherium.economy.admin.freeze: {description: Bloquear cuentas, default: false}
+  aetherium.economy.admin.audit: {description: Ver auditoría, default: false}
+  aetherium.economy.admin.integrity: {description: Verificar integridad, default: false}
+  aetherium.economy.admin.backup: {description: Crear respaldos, default: false}

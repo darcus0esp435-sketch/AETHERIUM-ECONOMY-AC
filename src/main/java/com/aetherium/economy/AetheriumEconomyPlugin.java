@@ -7,6 +7,16 @@ import com.aetherium.economy.shop.ShopStockService;
 import com.aetherium.economy.shop.NpcShopQuoteService;
 import com.aetherium.economy.shop.NpcMarketApi;
 import com.aetherium.economy.shop.SqliteNpcMarketService;
+import com.aetherium.economy.admin.AdminEconomyService;
+import com.aetherium.economy.admin.IntegrityService;
+import com.aetherium.economy.coins.CoinDenominations;
+import com.aetherium.economy.coins.CoinService;
+import com.aetherium.economy.coins.CoinSigner;
+import com.aetherium.economy.paper.CoinItems;
+import com.aetherium.economy.paper.CoinProtectionListener;
+import com.aetherium.economy.paper.CoinSecretStore;
+import com.aetherium.economy.paper.ExtendedCommands;
+import com.aetherium.economy.service.AmountParser;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -31,6 +41,11 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     private NpcShopQuoteService npcShopQuotes;
     private SqliteNpcMarketService npcMarket;
     private NamespacedKey deliveryKey;
+    private CoinService coinService;
+    private AdminEconomyService adminService;
+    private IntegrityService integrityService;
+    private ExtendedCommands extended;
+    private File backupDir;
 
     @Override public void onEnable() {
         saveDefaultConfig();
@@ -49,19 +64,66 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
                     getConfig().getDouble("shops.min-price-multiplier",0.50),
                     getConfig().getDouble("shops.max-price-multiplier",2.50));
             npcMarket.initialize();
-        } catch (SQLException exception) {
+            wireCoinsAndAdmin(maxBalance);
+        } catch (SQLException | java.io.IOException | RuntimeException exception) {
             getLogger().severe("No se pudo inicializar SQLite/mercados: " + exception.getMessage());
             getServer().getPluginManager().disablePlugin(this); return;
         }
         deliveryKey = new NamespacedKey(this,"market_delivery");
         npcMarket.setPurchaseListener(purchase -> Bukkit.getScheduler().runTask(this, () -> recordDivinityMarketPurchase(purchase)));
         getServer().getServicesManager().register(NpcMarketApi.class,npcMarket,this,ServicePriority.Normal);
+        scheduleBackups();
         getLogger().info("AETHERIUM Economy "+getPluginMeta().getVersion()+" habilitado. Checkout NPC transaccional y API de mercados.");
     }
     @Override public void onDisable() {
         if(npcMarket!=null)getServer().getServicesManager().unregister(NpcMarketApi.class,npcMarket);
         getLogger().info("AETHERIUM Economy detenido.");
     }
+    private void wireCoinsAndAdmin(long maxBalance) throws SQLException, java.io.IOException {
+        java.util.Map<String, Long> configured = new java.util.LinkedHashMap<>();
+        var section = getConfig().getConfigurationSection("currency.physical-denominations");
+        if (section != null) for (String key : section.getKeys(false)) configured.put(key, section.getLong(key));
+        CoinDenominations denominations = configured.isEmpty() ? CoinDenominations.defaults() : CoinDenominations.of(configured);
+        byte[] secret = CoinSecretStore.loadOrCreate(new File(getDataFolder(), "coin-secret.key").toPath());
+        coinService = new CoinService(storage, denominations, new CoinSigner(secret), maxBalance,
+                getConfig().getInt("coins.max-per-withdraw", 36));
+        adminService = new AdminEconomyService(storage, maxBalance,
+                getConfig().getLong("emission.max-per-operation", 1_000_000_000_000L),
+                getConfig().getLong("emission.max-per-day", 10_000_000_000_000L));
+        integrityService = new IntegrityService(storage);
+        backupDir = new File(getDataFolder(), getConfig().getString("backup.directory", "backups"));
+        CoinItems items = new CoinItems(this);
+        getServer().getPluginManager().registerEvents(new CoinProtectionListener(items), this);
+        extended = new ExtendedCommands(this, coinService, adminService, integrityService, items, backupDir);
+        var report = integrityService.check();
+        if (report.ok()) getLogger().info("Integridad económica correcta al iniciar (" + report.accounts() + " cuentas).");
+        else getLogger().severe("¡INTEGRIDAD ECONÓMICA ROTA! Diferencia de " + report.difference() + " AC. Revisa /economia integridad y la auditoría.");
+    }
+
+    /** Crea un respaldo consistente (VACUUM INTO) y aplica la retención configurada. Llamar fuera del hilo principal. */
+    public File runBackup() throws SQLException {
+        if (!backupDir.exists() && !backupDir.mkdirs()) throw new SQLException("No se pudo crear " + backupDir);
+        File target = new File(backupDir, ExtendedCommands.backupName());
+        storage.backupTo(target);
+        File[] existing = backupDir.listFiles((d, n) -> n.startsWith("economy-") && n.endsWith(".db"));
+        int keep = Math.max(1, getConfig().getInt("backup.keep", 10));
+        if (existing != null && existing.length > keep) {
+            java.util.Arrays.sort(existing, java.util.Comparator.comparing(File::getName));
+            for (int i = 0; i < existing.length - keep; i++)
+                if (!existing[i].delete()) getLogger().warning("No se pudo borrar el respaldo antiguo " + existing[i].getName());
+        }
+        return target;
+    }
+
+    private void scheduleBackups() {
+        long minutes = getConfig().getLong("backup.interval-minutes", 360);
+        if (minutes <= 0 || backupDir == null) return;
+        long ticks = minutes * 60L * 20L;
+        Bukkit.getScheduler().runTaskTimerAsynchronously(this, () -> {
+            try { runBackup(); } catch (Exception ex) { getLogger().severe("Respaldo automático fallido: " + ex.getMessage()); }
+        }, ticks, ticks);
+    }
+
     public EconomyService economy() { return economy; }
     public ShopStockService shopStock() { return shopStock; }
     public ShopPricingService shopPricing() { return shopPricing; }
@@ -69,6 +131,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     public NpcMarketApi npcMarket() { return npcMarket; }
 
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (extended != null && extended.handle(sender, command, args)) return true;
         if (command.getName().equalsIgnoreCase("saldo")) {
             if (!(sender instanceof Player player)) { sender.sendMessage("Este comando es solo para jugadores."); return true; }
             UUID id = player.getUniqueId();
@@ -84,7 +147,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
             Player target = Bukkit.getPlayerExact(args[0]);
             if (target == null) { sender.sendMessage("§cEl destinatario debe estar conectado."); return true; }
             final long amount;
-            try { amount = Long.parseLong(args[1]); } catch (NumberFormatException ex) { sender.sendMessage("§cCantidad inválida."); return true; }
+            try { amount = AmountParser.parse(args[1]); } catch (NumberFormatException ex) { sender.sendMessage("§cCantidad inválida."); return true; }
             if (amount <= 0 || source.getUniqueId().equals(target.getUniqueId())) { sender.sendMessage("§cCantidad inválida o destinatario igual al emisor."); return true; }
             Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
                 try { economy.ensureAccount(source.getUniqueId(), getConfig().getLong("limits.starting-balance", 0)); economy.ensureAccount(target.getUniqueId(), getConfig().getLong("limits.starting-balance", 0)); economy.transfer(source.getUniqueId(), target.getUniqueId(), amount, "player-transfer");
@@ -137,7 +200,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         if (command.getName().equalsIgnoreCase("economia")) {
             if (!sender.hasPermission("aetherium.economy.admin")) { sender.sendMessage("§cNo tienes permiso."); return true; }
             if(args.length==1 && args[0].equalsIgnoreCase("reload")){reloadConfig();sender.sendMessage("§aConfiguración recargada.");return true;}
-            sender.sendMessage("§6AETHERIUM Economy §7v"+getPluginMeta().getVersion()+" §8| §fAC · SQLite + mercados NPC transaccionales"); sender.sendMessage("§7Uso: /economia info | /economia reload"); return true;
+            sender.sendMessage("§6AETHERIUM Economy §7v"+getPluginMeta().getVersion()+" §8| §fAC · SQLite + mercados NPC transaccionales"); sender.sendMessage("§7Uso: /economia info | reload | dar | quitar | bloquear | desbloquear | auditoria | integridad | respaldo"); return true;
         }
         return false;
     }
