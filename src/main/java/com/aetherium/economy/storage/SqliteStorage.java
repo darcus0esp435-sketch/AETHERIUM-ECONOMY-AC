@@ -3,6 +3,8 @@ package com.aetherium.economy.storage;
 import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
@@ -26,6 +28,88 @@ public final class SqliteStorage {
             statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_economy_transactions_target ON economy_transactions(target_uuid)");
             statement.executeUpdate("CREATE TABLE IF NOT EXISTS economy_schema_version (version INTEGER NOT NULL)");
             statement.executeUpdate("INSERT INTO economy_schema_version(version) SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM economy_schema_version)");
+        }
+        try (Connection connection = open()) { migrate(connection); }
+    }
+
+    /** Versión de esquema que esta versión del plugin sabe manejar. */
+    public static final int LATEST_SCHEMA_VERSION = 2;
+
+    /** Versión de esquema registrada en la base de datos. */
+    public int schemaVersion() throws SQLException {
+        try (Connection connection = open(); Statement statement = connection.createStatement();
+             ResultSet result = statement.executeQuery("SELECT MAX(version) FROM economy_schema_version")) {
+            return result.next() ? result.getInt(1) : 1;
+        }
+    }
+
+    private void migrate(Connection connection) throws SQLException {
+        int version;
+        try (Statement statement = connection.createStatement();
+             ResultSet result = statement.executeQuery("SELECT MAX(version) FROM economy_schema_version")) {
+            version = result.next() ? result.getInt(1) : 1;
+        }
+        if (version > LATEST_SCHEMA_VERSION) {
+            throw new SQLException("La base de datos usa el esquema v" + version + ", más nuevo que el soportado por este plugin (v"
+                    + LATEST_SCHEMA_VERSION + "). No se modifica.");
+        }
+        if (version < 2) migrateToV2(connection);
+    }
+
+    /**
+     * v2: cuentas bloqueables, monedas físicas, registro de auditoría administrativa, y una entrada
+     * LEGACY_BASELINE que registra en el libro el dinero que ya existía antes de que hubiera libro de emisión,
+     * para que la comprobación de integridad (circulante + monedas = emitido - destruido) sea válida.
+     */
+    private void migrateToV2(Connection connection) throws SQLException {
+        connection.setAutoCommit(false);
+        try (Statement statement = connection.createStatement()) {
+            if (!hasColumn(connection, "economy_accounts", "frozen")) {
+                statement.executeUpdate("ALTER TABLE economy_accounts ADD COLUMN frozen INTEGER NOT NULL DEFAULT 0");
+            }
+            statement.executeUpdate("CREATE TABLE IF NOT EXISTS economy_coins (serial TEXT PRIMARY KEY, denomination TEXT NOT NULL, value_ac INTEGER NOT NULL CHECK(value_ac > 0), status TEXT NOT NULL CHECK(status IN ('ISSUED','REDEEMED')), issued_to TEXT NOT NULL, issued_at INTEGER NOT NULL, redeemed_by TEXT, redeemed_at INTEGER)");
+            statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_economy_coins_status ON economy_coins(status)");
+            statement.executeUpdate("CREATE TABLE IF NOT EXISTS economy_audit (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, actor TEXT NOT NULL, action TEXT NOT NULL, target TEXT, amount_ac INTEGER NOT NULL DEFAULT 0, reason TEXT NOT NULL)");
+            statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_economy_transactions_type ON economy_transactions(transaction_type, created_at)");
+            statement.executeUpdate("INSERT INTO economy_transactions(transaction_type, source_uuid, target_uuid, amount_ac, reason) "
+                    + "SELECT 'LEGACY_BASELINE', NULL, NULL, SUM(balance_ac), 'schema v2: suministro existente antes del libro de emisión' "
+                    + "FROM economy_accounts HAVING SUM(balance_ac) > 0");
+            statement.executeUpdate("UPDATE economy_schema_version SET version = 2");
+            connection.commit();
+        } catch (SQLException | RuntimeException exception) {
+            connection.rollback();
+            throw exception;
+        } finally {
+            connection.setAutoCommit(true);
+        }
+    }
+
+    private static boolean hasColumn(Connection connection, String table, String column) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("SELECT 1 FROM pragma_table_info(?) WHERE name = ?")) {
+            statement.setString(1, table);
+            statement.setString(2, column);
+            try (ResultSet result = statement.executeQuery()) { return result.next(); }
+        }
+    }
+
+    /** Copia consistente en caliente ({@code VACUUM INTO}). Nunca sobrescribe un archivo existente. */
+    public void backupTo(File target) throws SQLException {
+        File absolute = target.getAbsoluteFile();
+        if (absolute.exists()) throw new SQLException("El destino de la copia ya existe: " + absolute);
+        File parent = absolute.getParentFile();
+        if (parent != null && !parent.exists() && !parent.mkdirs()) throw new SQLException("No se pudo crear " + parent);
+        try (Connection connection = open(); Statement statement = connection.createStatement()) {
+            statement.execute("VACUUM INTO '" + absolute.getPath().replace("'", "''") + "'");
+        }
+    }
+
+    /** Resultado de {@code PRAGMA integrity_check}; "ok" si la base está sana. */
+    public String integrityCheck() throws SQLException {
+        try (Connection connection = open(); Statement statement = connection.createStatement();
+             ResultSet result = statement.executeQuery("PRAGMA integrity_check")) {
+            StringBuilder out = new StringBuilder();
+            while (result.next()) { if (out.length() > 0) out.append("; "); out.append(result.getString(1)); }
+            return out.toString();
         }
     }
 

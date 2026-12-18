@@ -122,6 +122,8 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
                 long total = Math.multiplyExact(unit, quantity);
                 ensureAccount(c, buyer);
                 ensureAccount(c, shop.seller());
+                com.aetherium.economy.service.AccountGuard.requireActive(c, buyer);
+                com.aetherium.economy.service.AccountGuard.requireActive(c, shop.seller());
                 try (PreparedStatement debit = c.prepareStatement("UPDATE economy_accounts SET balance_ac=balance_ac-?,updated_at=CURRENT_TIMESTAMP WHERE uuid=? AND balance_ac>=?")) {
                     debit.setLong(1,total); debit.setString(2,buyer.toString()); debit.setLong(3,total);
                     if (debit.executeUpdate()!=1) throw new IllegalStateException("Saldo insuficiente.");
