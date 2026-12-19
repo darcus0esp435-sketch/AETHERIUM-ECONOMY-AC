@@ -14,7 +14,10 @@ import com.aetherium.economy.coins.CoinService;
 import com.aetherium.economy.coins.CoinSigner;
 import com.aetherium.economy.bank.BankService;
 import com.aetherium.economy.paper.BankCommands;
+import com.aetherium.economy.api.EconomyApi;
+import com.aetherium.economy.paper.CommandCompleter;
 import com.aetherium.economy.paper.CoinItems;
+import com.aetherium.economy.service.EconomyApiImpl;
 import com.aetherium.economy.paper.CoinProtectionListener;
 import com.aetherium.economy.paper.CoinSecretStore;
 import com.aetherium.economy.paper.ExtendedCommands;
@@ -49,6 +52,8 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     private ExtendedCommands extended;
     private BankService bankService;
     private BankCommands bankCommands;
+    private EconomyApi economyApi;
+    private final CommandCompleter completer = new CommandCompleter();
     private File backupDir;
 
     @Override public void onEnable() {
@@ -76,12 +81,15 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         deliveryKey = new NamespacedKey(this,"market_delivery");
         npcMarket.setPurchaseListener(purchase -> Bukkit.getScheduler().runTask(this, () -> recordDivinityMarketPurchase(purchase)));
         getServer().getServicesManager().register(NpcMarketApi.class,npcMarket,this,ServicePriority.Normal);
+        economyApi = new EconomyApiImpl(getConfig().getString("currency.code", "AC"), economy, bankService);
+        getServer().getServicesManager().register(EconomyApi.class, economyApi, this, ServicePriority.Normal);
         scheduleBackups();
         scheduleInterest();
         getLogger().info("AETHERIUM Economy "+getPluginMeta().getVersion()+" habilitado. Checkout NPC transaccional y API de mercados.");
     }
     @Override public void onDisable() {
         if(npcMarket!=null)getServer().getServicesManager().unregister(NpcMarketApi.class,npcMarket);
+        if(economyApi!=null)getServer().getServicesManager().unregister(EconomyApi.class,economyApi);
         getLogger().info("AETHERIUM Economy detenido.");
     }
     private void wireCoinsAndAdmin(long maxBalance) throws SQLException, java.io.IOException {
@@ -97,7 +105,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
                 getConfig().getLong("emission.max-per-day", 10_000_000_000_000L));
         integrityService = new IntegrityService(storage);
         bankService = new BankService(storage, maxBalance, () -> java.time.LocalDate.now(java.time.ZoneOffset.UTC).toEpochDay());
-        bankCommands = new BankCommands(this, bankService);
+        bankCommands = new BankCommands(this, bankService, economy);
         backupDir = new File(getDataFolder(), getConfig().getString("backup.directory", "backups"));
         CoinItems items = new CoinItems(this);
         getServer().getPluginManager().registerEvents(new CoinProtectionListener(items), this);
@@ -152,6 +160,9 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     public NpcShopQuoteService npcShopQuotes() { return npcShopQuotes; }
     public NpcMarketApi npcMarket() { return npcMarket; }
 
+    @Override public java.util.List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        return completer.complete(sender, command, args);
+    }
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (extended != null && extended.handle(sender, command, args)) return true;
         if (bankCommands != null && bankCommands.handle(sender, command, args)) return true;

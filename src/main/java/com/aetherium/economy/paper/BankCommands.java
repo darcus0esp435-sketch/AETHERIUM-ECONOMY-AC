@@ -15,12 +15,22 @@ import java.util.UUID;
 public final class BankCommands {
     private final AetheriumEconomyPlugin plugin;
     private final BankService bank;
+    private final com.aetherium.economy.service.EconomyService economy;
 
-    public BankCommands(AetheriumEconomyPlugin plugin, BankService bank) { this.plugin = plugin; this.bank = bank; }
+    public BankCommands(AetheriumEconomyPlugin plugin, BankService bank, com.aetherium.economy.service.EconomyService economy) { this.plugin = plugin; this.bank = bank; this.economy = economy; }
 
     public boolean handle(CommandSender sender, Command command, String[] args) {
-        if (!command.getName().equalsIgnoreCase("banco")) return false;
+        boolean wealth = command.getName().equalsIgnoreCase("patrimonio");
+        if (!wealth && !command.getName().equalsIgnoreCase("banco")) return false;
         if (!(sender instanceof Player player)) { sender.sendMessage("Solo jugadores."); return true; }
+        if (wealth) {
+            UUID me = player.getUniqueId();
+            run(player, () -> {
+                long wallet = economy.getBalance(me), saved = bank.balance(me);
+                return "§6Patrimonio §8» §fMonedero: §e" + wallet + " AC §8| §fBanco: §e" + saved + " AC §8| §fTotal: §a" + Math.addExact(wallet, saved) + " AC";
+            });
+            return true;
+        }
         String sub = args.length == 0 ? "saldo" : args[0].toLowerCase(Locale.ROOT);
         UUID id = player.getUniqueId();
         switch (sub) {

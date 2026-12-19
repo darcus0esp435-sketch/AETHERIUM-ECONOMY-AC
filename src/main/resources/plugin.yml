@@ -23,6 +23,10 @@ commands:
     description: Administración del sistema económico.
     usage: /economia info|reload|dar|quitar|bloquear|desbloquear|auditoria|integridad|respaldo
     permission: aetherium.economy.admin
+  patrimonio:
+    description: Muestra tu monedero, ahorros y total.
+    usage: /patrimonio
+    permission: aetherium.economy.bank
   banco:
     description: Ahorros bancarios en Aether Coins.
     usage: /banco [saldo] | depositar <cantidad> | retirar <cantidad>

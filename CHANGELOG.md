@@ -48,3 +48,8 @@ Si el servidor se corta justo después de reclamar una entrega y antes de entreg
 
 ### Limitación conocida
 El interés se calcula sobre el saldo bancario al ejecutarse el abono diario: quien deposita justo antes y retira justo después puede cobrar un día. Los topes y la tasa 0 por defecto limitan el efecto; un cálculo por saldo mínimo diario queda para una versión posterior.
+
+## 0.7.0 - API pública, autocompletado y /patrimonio
+- **API pública** `EconomyApi` (v1) registrada en el ServicesManager: saldo, banco, patrimonio y transferencias. No puede crear dinero. Documentada en `docs/API.md`.
+- **Autocompletado** (Tab) para `/pagar`, `/retirar`, `/banco`, `/tienda` y `/economia` (los subcomandos de administración solo se sugieren a quien tiene permiso).
+- Nuevo `/patrimonio`: monedero + ahorros del banco + total.
