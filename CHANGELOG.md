@@ -53,3 +53,13 @@ El interés se calcula sobre el saldo bancario al ejecutarse el abono diario: qu
 - **API pública** `EconomyApi` (v1) registrada en el ServicesManager: saldo, banco, patrimonio y transferencias. No puede crear dinero. Documentada en `docs/API.md`.
 - **Autocompletado** (Tab) para `/pagar`, `/retirar`, `/banco`, `/tienda` y `/economia` (los subcomandos de administración solo se sugieren a quien tiene permiso).
 - Nuevo `/patrimonio`: monedero + ahorros del banco + total.
+
+## 0.8.0 - Mercado de jugadores
+- Nuevo `/mercado vender <precio_total> | ver [página] | mis | comprar <id> | cancelar <id> | reclamar`. El objeto queda **en custodia** dentro de la base de datos mientras la oferta está activa (no existe en ningún inventario, no se puede duplicar). Se vende lo que llevas en la mano; las monedas físicas no se pueden listar.
+- La compra es una sola transacción atómica: solo un comprador puede ganar, el dinero pasa al vendedor y el **impuesto de venta se destruye** (`market.tax-bps`, 5 % por defecto; `MARKET_TAX` en el libro). Cuentas bloqueadas no operan; no se puede comprar la propia oferta.
+- La entrega es "claim-first": cada objeto se entrega una sola vez; si el inventario está lleno el reclamo se libera y queda pendiente. Cancelar o vencer una oferta devuelve el objeto a su dueño por la misma vía.
+- Límites: ofertas activas por jugador y duración configurables (`market.*`). Ofertas vencidas se procesan cada 5 minutos.
+- La integridad económica cuenta el impuesto como dinero destruido. Esquema v4 (tabla `market_listings`); haz copia de `economy.db` antes de actualizar.
+
+### Limitación conocida
+Una oferta guarda el objeto serializado por Paper; si una actualización futura de Minecraft cambia el formato de un objeto, Paper intenta migrarlo al leerlo. Un objeto ilegible no se pierde: queda sin reclamar en la base de datos y se registra un error.

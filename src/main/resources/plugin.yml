@@ -27,6 +27,10 @@ commands:
     description: Muestra tu monedero, ahorros y total.
     usage: /patrimonio
     permission: aetherium.economy.bank
+  mercado:
+    description: Mercado entre jugadores (ofertas en custodia).
+    usage: /mercado vender <precio> | ver | mis | comprar <id> | cancelar <id> | reclamar
+    permission: aetherium.economy.market
   banco:
     description: Ahorros bancarios en Aether Coins.
     usage: /banco [saldo] | depositar <cantidad> | retirar <cantidad>
@@ -40,6 +44,9 @@ commands:
     usage: /depositar
     permission: aetherium.economy.coins
 permissions:
+  aetherium.economy.market:
+    description: Usar el mercado entre jugadores.
+    default: true
   aetherium.economy.bank:
     description: Usar el banco.
     default: true

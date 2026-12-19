@@ -44,3 +44,9 @@ bank:
   interest-bps-per-day: 0
   interest-max-per-account-per-day: 1000000
   interest-max-total-per-day: 100000000
+
+market:
+  # Impuesto de venta en puntos básicos (500 = 5 %). Se DESTRUYE (sumidero anti-inflación), queda en el libro como MARKET_TAX.
+  tax-bps: 500
+  max-active-per-player: 10
+  duration-hours: 72
