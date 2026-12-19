@@ -31,12 +31,31 @@ for (y0, y1, x0, x1) in cells:
     l, c = ndi.label(cell)
     big = 1 + int(np.argmax(ndi.sum(cell, l, range(1, c + 1))))
     masks.append(l == big)
+def peel_checker(m):
+    """Quita restos del ajedrez pegados al borde: píxeles gris-claro neutros conectados con el fondo (hasta 5 pasadas)."""
+    cand = ((mx - mn) <= 26) & (mn >= 165)
+    for _ in range(5):
+        edge = m & ~ndi.binary_erosion(m, iterations=1)
+        rm = edge & cand
+        if not rm.any(): break
+        m = m & ~rm
+    return ndi.binary_opening(m, iterations=1)
+
 for name, mk in zip(names, masks):
-    m = ndi.binary_erosion(mk, iterations=1)            # recorta el halo del ajedrez
-    alpha = ndi.gaussian_filter(m.astype(float), 0.8)         # borde suave
+    m = peel_checker(ndi.binary_erosion(mk, iterations=1))
+    m = ndi.binary_fill_holes(m)
+    lab2, c2 = ndi.label(m)
+    if c2 > 1: m = lab2 == (1 + int(np.argmax(ndi.sum(m, lab2, range(1, c2 + 1)))))
+    alpha = ndi.gaussian_filter(m.astype(float), 0.7)
+    # descontaminación de color: el borde toma el color del interior más cercano (sin tinte gris del fondo)
+    inner = ndi.binary_erosion(m, iterations=3)
+    idx = ndi.distance_transform_edt(~inner, return_distances=False, return_indices=True)
+    clean = rgb[idx[0], idx[1]]
+    base = np.where(inner[..., None], rgb, clean)
+    rgb_out = base
     ys, xs = np.where(m)
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
-    rgba = np.dstack([rgb.clip(0, 255).astype(np.uint8), (alpha * 255).astype(np.uint8)])[y0:y1, x0:x1]
+    rgba = np.dstack([rgb_out.clip(0, 255).astype(np.uint8), (alpha * 255).astype(np.uint8)])[y0:y1, x0:x1]
     im = Image.fromarray(rgba, "RGBA")
     side = max(im.size); sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
     sq.paste(im, ((side - im.width) // 2, (side - im.height) // 2))
