@@ -24,6 +24,8 @@ public final class CommandCompleter {
             case "tienda" -> args.length == 1 ? List.of("comprar", "reclamar", "precio", "stock", "ver") : List.of();
             case "mercado" -> args.length == 1 ? List.of("vender", "ver", "mis", "comprar", "cancelar", "reclamar")
                     : args.length == 2 && args[0].equalsIgnoreCase("vender") ? AMOUNTS : List.of();
+            case "subasta" -> args.length == 1 ? List.of("crear", "ver", "mis", "pujar", "cancelar", "reclamar")
+                    : args.length == 2 && args[0].equalsIgnoreCase("crear") ? AMOUNTS : List.of();
             case "economia" -> economiaOptions(sender, args);
             default -> List.of();
         };

@@ -31,6 +31,10 @@ commands:
     description: Mercado entre jugadores (ofertas en custodia).
     usage: /mercado vender <precio> | ver | mis | comprar <id> | cancelar <id> | reclamar
     permission: aetherium.economy.market
+  subasta:
+    description: Subastas entre jugadores.
+    usage: /subasta crear <precio> [horas] | ver | mis | pujar <id> <cantidad> | cancelar <id> | reclamar
+    permission: aetherium.economy.auction
   banco:
     description: Ahorros bancarios en Aether Coins.
     usage: /banco [saldo] | depositar <cantidad> | retirar <cantidad>
@@ -44,6 +48,9 @@ commands:
     usage: /depositar
     permission: aetherium.economy.coins
 permissions:
+  aetherium.economy.auction:
+    description: Usar las subastas.
+    default: true
   aetherium.economy.market:
     description: Usar el mercado entre jugadores.
     default: true

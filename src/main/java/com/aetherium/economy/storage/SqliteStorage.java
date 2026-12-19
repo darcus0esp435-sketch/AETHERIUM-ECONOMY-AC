@@ -33,7 +33,7 @@ public final class SqliteStorage {
     }
 
     /** Versión de esquema que esta versión del plugin sabe manejar. */
-    public static final int LATEST_SCHEMA_VERSION = 4;
+    public static final int LATEST_SCHEMA_VERSION = 5;
 
     /** Versión de esquema registrada en la base de datos. */
     public int schemaVersion() throws SQLException {
@@ -56,6 +56,7 @@ public final class SqliteStorage {
         if (version < 2) migrateToV2(connection);
         if (version < 3) migrateToV3(connection);
         if (version < 4) migrateToV4(connection);
+        if (version < 5) migrateToV5(connection);
     }
 
     /**
@@ -109,6 +110,22 @@ public final class SqliteStorage {
             statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_market_status ON market_listings(status, expires_at)");
             statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_market_seller ON market_listings(seller_uuid, status)");
             statement.executeUpdate("UPDATE economy_schema_version SET version = 4");
+            connection.commit();
+        } catch (SQLException | RuntimeException exception) {
+            connection.rollback();
+            throw exception;
+        } finally {
+            connection.setAutoCommit(true);
+        }
+    }
+
+    /** v5: subastas (objeto en custodia y puja máxima retenida dentro de la propia subasta). */
+    private void migrateToV5(Connection connection) throws SQLException {
+        connection.setAutoCommit(false);
+        try (Statement statement = connection.createStatement()) {
+            statement.executeUpdate("CREATE TABLE IF NOT EXISTS auctions (id INTEGER PRIMARY KEY AUTOINCREMENT, seller_uuid TEXT NOT NULL, item_blob BLOB NOT NULL, item_label TEXT NOT NULL, quantity INTEGER NOT NULL CHECK(quantity > 0), start_price_ac INTEGER NOT NULL CHECK(start_price_ac > 0), current_bid_ac INTEGER NOT NULL DEFAULT 0 CHECK(current_bid_ac >= 0), high_bidder TEXT, status TEXT NOT NULL CHECK(status IN ('ACTIVE','SOLD','UNSOLD','CANCELLED')), created_at INTEGER NOT NULL, ends_at INTEGER NOT NULL, closed_at INTEGER, item_claimed INTEGER NOT NULL DEFAULT 0)");
+            statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_auctions_status ON auctions(status, ends_at)");
+            statement.executeUpdate("UPDATE economy_schema_version SET version = 5");
             connection.commit();
         } catch (SQLException | RuntimeException exception) {
             connection.rollback();

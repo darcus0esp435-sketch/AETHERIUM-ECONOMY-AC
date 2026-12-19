@@ -8,7 +8,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 /**
- * Verifica que el dinero existente coincide con el libro: saldos en cuentas y bancos + valor de monedas físicas sin
+ * Verifica que el dinero existente coincide con el libro: saldos en cuentas, bancos y pujas retenidas + valor de monedas físicas sin
  * canjear == emitido (MINT, STARTING_BALANCE, LEGACY_BASELINE, BANK_INTEREST) - destruido (BURN, MARKET_TAX). Una diferencia indica dinero
  * creado o perdido fuera del Economy Core (por ejemplo, edición directa de la base de datos).
  */
@@ -26,10 +26,11 @@ public final class IntegrityService {
             long accounts = scalar(c, "SELECT COUNT(*) FROM economy_accounts");
             long circulating = scalar(c, "SELECT COALESCE(SUM(balance_ac), 0) FROM economy_accounts");
             long banked = scalar(c, "SELECT COALESCE(SUM(balance_ac), 0) FROM bank_accounts");
+            long held = scalar(c, "SELECT COALESCE(SUM(current_bid_ac), 0) FROM auctions WHERE status = 'ACTIVE'");
             long outstanding = scalar(c, "SELECT COALESCE(SUM(value_ac), 0) FROM economy_coins WHERE status = 'ISSUED'");
             long minted = scalar(c, "SELECT COALESCE(SUM(amount_ac), 0) FROM economy_transactions WHERE transaction_type IN ('MINT', 'STARTING_BALANCE', 'LEGACY_BASELINE', 'BANK_INTEREST')");
             long burned = scalar(c, "SELECT COALESCE(SUM(amount_ac), 0) FROM economy_transactions WHERE transaction_type IN ('BURN', 'MARKET_TAX')");
-            return new Report(accounts, circulating + banked, outstanding, minted, burned, (circulating + banked + outstanding) - (minted - burned));
+            return new Report(accounts, circulating + banked + held, outstanding, minted, burned, (circulating + banked + held + outstanding) - (minted - burned));
         }
     }
 

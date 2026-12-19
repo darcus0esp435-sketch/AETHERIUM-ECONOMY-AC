@@ -18,6 +18,8 @@ import com.aetherium.economy.api.EconomyApi;
 import com.aetherium.economy.paper.CommandCompleter;
 import com.aetherium.economy.market.PlayerMarketService;
 import com.aetherium.economy.paper.MarketCommands;
+import com.aetherium.economy.auction.AuctionService;
+import com.aetherium.economy.paper.AuctionCommands;
 import com.aetherium.economy.paper.CoinItems;
 import com.aetherium.economy.service.EconomyApiImpl;
 import com.aetherium.economy.paper.CoinProtectionListener;
@@ -57,6 +59,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     private EconomyApi economyApi;
     private PlayerMarketService playerMarket;
     private MarketCommands marketCommands;
+    private AuctionCommands auctionCommands;
     private final CommandCompleter completer = new CommandCompleter();
     private File backupDir;
 
@@ -89,6 +92,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         getServer().getServicesManager().register(EconomyApi.class, economyApi, this, ServicePriority.Normal);
         scheduleBackups();
         scheduleInterest();
+        Bukkit.getScheduler().runTaskTimerAsynchronously(this, () -> auctionCommands.settleAndNotify(), 600L, 600L);
         Bukkit.getScheduler().runTaskTimerAsynchronously(this, () -> {
             try { playerMarket.expireOverdue(); } catch (Exception ex) { getLogger().warning("No se pudieron vencer ofertas: " + ex.getMessage()); }
         }, 1200L, 6000L);
@@ -119,6 +123,12 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         playerMarket = new PlayerMarketService(storage, maxBalance, getConfig().getInt("market.tax-bps", 500),
                 getConfig().getInt("market.max-active-per-player", 10), System::currentTimeMillis);
         marketCommands = new MarketCommands(this, playerMarket, items, getConfig().getLong("market.duration-hours", 72));
+        AuctionService auctionService = new AuctionService(storage, maxBalance, getConfig().getInt("auctions.tax-bps", 500),
+                getConfig().getInt("auctions.min-increment-bps", 500), getConfig().getInt("auctions.max-active-per-player", 5),
+                getConfig().getLong("auctions.anti-snipe-window-seconds", 120) * 1000L,
+                getConfig().getLong("auctions.anti-snipe-extend-seconds", 120) * 1000L, System::currentTimeMillis);
+        auctionCommands = new AuctionCommands(this, auctionService, items, getConfig().getLong("auctions.default-hours", 24),
+                getConfig().getLong("auctions.max-hours", 168));
         extended = new ExtendedCommands(this, coinService, adminService, integrityService, items, backupDir);
         var report = integrityService.check();
         if (report.ok()) getLogger().info("Integridad económica correcta al iniciar (" + report.accounts() + " cuentas).");
@@ -177,6 +187,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         if (extended != null && extended.handle(sender, command, args)) return true;
         if (bankCommands != null && bankCommands.handle(sender, command, args)) return true;
         if (marketCommands != null && marketCommands.handle(sender, command, args)) return true;
+        if (auctionCommands != null && auctionCommands.handle(sender, command, args)) return true;
         if (command.getName().equalsIgnoreCase("saldo")) {
             if (!(sender instanceof Player player)) { sender.sendMessage("Este comando es solo para jugadores."); return true; }
             UUID id = player.getUniqueId();

@@ -50,3 +50,12 @@ market:
   tax-bps: 500
   max-active-per-player: 10
   duration-hours: 72
+
+auctions:
+  tax-bps: 500                  # impuesto sobre el precio final (se destruye)
+  min-increment-bps: 500        # cada puja debe superar la anterior al menos en 5 %
+  max-active-per-player: 5
+  default-hours: 24
+  max-hours: 168
+  anti-snipe-window-seconds: 120   # una puja en los últimos 2 min alarga el cierre
+  anti-snipe-extend-seconds: 120

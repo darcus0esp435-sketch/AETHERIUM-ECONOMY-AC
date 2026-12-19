@@ -63,3 +63,11 @@ El interés se calcula sobre el saldo bancario al ejecutarse el abono diario: qu
 
 ### Limitación conocida
 Una oferta guarda el objeto serializado por Paper; si una actualización futura de Minecraft cambia el formato de un objeto, Paper intenta migrarlo al leerlo. Un objeto ilegible no se pierde: queda sin reclamar en la base de datos y se registra un error.
+
+## 0.9.0 - Subastas
+- Nuevo `/subasta crear <precio_inicial> [horas] | ver [página] | mis | pujar <id> <cantidad> | cancelar <id> | reclamar`. Se subasta lo que llevas en la mano; el objeto queda en custodia en la base de datos.
+- **La puja más alta queda retenida** (se debita al postor) y se **devuelve en la misma transacción** en que otro la supera. El dinero retenido cuenta en la comprobación de integridad. Cada puja debe superar a la anterior al menos `auctions.min-increment-bps` (5 %).
+- **Antisniping:** una puja en los últimos 2 minutos alarga el cierre 2 minutos.
+- Al cerrar (tarea cada 30 s, segura de repetir) el vendedor cobra el precio menos el impuesto, que se destruye (`MARKET_TAX`); sin pujas el objeto vuelve al vendedor. Si el vendedor superaría el saldo máximo, la liquidación se pospone sin perder dinero.
+- Se avisa al vendedor y al ganador si están conectados. La entrega es "claim-first" (una sola vez), igual que el mercado.
+- Esquema v5 (tabla `auctions`). Haz copia de `economy.db` antes de actualizar.
