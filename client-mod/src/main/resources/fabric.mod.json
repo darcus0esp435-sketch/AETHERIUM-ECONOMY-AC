@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "id": "aetherium_economy_client",
+  "id": "aetherium_visual2",
   "version": "${version}",
-  "name": "AETHERIUM Economy Client",
+  "name": "aetherium.visual2",
   "description": "Texturas y modelos de las monedas de Aether Coins (AC). Independiente del mod visual principal.",
   "authors": ["AETHERIUM Team"],
   "license": "All-Rights-Reserved",
   "environment": "client",
   "entrypoints": {
-    "client": ["com.aetherium.economyclient.AetheriumEconomyClient"]
+    "client": ["com.aetherium.visual2.AetheriumVisual2"]
   },
   "depends": {
     "fabricloader": ">=0.16.0",

@@ -4,7 +4,7 @@ plugins {
 
 version = project.mod_version
 group = 'com.aetherium'
-base { archivesName = 'aetherium-economy-client' }
+base { archivesName = 'aetherium-visual2' }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"

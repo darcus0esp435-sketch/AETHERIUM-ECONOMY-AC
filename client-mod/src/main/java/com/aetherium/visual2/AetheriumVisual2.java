@@ -1,4 +1,4 @@
-package com.aetherium.economyclient;
+package com.aetherium.visual2;
 
 import net.fabricmc.api.ClientModInitializer;
 import org.slf4j.Logger;
@@ -10,12 +10,12 @@ import org.slf4j.LoggerFactory;
  * Es independiente del mod visual principal: aquí van los elementos visuales de monedas y economía (p. ej. futuras
  * monedas, un panel de saldo). Para añadir monedas no se toca Java: ver tools/sync_coin_assets.py.
  */
-public final class AetheriumEconomyClient implements ClientModInitializer {
-    public static final String MOD_ID = "aetherium_economy_client";
+public final class AetheriumVisual2 implements ClientModInitializer {
+    public static final String MOD_ID = "aetherium_visual2";
     private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("AETHERIUM Economy Client cargado (recursos de monedas).");
+        LOGGER.info("aetherium.visual2 cargado (recursos de monedas).");
     }
 }

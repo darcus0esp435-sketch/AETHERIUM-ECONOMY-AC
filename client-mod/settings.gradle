@@ -5,4 +5,4 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-rootProject.name = 'aetherium-economy-client'
+rootProject.name = 'aetherium-visual2'

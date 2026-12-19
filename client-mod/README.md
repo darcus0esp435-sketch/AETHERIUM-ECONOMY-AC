@@ -1,4 +1,4 @@
-# AETHERIUM Economy Client (Fabric 1.21.4)
+# aetherium.visual2 v0.0.1 (Fabric 1.21.4)
 
 Mod de cliente **separado** del mod visual principal, solo para lo visual de la economía (monedas hoy; paneles de saldo, etc. en el futuro).
 
