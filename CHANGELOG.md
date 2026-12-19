@@ -39,3 +39,12 @@ Si el servidor se corta justo después de reclamar una entrega y antes de entreg
 ### Notas de actualización
 - Se crea `plugins/AetheriumEconomy/coin-secret.key` en el primer arranque. **Haz copia de seguridad: si se pierde, las monedas emitidas dejan de ser canjeables.** Nunca se sobrescribe.
 - Haz una copia de `economy.db` antes de actualizar (la migración es irreversible).
+
+## 0.6.0 - Banco
+- Nuevo `/banco [saldo] | depositar <n> | retirar <n>`: ahorros separados del monedero. Mover dinero entre monedero y banco no crea ni destruye suministro (atómico, sin saldos negativos, respeta cuentas bloqueadas y el saldo máximo).
+- Interés opcional (`bank.interest-bps-per-day`, **0 = desactivado por defecto**): se abona como máximo una vez por día y cuenta (idempotente), con tope por cuenta y tope total de emisión en 24 h; las cuentas bloqueadas no cobran. Cada abono queda en el libro (`BANK_INTEREST`) y en la auditoría.
+- La comprobación de integridad incluye los saldos bancarios y cuenta el interés como dinero emitido.
+- Esquema v3 (tabla `bank_accounts`), migración automática en una transacción. Haz copia de `economy.db` antes de actualizar.
+
+### Limitación conocida
+El interés se calcula sobre el saldo bancario al ejecutarse el abono diario: quien deposita justo antes y retira justo después puede cobrar un día. Los topes y la tasa 0 por defecto limitan el efecto; un cálculo por saldo mínimo diario queda para una versión posterior.

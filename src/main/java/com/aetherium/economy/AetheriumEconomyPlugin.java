@@ -12,6 +12,8 @@ import com.aetherium.economy.admin.IntegrityService;
 import com.aetherium.economy.coins.CoinDenominations;
 import com.aetherium.economy.coins.CoinService;
 import com.aetherium.economy.coins.CoinSigner;
+import com.aetherium.economy.bank.BankService;
+import com.aetherium.economy.paper.BankCommands;
 import com.aetherium.economy.paper.CoinItems;
 import com.aetherium.economy.paper.CoinProtectionListener;
 import com.aetherium.economy.paper.CoinSecretStore;
@@ -45,6 +47,8 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     private AdminEconomyService adminService;
     private IntegrityService integrityService;
     private ExtendedCommands extended;
+    private BankService bankService;
+    private BankCommands bankCommands;
     private File backupDir;
 
     @Override public void onEnable() {
@@ -73,6 +77,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         npcMarket.setPurchaseListener(purchase -> Bukkit.getScheduler().runTask(this, () -> recordDivinityMarketPurchase(purchase)));
         getServer().getServicesManager().register(NpcMarketApi.class,npcMarket,this,ServicePriority.Normal);
         scheduleBackups();
+        scheduleInterest();
         getLogger().info("AETHERIUM Economy "+getPluginMeta().getVersion()+" habilitado. Checkout NPC transaccional y API de mercados.");
     }
     @Override public void onDisable() {
@@ -91,6 +96,8 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
                 getConfig().getLong("emission.max-per-operation", 1_000_000_000_000L),
                 getConfig().getLong("emission.max-per-day", 10_000_000_000_000L));
         integrityService = new IntegrityService(storage);
+        bankService = new BankService(storage, maxBalance, () -> java.time.LocalDate.now(java.time.ZoneOffset.UTC).toEpochDay());
+        bankCommands = new BankCommands(this, bankService);
         backupDir = new File(getDataFolder(), getConfig().getString("backup.directory", "backups"));
         CoinItems items = new CoinItems(this);
         getServer().getPluginManager().registerEvents(new CoinProtectionListener(items), this);
@@ -115,6 +122,21 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         return target;
     }
 
+    /** Interés bancario: desactivado por defecto (bank.interest-bps-per-day: 0). La operación es idempotente por día. */
+    private void scheduleInterest() {
+        long bps = getConfig().getLong("bank.interest-bps-per-day", 0);
+        if (bps <= 0 || bankService == null) return;
+        long perAccount = getConfig().getLong("bank.interest-max-per-account-per-day", 1_000_000L);
+        long total = getConfig().getLong("bank.interest-max-total-per-day", 100_000_000L);
+        long ticks = 10L * 60L * 20L;
+        Bukkit.getScheduler().runTaskTimerAsynchronously(this, () -> {
+            try {
+                var r = bankService.applyInterest(bps, perAccount, total);
+                if (r.totalAc() > 0) getLogger().info("Interés bancario abonado: " + r.totalAc() + " AC a " + r.accounts() + " cuenta(s).");
+            } catch (Exception ex) { getLogger().severe("Interés bancario fallido: " + ex.getMessage()); }
+        }, 200L, ticks);
+    }
+
     private void scheduleBackups() {
         long minutes = getConfig().getLong("backup.interval-minutes", 360);
         if (minutes <= 0 || backupDir == null) return;
@@ -132,6 +154,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
 
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (extended != null && extended.handle(sender, command, args)) return true;
+        if (bankCommands != null && bankCommands.handle(sender, command, args)) return true;
         if (command.getName().equalsIgnoreCase("saldo")) {
             if (!(sender instanceof Player player)) { sender.sendMessage("Este comando es solo para jugadores."); return true; }
             UUID id = player.getUniqueId();

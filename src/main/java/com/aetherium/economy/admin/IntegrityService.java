@@ -8,8 +8,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 /**
- * Verifica que el dinero existente coincide con el libro: saldos en cuentas + valor de monedas físicas sin
- * canjear == emitido (MINT, STARTING_BALANCE, LEGACY_BASELINE) - destruido (BURN). Una diferencia indica dinero
+ * Verifica que el dinero existente coincide con el libro: saldos en cuentas y bancos + valor de monedas físicas sin
+ * canjear == emitido (MINT, STARTING_BALANCE, LEGACY_BASELINE, BANK_INTEREST) - destruido (BURN). Una diferencia indica dinero
  * creado o perdido fuera del Economy Core (por ejemplo, edición directa de la base de datos).
  */
 public final class IntegrityService {
@@ -25,10 +25,11 @@ public final class IntegrityService {
         try (Connection c = storage.open()) {
             long accounts = scalar(c, "SELECT COUNT(*) FROM economy_accounts");
             long circulating = scalar(c, "SELECT COALESCE(SUM(balance_ac), 0) FROM economy_accounts");
+            long banked = scalar(c, "SELECT COALESCE(SUM(balance_ac), 0) FROM bank_accounts");
             long outstanding = scalar(c, "SELECT COALESCE(SUM(value_ac), 0) FROM economy_coins WHERE status = 'ISSUED'");
-            long minted = scalar(c, "SELECT COALESCE(SUM(amount_ac), 0) FROM economy_transactions WHERE transaction_type IN ('MINT', 'STARTING_BALANCE', 'LEGACY_BASELINE')");
+            long minted = scalar(c, "SELECT COALESCE(SUM(amount_ac), 0) FROM economy_transactions WHERE transaction_type IN ('MINT', 'STARTING_BALANCE', 'LEGACY_BASELINE', 'BANK_INTEREST')");
             long burned = scalar(c, "SELECT COALESCE(SUM(amount_ac), 0) FROM economy_transactions WHERE transaction_type = 'BURN'");
-            return new Report(accounts, circulating, outstanding, minted, burned, (circulating + outstanding) - (minted - burned));
+            return new Report(accounts, circulating + banked, outstanding, minted, burned, (circulating + banked + outstanding) - (minted - burned));
         }
     }
 

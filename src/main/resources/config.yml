@@ -37,3 +37,10 @@ backup:
   directory: backups
   interval-minutes: 360   # 0 = desactivado
   keep: 10
+
+bank:
+  # Interés diario en puntos básicos (100 = 1 %). 0 = desactivado. Máximo 1000.
+  # El interés es dinero NUEVO (inflación): se emite dentro del Economy Core, auditado y con topes.
+  interest-bps-per-day: 0
+  interest-max-per-account-per-day: 1000000
+  interest-max-total-per-day: 100000000

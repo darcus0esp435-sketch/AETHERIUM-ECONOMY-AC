@@ -33,7 +33,7 @@ public final class SqliteStorage {
     }
 
     /** Versión de esquema que esta versión del plugin sabe manejar. */
-    public static final int LATEST_SCHEMA_VERSION = 2;
+    public static final int LATEST_SCHEMA_VERSION = 3;
 
     /** Versión de esquema registrada en la base de datos. */
     public int schemaVersion() throws SQLException {
@@ -54,6 +54,7 @@ public final class SqliteStorage {
                     + LATEST_SCHEMA_VERSION + "). No se modifica.");
         }
         if (version < 2) migrateToV2(connection);
+        if (version < 3) migrateToV3(connection);
     }
 
     /**
@@ -75,6 +76,21 @@ public final class SqliteStorage {
                     + "SELECT 'LEGACY_BASELINE', NULL, NULL, SUM(balance_ac), 'schema v2: suministro existente antes del libro de emisión' "
                     + "FROM economy_accounts HAVING SUM(balance_ac) > 0");
             statement.executeUpdate("UPDATE economy_schema_version SET version = 2");
+            connection.commit();
+        } catch (SQLException | RuntimeException exception) {
+            connection.rollback();
+            throw exception;
+        } finally {
+            connection.setAutoCommit(true);
+        }
+    }
+
+    /** v3: banco (cuentas de ahorro separadas del monedero, con control de intereses por día). */
+    private void migrateToV3(Connection connection) throws SQLException {
+        connection.setAutoCommit(false);
+        try (Statement statement = connection.createStatement()) {
+            statement.executeUpdate("CREATE TABLE IF NOT EXISTS bank_accounts (uuid TEXT PRIMARY KEY, balance_ac INTEGER NOT NULL DEFAULT 0 CHECK(balance_ac >= 0), last_interest_day INTEGER NOT NULL, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)");
+            statement.executeUpdate("UPDATE economy_schema_version SET version = 3");
             connection.commit();
         } catch (SQLException | RuntimeException exception) {
             connection.rollback();
