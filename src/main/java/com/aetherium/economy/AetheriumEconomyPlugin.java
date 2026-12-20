@@ -239,6 +239,21 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
                 vanillaShopGui.openCart(player);
                 return true;
             }
+            if (args.length >= 2 && args[0].equalsIgnoreCase("buscar")) {
+                if (!(sender instanceof Player player)) { sender.sendMessage("Solo jugadores."); return true; }
+                vanillaShopGui.openSearch(player, String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length)));
+                return true;
+            }
+            if (args.length == 1 && args[0].equalsIgnoreCase("favoritos")) {
+                if (!(sender instanceof Player player)) { sender.sendMessage("Solo jugadores."); return true; }
+                vanillaShopGui.openFavorites(player);
+                return true;
+            }
+            if (args.length == 1 && args[0].equalsIgnoreCase("historial")) {
+                if (!(sender instanceof Player player)) { sender.sendMessage("Solo jugadores."); return true; }
+                vanillaShopGui.openHistory(player);
+                return true;
+            }
             if(args.length>=1 && args[0].equalsIgnoreCase("comprar")) {
                 if(!(sender instanceof Player player)){sender.sendMessage("Solo jugadores pueden comprar.");return true;}
                 if(args.length!=4){player.sendMessage("§eUso: /tienda comprar <tienda> <MATERIAL> <cantidad>");return true;}
