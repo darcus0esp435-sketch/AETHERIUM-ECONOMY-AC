@@ -26,7 +26,7 @@ public interface NpcMarketApi {
     /** Checkout atómico de varias líneas; operationId hace idempotentes los reintentos. */
     List<Purchase> purchaseCart(UUID buyer, String shopId, java.util.Map<String, Long> quantities, UUID operationId) throws SQLException;
     List<Delivery> pendingDeliveries(UUID buyer) throws SQLException;
-    List<HistoryEntry> purchaseHistory(UUID buyer, int limit) throws SQLException;
+    List<HistoryEntry> purchaseHistory(UUID buyer, String shopId, int limit) throws SQLException;
     void setFavorite(UUID player, String itemKey, boolean favorite) throws SQLException;
     List<String> favoriteItems(UUID player) throws SQLException;
     /** Reclama atómicamente una entrega: solo una llamada puede ganar; las demás lanzan IllegalStateException. */
