@@ -252,13 +252,13 @@ class SqliteNpcMarketServiceTest {
         var first = market.purchase(buyer, "constellation:merchant", "DIAMOND", 1);
         market.markDelivered(buyer, first.deliveryId());
         var second = market.purchase(buyer, "constellation:merchant", "DIAMOND", 2);
-        var history = market.purchaseHistory(buyer, 10);
+        var history = market.purchaseHistory(buyer, "constellation:merchant", 10);
         assertEquals(2, history.size());
         assertEquals(second.deliveryId(), history.get(0).deliveryId());
         assertFalse(history.get(0).delivered());
         assertEquals(first.deliveryId(), history.get(1).deliveryId());
         assertTrue(history.get(1).delivered());
-        assertThrows(IllegalArgumentException.class, () -> market.purchaseHistory(buyer, 101));
+        assertThrows(IllegalArgumentException.class, () -> market.purchaseHistory(buyer, "constellation:merchant", 101));
     }
 
 
