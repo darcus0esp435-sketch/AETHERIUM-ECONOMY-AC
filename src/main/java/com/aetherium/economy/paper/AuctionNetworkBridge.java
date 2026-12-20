@@ -93,8 +93,12 @@ public final class AuctionNetworkBridge implements PluginMessageListener {
                 List<AuctionService.Auction> all = mine ? auctions.mine(actor) : auctions.browse(PAGE_SIZE, page * PAGE_SIZE);
                 List<AuctionService.Auction> selected = mine
                         ? all.stream().skip((long) page * PAGE_SIZE).limit(PAGE_SIZE).toList() : all;
+                List<AuctionService.Claimable> claimables = mine ? auctions.pending(actor).stream().limit(PAGE_SIZE).toList() : List.of();
                 sync(() -> {
-                    if (player.isOnline()) snapshot(player, mine, page, selected);
+                    if (player.isOnline()) {
+                        snapshot(player, mine, page, selected);
+                        if (mine) sendClaimables(player, claimables);
+                    }
                 });
             } catch (Exception ex) { fail(player, mine ? "mine" : "browse", ex); }
         });
@@ -152,8 +156,7 @@ public final class AuctionNetworkBridge implements PluginMessageListener {
                         leftovers.values().forEach(item -> player.getWorld().dropItemNaturally(player.getLocation(), item));
                         result(player, "create", false, safeMessage(ex), 0, 0);
                     } else {
-                        // The player disconnected before the failed create could be rolled back. Persist a recovery drop at their next login is safer than discarding it.
-                        plugin.getLogger().severe("No se pudo crear la subasta ni devolver el objeto reservado de " + actor + "; requiere recuperación: " + ex.getMessage());
+                        plugin.getLogger().severe("No se pudo crear la subasta de " + actor + " tras desconectarse; objeto reservado requiere recuperación: " + ex.getMessage());
                     }
                 });
             }
@@ -228,6 +231,18 @@ public final class AuctionNetworkBridge implements PluginMessageListener {
             out.writeByte(PROTOCOL); out.writeByte(mine ? 1 : 0); out.writeInt(page);
             out.writeByte(Math.min(auctions.size(), PAGE_SIZE));
             for (AuctionService.Auction a : auctions.stream().limit(PAGE_SIZE).toList()) writeAuction(out, player, a);
+        });
+    }
+
+    private void sendClaimables(Player player, List<AuctionService.Claimable> items) {
+        send(player, PREFIX + "claimables", out -> {
+            out.writeByte(PROTOCOL);
+            out.writeByte(Math.min(items.size(), PAGE_SIZE));
+            for (AuctionService.Claimable item : items.stream().limit(PAGE_SIZE).toList()) {
+                out.writeLong(item.id());
+                writeString(out, safeLabel(item.label()), 64);
+                out.writeInt(item.quantity());
+            }
         });
     }
 
