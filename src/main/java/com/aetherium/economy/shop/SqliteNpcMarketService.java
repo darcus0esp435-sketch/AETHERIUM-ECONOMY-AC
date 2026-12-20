@@ -320,13 +320,13 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         return List.copyOf(out);
     }
 
-    @Override public List<HistoryEntry> purchaseHistory(UUID buyer, int limit) throws SQLException {
-        Objects.requireNonNull(buyer);
+    @Override public List<HistoryEntry> purchaseHistory(UUID buyer, String shopId, int limit) throws SQLException {
+        Objects.requireNonNull(buyer); validateShop(shopId);
         if (limit < 1 || limit > 100) throw new IllegalArgumentException("El historial admite entre 1 y 100 registros.");
         List<HistoryEntry> out = new ArrayList<>();
         try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
-                "SELECT delivery_uuid,shop_id,item_key,quantity,total_price_ac,created_at,delivered FROM npc_market_deliveries WHERE buyer_uuid=? ORDER BY created_at DESC,rowid DESC LIMIT ?")) {
-            p.setString(1, buyer.toString()); p.setInt(2, limit);
+                "SELECT delivery_uuid,shop_id,item_key,quantity,total_price_ac,created_at,delivered FROM npc_market_deliveries WHERE buyer_uuid=? AND shop_id=? ORDER BY created_at DESC,rowid DESC LIMIT ?")) {
+            p.setString(1, buyer.toString()); p.setString(2, shopId); p.setInt(3, limit);
             try (ResultSet r = p.executeQuery()) {
                 while (r.next()) out.add(new HistoryEntry(UUID.fromString(r.getString(1)), r.getString(2),
                         r.getString(3), r.getLong(4), r.getLong(5), r.getLong(6), r.getInt(7) != 0));
