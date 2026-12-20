@@ -43,7 +43,7 @@ public final class VanillaShopGui implements Listener {
 
     public void open(Player player) {
         carts.putIfAbsent(player.getUniqueId(), new CartState());
-        Bukkit.getScheduler().runTaskAsynchronously(plugin, () => {
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
             try {
                 if (!seeded) {
                     synchronized (this) {
@@ -86,7 +86,8 @@ public final class VanillaShopGui implements Listener {
                             .filter(m -> !favoritesOnly || favorites.contains(m.name())).toList();
                     int pages = Math.max(1, (filtered.size() + PAGE_SIZE - 1) / PAGE_SIZE);
                     int safePage = Math.max(0, Math.min(page, pages - 1));
-                    Holder holder = new Holder("catalog", safePage, category, query, favoritesOnly);\n                    holder.favoriteSnapshot = Set.copyOf(favorites);
+                    Holder holder = new Holder("catalog", safePage, category, query, favoritesOnly);
+                    holder.favoriteSnapshot = Set.copyOf(favorites);
                     Inventory inv = Bukkit.createInventory(holder, 54, "§5AETHERIUM §8» §0Tienda vanilla");
                     holder.inventory = inv;
                     int start = safePage * PAGE_SIZE;
@@ -120,7 +121,8 @@ public final class VanillaShopGui implements Listener {
     }
 
     private void openCategories(Player player, Holder previous) {
-        Holder holder = new Holder("categories", previous.page, previous.category, previous.query, previous.favoritesOnly);\n        holder.favoriteSnapshot = previous.favoriteSnapshot;
+        Holder holder = new Holder("categories", previous.page, previous.category, previous.query, previous.favoritesOnly);
+        holder.favoriteSnapshot = previous.favoriteSnapshot;
         Inventory inv = Bukkit.createInventory(holder, 54, "§5AETHERIUM §8» §0Categorías");
         holder.inventory = inv;
         String[][] categories = {
