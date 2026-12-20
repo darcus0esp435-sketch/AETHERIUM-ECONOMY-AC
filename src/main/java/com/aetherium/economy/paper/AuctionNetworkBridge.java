@@ -64,6 +64,10 @@ public final class AuctionNetworkBridge implements PluginMessageListener {
     @Override
     public void onPluginMessageReceived(String channel, Player player, byte[] message) {
         if (player == null || !player.isOnline() || message == null || message.length < 1 || message.length > MAX_PACKET) return;
+        if (!player.hasPermission("aetherium.economy.auction")) {
+            result(player, "permission", false, "No tienes permiso para usar las subastas.", 0, 0);
+            return;
+        }
         try (DataInputStream in = new DataInputStream(new ByteArrayInputStream(message))) {
             if (in.readUnsignedByte() != PROTOCOL) {
                 result(player, "protocol", false, "Versión de protocolo de subastas incompatible.", 0, 0);
