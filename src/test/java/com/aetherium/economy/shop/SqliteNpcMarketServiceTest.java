@@ -235,4 +235,30 @@ class SqliteNpcMarketServiceTest {
         assertTrue(market.pendingDeliveries(buyer).isEmpty());
     }
 
+
+    @Test void favoritesPersistAndCanBeRemoved() throws Exception {
+        market.setFavorite(buyer, "DIAMOND", true);
+        market.setFavorite(buyer, "IRON_INGOT", true);
+        assertEquals(java.util.List.of("DIAMOND", "IRON_INGOT"), market.favoriteItems(buyer));
+        market.setFavorite(buyer, "DIAMOND", false);
+        assertEquals(java.util.List.of("IRON_INGOT"), market.favoriteItems(buyer));
+        SqliteNpcMarketService restored = new SqliteNpcMarketService(storage, 9_000_000_000_000_000_000L,
+                new ShopPricingService(), 1.0, 1.0);
+        restored.initialize();
+        assertEquals(java.util.List.of("IRON_INGOT"), restored.favoriteItems(buyer));
+    }
+
+    @Test void purchaseHistoryContainsClaimStateAndNewestPurchasesFirst() throws Exception {
+        var first = market.purchase(buyer, "constellation:merchant", "DIAMOND", 1);
+        market.markDelivered(buyer, first.deliveryId());
+        var second = market.purchase(buyer, "constellation:merchant", "DIAMOND", 2);
+        var history = market.purchaseHistory(buyer, 10);
+        assertEquals(2, history.size());
+        assertEquals(second.deliveryId(), history.get(0).deliveryId());
+        assertFalse(history.get(0).delivered());
+        assertEquals(first.deliveryId(), history.get(1).deliveryId());
+        assertTrue(history.get(1).delivered());
+        assertThrows(IllegalArgumentException.class, () -> market.purchaseHistory(buyer, 101));
+    }
+
 }
