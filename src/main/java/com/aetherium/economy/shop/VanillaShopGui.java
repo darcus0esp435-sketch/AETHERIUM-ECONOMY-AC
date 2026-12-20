@@ -121,21 +121,24 @@ public final class VanillaShopGui implements Listener {
 
     private void openCategories(Player player, Holder previous) {
         Holder holder = new Holder("categories", previous.page, previous.category, previous.query, previous.favoritesOnly);\n        holder.favoriteSnapshot = previous.favoriteSnapshot;
-        Inventory inv = Bukkit.createInventory(holder, 27, "§5AETHERIUM §8» §0Categorías");
+        Inventory inv = Bukkit.createInventory(holder, 54, "§5AETHERIUM §8» §0Categorías");
         holder.inventory = inv;
         String[][] categories = {
                 {"building","Construcción","BRICKS"}, {"combat","Combate","IRON_SWORD"},
                 {"tools","Herramientas","DIAMOND_PICKAXE"}, {"food","Comida","GOLDEN_CARROT"},
                 {"nature","Naturaleza","OAK_SAPLING"}, {"redstone","Redstone","REDSTONE"},
                 {"transport","Transporte","MINECART"}, {"brewing","Alquimia","POTION"},
-                {"misc","Otros","ENDER_PEARL"}
+                {"decoration","Decoración","PAINTING"}, {"minerals","Minerales","DIAMOND"},
+                {"utility","Utilidad","CHEST"}, {"farming","Agricultura","WHEAT"},
+                {"aquatic","Acuáticos","TROPICAL_FISH"}, {"nether","Nether","NETHERRACK"},
+                {"end","El End","END_STONE"}, {"misc","Otros","ENDER_PEARL"}
         };
         for (int i=0;i<categories.length;i++) {
             Material icon = Material.matchMaterial(categories[i][2]);
             inv.setItem(i, button(icon == null ? Material.CHEST : icon, "§b"+categories[i][1],
                     List.of("§7Ver objetos de esta categoría")));
         }
-        inv.setItem(22, button(Material.BARRIER, "§cTodas las categorías", List.of("§7Volver al catálogo completo")));
+        inv.setItem(49, button(Material.BARRIER, "§cTodas las categorías", List.of("§7Volver al catálogo completo")));
         player.openInventory(inv);
     }
 
@@ -174,13 +177,22 @@ public final class VanillaShopGui implements Listener {
             case "combat" -> containsAny(n,"SWORD","AXE","BOW","CROSSBOW","TRIDENT","SHIELD","HELMET","CHESTPLATE","LEGGINGS","BOOTS","ARROW","MACE","SPEAR");
             case "tools" -> containsAny(n,"PICKAXE","SHOVEL","HOE","SHEARS","FLINT_AND_STEEL","FISHING_ROD","BRUSH","COMPASS","CLOCK","SPYGLASS");
             case "food" -> containsAny(n,"APPLE","BREAD","BEEF","PORKCHOP","CHICKEN","MUTTON","RABBIT","COD","SALMON","CARROT","POTATO","BEETROOT","COOKIE","CAKE","PIE","STEW","SOUP","MELON_SLICE","BERRY","HONEY_BOTTLE","GOLDEN_CARROT","GOLDEN_APPLE");
-            case "nature" -> containsAny(n,"SAPLING","LEAVES","FLOWER","TULIP","DAISY","ORCHID","FERN","GRASS","VINE","MOSS","SEEDS","SEAGRASS","KELP","CORAL","MUSHROOM","ROOTS","LILY_PAD","AZALEA","CROP","WHEAT","SUGAR_CANE","CACTUS");
+            case "nature" -> containsAny(n,"SAPLING","LEAVES","FLOWER","TULIP","DAISY","ORCHID","FERN","GRASS","VINE","MOSS","SEAGRASS","KELP","CORAL","MUSHROOM","ROOTS","LILY_PAD","AZALEA","CACTUS");
             case "redstone" -> containsAny(n,"REDSTONE","REPEATER","COMPARATOR","PISTON","OBSERVER","HOPPER","DISPENSER","DROPPER","LEVER","DAYLIGHT_DETECTOR","NOTE_BLOCK","TARGET","TRIPWIRE","SCULK_SENSOR");
-            case "transport" -> containsAny(n,"MINECART","RAIL","BOAT","CHEST_BOAT","SADDLE","HORSE_ARMOR","ELYTRA","LEAD","BUNDLE");
-            case "brewing" -> containsAny(n,"POTION","SPLASH_POTION","LINGERING_POTION","BREWING_STAND","CAULDRON","BLAZE_POWDER","GHAST_TEAR","FERMENTED_SPIDER_EYE","NETHER_WART","DRAGON_BREATH");
+            case "transport" -> containsAny(n,"MINECART","RAIL","BOAT","CHEST_BOAT","SADDLE","HORSE_ARMOR","ELYTRA","LEAD");
+            case "brewing" -> containsAny(n,"POTION","BREWING_STAND","BLAZE_POWDER","GHAST_TEAR","FERMENTED_SPIDER_EYE","NETHER_WART","DRAGON_BREATH");
+            case "decoration" -> containsAny(n,"BANNER","CANDLE","PAINTING","ITEM_FRAME","FLOWER_POT","HEAD","SKULL","CARPET","GLOW_INK_SAC","ARMOR_STAND");
+            case "minerals" -> containsAny(n,"INGOT","NUGGET","DIAMOND","EMERALD","LAPIS","QUARTZ","RAW_","COAL","COPPER","IRON_ORE","GOLD_ORE","ANCIENT_DEBRIS","AMETHYST","PRISMARINE_SHARD");
+            case "utility" -> containsAny(n,"CHEST","BARREL","SHULKER_BOX","BOOK","MAP","PAPER","NAME_TAG","BUCKET","BUNDLE","ENDER_PEARL","ENDER_CHEST","ANVIL","GRINDSTONE","SMITHING_TABLE","ENCHANTING_TABLE");
+            case "farming" -> containsAny(n,"SEEDS","WHEAT","FARMLAND","COMPOSTER","BONE_MEAL","SHEARS","SUGAR_CANE","PUMPKIN","MELON","HAY_BLOCK","EGG","MILK_BUCKET");
+            case "aquatic" -> containsAny(n,"FISH","COD","SALMON","PUFFERFISH","TROPICAL","PRISMARINE","NAUTILUS","HEART_OF_THE_SEA","CONDUIT","CORAL","KELP","SEAGRASS","SPONGE");
+            case "nether" -> containsAny(n,"NETHER","BLAZE","GHAST","MAGMA","PIGLIN","WITHER","SOUL_SAND","SOUL_SOIL","CRIMSON","WARPED","QUARTZ");
+            case "end" -> containsAny(n,"END_STONE","END_CRYSTAL","CHORUS","PURPUR","SHULKER","ELYTRA","DRAGON");
             case "misc" -> !inCategory(m,"building") && !inCategory(m,"combat") && !inCategory(m,"tools")
                     && !inCategory(m,"food") && !inCategory(m,"nature") && !inCategory(m,"redstone")
-                    && !inCategory(m,"transport") && !inCategory(m,"brewing");
+                    && !inCategory(m,"transport") && !inCategory(m,"brewing") && !inCategory(m,"decoration")
+                    && !inCategory(m,"minerals") && !inCategory(m,"utility") && !inCategory(m,"farming")
+                    && !inCategory(m,"aquatic") && !inCategory(m,"nether") && !inCategory(m,"end");
             default -> true;
         };
     }
@@ -192,8 +204,10 @@ public final class VanillaShopGui implements Listener {
         return switch(category) {
             case "building" -> "Construcción"; case "combat" -> "Combate"; case "tools" -> "Herramientas";
             case "food" -> "Comida"; case "nature" -> "Naturaleza"; case "redstone" -> "Redstone";
-            case "transport" -> "Transporte"; case "brewing" -> "Alquimia"; case "misc" -> "Otros";
-            default -> "Todas";
+            case "transport" -> "Transporte"; case "brewing" -> "Alquimia"; case "decoration" -> "Decoración";
+            case "minerals" -> "Minerales"; case "utility" -> "Utilidad"; case "farming" -> "Agricultura";
+            case "aquatic" -> "Acuáticos"; case "nether" -> "Nether"; case "end" -> "El End";
+            case "misc" -> "Otros"; default -> "Todas";
         };
     }
 
@@ -255,9 +269,9 @@ public final class VanillaShopGui implements Listener {
         int slot = event.getRawSlot();
         CartState state = carts.computeIfAbsent(player.getUniqueId(), ignored -> new CartState());
         if (holder.mode.equals("categories")) {
-            String[] keys={"building","combat","tools","food","nature","redstone","transport","brewing","misc"};
+            String[] keys={"building","combat","tools","food","nature","redstone","transport","brewing","decoration","minerals","utility","farming","aquatic","nether","end","misc"};
             if(slot>=0&&slot<keys.length){openCatalog(player,0,keys[slot],"",false);return;}
-            if(slot==22){openCatalog(player,0);return;}
+            if(slot==49){openCatalog(player,0);return;}
             return;
         }
         if (holder.mode.equals("history")) { if(slot==49) openCatalog(player,0); return; }
