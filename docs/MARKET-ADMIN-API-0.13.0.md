@@ -65,3 +65,19 @@ La interfaz debe deshabilitar acciones administrativas si el servidor no anuncia
 
 ## Estado
 Esta rama documenta el contrato de la versión 0.13.0. La implementación comienza después de cerrar y probar manualmente la tienda 0.12.0. No se habilita ningún endpoint que no tenga validación Paper, persistencia, auditoría y pruebas.
+
+## Subastas existentes y conexión visual
+
+El motor de subastas ya existe en esta rama de Economía:
+- AuctionService conserva el objeto serializado en custodia SQLite.
+- Las pujas se retienen; al superar una puja se devuelve el saldo al postor anterior.
+- Se impide pujar en la propia subasta y se valida saldo/cuenta activa.
+- Hay incremento mínimo configurable, límite de publicaciones activas y anti-sniping.
+- Al vencer, se liquida al vendedor menos impuesto; los objetos ganados, no vendidos o cancelados se reclaman de forma segura.
+- AuctionServiceTest cubre pujas retenidas, reembolsos, anti-sniping, concurrencia, liquidación, impuestos y reclamos.
+
+La siguiente integración con VISUALS no creará un segundo motor de subastas. Añadirá canales Paper versionados para explorar, consultar detalle, crear, ofertar, listar las propias, cancelar cuando esté permitido y reclamar. Cada operación debe delegar en AuctionService; el servidor serializa el objeto y determina precio mínimo, tiempo restante, resultado y permisos. El cliente no envía importes finales ni estado de ganador como autoridad.
+
+La GUI Fabric incluirá explorar, detalle, publicar, mis subastas, reclamar y resultado. Los clientes vanilla conservarán los comandos existentes /subasta ver, /subasta crear, /subasta pujar, /subasta cancelar y /subasta reclamar.
+
+La extensión de red se implementará después de cerrar y probar manualmente la tienda 0.12.0; no activar acciones visuales hasta que los canales estén registrados en Paper y cubiertos por pruebas.
