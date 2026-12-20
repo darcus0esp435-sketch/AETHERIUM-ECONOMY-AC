@@ -2,6 +2,8 @@ package com.aetherium.economy.shop;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -41,7 +43,7 @@ public final class VanillaShopGui implements Listener {
 
     public void open(Player player) {
         carts.putIfAbsent(player.getUniqueId(), new CartState());
-        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () => {
             try {
                 if (!seeded) {
                     synchronized (this) {
@@ -62,26 +64,134 @@ public final class VanillaShopGui implements Listener {
         });
     }
 
-    private void openCatalog(Player player, int page) {
-        int pages = Math.max(1, (catalog.size() + PAGE_SIZE - 1) / PAGE_SIZE);
-        int safePage = Math.max(0, Math.min(page, pages - 1));
-        Holder holder = new Holder("catalog", safePage);
-        Inventory inv = Bukkit.createInventory(holder, 54, "§5AETHERIUM §8» §0Tienda vanilla");
+    private void openCatalog(Player player, int page) { openCatalog(player, page, "all", "", false); }
+
+    public void openSearch(Player player, String query) {
+        String normalized = query == null ? "" : query.trim().toLowerCase(java.util.Locale.ROOT);
+        if (normalized.isBlank()) { player.sendMessage("§eUso: /tienda buscar <texto>"); return; }
+        openCatalog(player, 0, "all", normalized, false);
+    }
+
+    public void openFavorites(Player player) { openCatalog(player, 0, "all", "", true); }
+
+    private void openCatalog(Player player, int page, String category, String query, boolean favoritesOnly) {
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            try {
+                Set<String> favorites = new HashSet<>(market.favoriteItems(player.getUniqueId()));
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (!player.isOnline()) return;
+                    List<Material> filtered = catalog.stream()
+                            .filter(m -> category.equals("all") || inCategory(m, category))
+                            .filter(m -> query.isBlank() || m.name().toLowerCase(java.util.Locale.ROOT).contains(query))
+                            .filter(m -> !favoritesOnly || favorites.contains(m.name())).toList();
+                    int pages = Math.max(1, (filtered.size() + PAGE_SIZE - 1) / PAGE_SIZE);
+                    int safePage = Math.max(0, Math.min(page, pages - 1));
+                    Holder holder = new Holder("catalog", safePage, category, query, favoritesOnly);
+                    Inventory inv = Bukkit.createInventory(holder, 54, "§5AETHERIUM §8» §0Tienda vanilla");
+                    holder.inventory = inv;
+                    int start = safePage * PAGE_SIZE;
+                    for (int i = 0; i < PAGE_SIZE && start + i < filtered.size(); i++) {
+                        Material material = filtered.get(start + i);
+                        boolean favorite = favorites.contains(material.name());
+                        inv.setItem(i, item(material, "§f" + pretty(material), List.of(
+                                "§7Categoría: §f" + categoryName(category),
+                                favorite ? "§d★ Favorito" : "§7☆ No favorito",
+                                "§eClic izquierdo: §f+1 al carrito",
+                                "§eMayús + clic: §f+16 al carrito",
+                                "§dClic central: §fmarcar favorito")));
+                    }
+                    inv.setItem(45, button(Material.ARROW, "§ePágina anterior", List.of("§7" + (safePage + 1) + " / " + pages)));
+                    inv.setItem(46, button(Material.BOOK, "§bCategorías", List.of("§7Filtra por tipo de objeto")));
+                    inv.setItem(47, button(Material.NETHER_STAR, "§dFavoritos", List.of("§7Ver tus objetos guardados")));
+                    inv.setItem(48, button(Material.COMPASS, "§eBuscar", List.of("§7Usa §f/tienda buscar <texto>")));
+                    inv.setItem(49, button(Material.CHEST, "§6Ver carrito", List.of("§7Artículos: " + carts.get(player.getUniqueId()).lines.size(),
+                            "§ePulsa para revisar y confirmar")));
+                    inv.setItem(50, button(Material.WRITABLE_BOOK, "§aHistorial", List.of("§7Tus últimas compras")));
+                    inv.setItem(53, button(Material.ARROW, "§ePágina siguiente", List.of("§7" + (safePage + 1) + " / " + pages)));
+                    player.openInventory(inv);
+                    player.sendMessage("§7Tienda: §f" + filtered.size() + " objetos §8· §7" + categoryName(category)
+                            + (query.isBlank() ? "" : " · búsqueda: " + query)
+                            + (favoritesOnly ? " · favoritos" : ""));
+                });
+            } catch (Exception ex) {
+                Bukkit.getScheduler().runTask(plugin, () -> player.sendMessage("§cNo se pudo cargar la tienda: " + safe(ex.getMessage())));
+            }
+        });
+    }
+
+    private void openCategories(Player player, Holder previous) {
+        Holder holder = new Holder("categories", previous.page, previous.category, previous.query, previous.favoritesOnly);
+        Inventory inv = Bukkit.createInventory(holder, 27, "§5AETHERIUM §8» §0Categorías");
         holder.inventory = inv;
-        int start = safePage * PAGE_SIZE;
-        for (int i = 0; i < PAGE_SIZE && start + i < catalog.size(); i++) {
-            Material material = catalog.get(start + i);
-            inv.setItem(i, item(material, "§f" + pretty(material), List.of(
-                    "§7Artículo vanilla de Minecraft",
-                    "§eClic izquierdo: §f+1 al carrito",
-                    "§eMayús + clic: §f+16 al carrito",
-                    "§cClic derecho: §fquitar 1 del carrito")));
+        String[][] categories = {
+                {"building","Construcción","BRICKS"}, {"combat","Combate","IRON_SWORD"},
+                {"tools","Herramientas","DIAMOND_PICKAXE"}, {"food","Comida","GOLDEN_CARROT"},
+                {"nature","Naturaleza","OAK_SAPLING"}, {"redstone","Redstone","REDSTONE"},
+                {"transport","Transporte","MINECART"}, {"brewing","Alquimia","POTION"},
+                {"misc","Otros","ENDER_PEARL"}
+        };
+        for (int i=0;i<categories.length;i++) {
+            Material icon = Material.matchMaterial(categories[i][2]);
+            inv.setItem(i, button(icon == null ? Material.CHEST : icon, "§b"+categories[i][1],
+                    List.of("§7Ver objetos de esta categoría")));
         }
-        inv.setItem(45, button(Material.ARROW, "§ePágina anterior", List.of("§7" + (safePage + 1) + " / " + pages)));
-        inv.setItem(49, button(Material.CHEST, "§6Ver carrito", List.of("§7Artículos: " + carts.get(player.getUniqueId()).lines.size(),
-                "§ePulsa para revisar y confirmar")));
-        inv.setItem(53, button(Material.ARROW, "§ePágina siguiente", List.of("§7" + (safePage + 1) + " / " + pages)));
+        inv.setItem(22, button(Material.BARRIER, "§cTodas las categorías", List.of("§7Volver al catálogo completo")));
         player.openInventory(inv);
+    }
+
+    private void openHistory(Player player) {
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            try {
+                List<NpcMarketApi.HistoryEntry> history = market.purchaseHistory(player.getUniqueId(), 45);
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (!player.isOnline()) return;
+                    Holder holder = new Holder("history", 0);
+                    Inventory inv = Bukkit.createInventory(holder, 54, "§5AETHERIUM §8» §0Historial de compras");
+                    holder.inventory = inv;
+                    int slot=0;
+                    for (NpcMarketApi.HistoryEntry entry : history) {
+                        Material material = Material.matchMaterial(entry.itemKey());
+                        if (material == null) continue;
+                        inv.setItem(slot++, item(material, "§f"+pretty(material)+" §7x"+entry.quantity(),
+                                List.of("§7Total: §e"+entry.totalPriceAc()+" AC",
+                                        "§7Estado: "+(entry.delivered()?"§aEntregado":"§ePendiente de reclamar"),
+                                        "§8"+java.time.Instant.ofEpochMilli(entry.createdAt()).toString())));
+                        if (slot>=45) break;
+                    }
+                    inv.setItem(49, button(Material.ARROW, "§eVolver a la tienda", List.of()));
+                    player.openInventory(inv);
+                });
+            } catch (Exception ex) {
+                Bukkit.getScheduler().runTask(plugin, () -> player.sendMessage("§cNo se pudo cargar el historial: "+safe(ex.getMessage())));
+            }
+        });
+    }
+
+    private static boolean inCategory(Material m, String category) {
+        String n=m.name();
+        return switch(category) {
+            case "building" -> containsAny(n,"_PLANKS","_LOG","_WOOD","_STAIRS","_SLAB","_WALL","_FENCE","_DOOR","_TRAPDOOR","_GLASS","_BRICKS","_CONCRETE","_TERRACOTTA","_WOOL","_CARPET","_STONE","_ORE","_BLOCK","_BUTTON","_PRESSURE_PLATE");
+            case "combat" -> containsAny(n,"SWORD","AXE","BOW","CROSSBOW","TRIDENT","SHIELD","HELMET","CHESTPLATE","LEGGINGS","BOOTS","ARROW","MACE","SPEAR");
+            case "tools" -> containsAny(n,"PICKAXE","SHOVEL","HOE","SHEARS","FLINT_AND_STEEL","FISHING_ROD","BRUSH","COMPASS","CLOCK","SPYGLASS");
+            case "food" -> containsAny(n,"APPLE","BREAD","BEEF","PORKCHOP","CHICKEN","MUTTON","RABBIT","COD","SALMON","CARROT","POTATO","BEETROOT","COOKIE","CAKE","PIE","STEW","SOUP","MELON_SLICE","BERRY","HONEY_BOTTLE","GOLDEN_CARROT","GOLDEN_APPLE");
+            case "nature" -> containsAny(n,"SAPLING","LEAVES","FLOWER","TULIP","DAISY","ORCHID","FERN","GRASS","VINE","MOSS","SEEDS","SEAGRASS","KELP","CORAL","MUSHROOM","ROOTS","LILY_PAD","AZALEA","CROP","WHEAT","SUGAR_CANE","CACTUS");
+            case "redstone" -> containsAny(n,"REDSTONE","REPEATER","COMPARATOR","PISTON","OBSERVER","HOPPER","DISPENSER","DROPPER","LEVER","DAYLIGHT_DETECTOR","NOTE_BLOCK","TARGET","TRIPWIRE","SCULK_SENSOR");
+            case "transport" -> containsAny(n,"MINECART","RAIL","BOAT","CHEST_BOAT","SADDLE","HORSE_ARMOR","ELYTRA","LEAD","BUNDLE");
+            case "brewing" -> containsAny(n,"POTION","SPLASH_POTION","LINGERING_POTION","BREWING_STAND","CAULDRON","BLAZE_POWDER","GHAST_TEAR","FERMENTED_SPIDER_EYE","NETHER_WART","DRAGON_BREATH");
+            default -> true;
+        };
+    }
+    private static boolean containsAny(String value, String... tokens) {
+        for(String token:tokens) if(value.contains(token)) return true;
+        return false;
+    }
+    private static String categoryName(String category) {
+        return switch(category) {
+            case "building" -> "Construcción"; case "combat" -> "Combate"; case "tools" -> "Herramientas";
+            case "food" -> "Comida"; case "nature" -> "Naturaleza"; case "redstone" -> "Redstone";
+            case "transport" -> "Transporte"; case "brewing" -> "Alquimia"; case "misc" -> "Otros";
+            default -> "Todas";
+        };
     }
 
     public void openCart(Player player) {
@@ -141,18 +251,47 @@ public final class VanillaShopGui implements Listener {
         if (event.getClickedInventory() != event.getView().getTopInventory()) return;
         int slot = event.getRawSlot();
         CartState state = carts.computeIfAbsent(player.getUniqueId(), ignored -> new CartState());
+        if (holder.mode.equals("categories")) {
+            String[] keys={"building","combat","tools","food","nature","redstone","transport","brewing","misc"};
+            if(slot>=0&&slot<keys.length){openCatalog(player,0,keys[slot],"",false);return;}
+            if(slot==22){openCatalog(player,0);return;}
+            return;
+        }
+        if (holder.mode.equals("history")) { if(slot==49) openCatalog(player,0); return; }
         if (holder.mode.equals("catalog")) {
-            if (slot == 45) { openCatalog(player, holder.page - 1); return; }
+            if (slot == 45) { openCatalog(player, holder.page - 1, holder.category, holder.query, holder.favoritesOnly); return; }
+            if (slot == 46) { openCategories(player, holder); return; }
+            if (slot == 47) { openFavorites(player); return; }
+            if (slot == 48) { player.closeInventory(); player.sendMessage("§eBusca objetos con §f/tienda buscar <texto>§e."); return; }
             if (slot == 49) { openCart(player); return; }
-            if (slot == 53) { openCatalog(player, holder.page + 1); return; }
+            if (slot == 50) { openHistory(player); return; }
+            if (slot == 53) { openCatalog(player, holder.page + 1, holder.category, holder.query, holder.favoritesOnly); return; }
             if (slot < 0 || slot >= PAGE_SIZE) return;
+            List<Material> filtered = catalog.stream()
+                    .filter(m -> holder.category.equals("all") || inCategory(m, holder.category))
+                    .filter(m -> holder.query.isBlank() || m.name().toLowerCase(java.util.Locale.ROOT).contains(holder.query))
+                    .filter(m -> !holder.favoritesOnly || market.favoriteItems(player.getUniqueId()).contains(m.name())).toList();
             int index = holder.page * PAGE_SIZE + slot;
-            if (index >= catalog.size()) return;
-            adjust(state, catalog.get(index), event.getClick(), player);
+            if (index >= filtered.size()) return;
+            Material material = filtered.get(index);
+            if (event.getClick().isMiddleClick()) {
+                Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+                    try {
+                        boolean wasFavorite = market.favoriteItems(player.getUniqueId()).contains(material.name());
+                        market.setFavorite(player.getUniqueId(), material.name(), !wasFavorite);
+                        Bukkit.getScheduler().runTask(plugin, () -> {
+                            if(player.isOnline()) player.sendMessage(!wasFavorite?"§d★ Añadido a favoritos.":"§7Quitado de favoritos.");
+                            openCatalog(player,holder.page,holder.category,holder.query,holder.favoritesOnly);
+                        });
+                    } catch(Exception ex) { Bukkit.getScheduler().runTask(plugin,()->player.sendMessage("§cNo se pudo guardar el favorito.")); }
+                });
+                return;
+            }
+            adjust(state, material, event.getClick(), player);
             return;
         }
         if (slot == 45) { openCatalog(player, 0); return; }
-        if (slot == 53) { state.lines.clear(); openCart(player); return; }
+        if (slot == 53) { state.lines.clear(); state.operationId=null; openCart(player); return; }
         if (slot == 49) { checkout(player, state); return; }
         if (slot >= 0 && slot < PAGE_SIZE) {
             List<String> keys = new ArrayList<>(state.lines.keySet());
