@@ -139,7 +139,7 @@ public final class VanillaShopGui implements Listener {
         player.openInventory(inv);
     }
 
-    private void openHistory(Player player) {
+    public void openHistory(Player player) {
         Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
             try {
                 List<NpcMarketApi.HistoryEntry> history = market.purchaseHistory(player.getUniqueId(), 45);
