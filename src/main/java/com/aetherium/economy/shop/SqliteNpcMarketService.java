@@ -1,6 +1,7 @@
 package com.aetherium.economy.shop;
 
 import com.aetherium.economy.storage.SqliteStorage;
+import org.bukkit.Material;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -223,7 +224,12 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         for (var entry : quantities.entrySet()) {
             validateItem(entry.getKey());
             long q = entry.getValue() == null ? 0 : entry.getValue();
-            if (q < 1 || q > 64) throw new IllegalArgumentException("Cada artículo debe tener entre 1 y 64 unidades.");
+            Material material = Material.matchMaterial(entry.getKey());
+            if (material == null || !material.isItem() || material.isAir() || material.isLegacy()
+                    || material.name().startsWith("DEBUG_") || material.getMaxStackSize() < 1)
+                throw new IllegalArgumentException("Artículo vanilla no permitido: " + entry.getKey());
+            if (q < 1 || q > material.getMaxStackSize())
+                throw new IllegalArgumentException("Cantidad fuera del límite de pila para " + entry.getKey() + ".");
             lines.merge(entry.getKey(), q, Math::addExact);
         }
         try (Connection c = storage.open()) {
