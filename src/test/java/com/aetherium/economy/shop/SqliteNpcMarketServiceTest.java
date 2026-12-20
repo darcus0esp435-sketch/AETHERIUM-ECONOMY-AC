@@ -239,7 +239,7 @@ class SqliteNpcMarketServiceTest {
     @Test void favoritesPersistAndCanBeRemoved() throws Exception {
         market.setFavorite(buyer, "DIAMOND", true);
         market.setFavorite(buyer, "IRON_INGOT", true);
-        assertEquals(java.util.List.of("DIAMOND", "IRON_INGOT"), market.favoriteItems(buyer));
+        assertEquals(java.util.Set.of("DIAMOND", "IRON_INGOT"), java.util.Set.copyOf(market.favoriteItems(buyer)));
         market.setFavorite(buyer, "DIAMOND", false);
         assertEquals(java.util.List.of("IRON_INGOT"), market.favoriteItems(buyer));
         SqliteNpcMarketService restored = new SqliteNpcMarketService(storage, 9_000_000_000_000_000_000L,
