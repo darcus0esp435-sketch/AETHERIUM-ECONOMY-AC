@@ -145,11 +145,21 @@ public final class VanillaShopBridge implements PluginMessageListener {
         return bytes.toByteArray();
     }
 
+    private static boolean isAdminOnly(Material material) {
+        return switch (material) {
+            case BARRIER, COMMAND_BLOCK, CHAIN_COMMAND_BLOCK, REPEATING_COMMAND_BLOCK,
+                    STRUCTURE_BLOCK, JIGSAW, STRUCTURE_VOID, LIGHT, DEBUG_STICK,
+                    SPAWNER, END_PORTAL_FRAME, BEDROCK, REINFORCED_DEEPSLATE,
+                    KNOWLEDGE_BOOK, COMMAND_BLOCK_MINECART -> true;
+            default -> false;
+        };
+    }
+
     private static List<Material> materials() {
         List<Material> result = new ArrayList<>();
         for (Material material : Material.values()) {
             if (material.isItem() && !material.isAir() && !material.isLegacy()
-                    && material != Material.KNOWLEDGE_BOOK
+                    && !isAdminOnly(material)
                     && !material.name().startsWith("DEBUG_")
                     && !material.name().startsWith("LEGACY_")) result.add(material);
         }
