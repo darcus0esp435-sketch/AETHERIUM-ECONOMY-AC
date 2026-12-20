@@ -22,6 +22,7 @@ import com.aetherium.economy.market.PlayerMarketService;
 import com.aetherium.economy.paper.MarketCommands;
 import com.aetherium.economy.auction.AuctionService;
 import com.aetherium.economy.paper.AuctionCommands;
+import com.aetherium.economy.paper.AuctionNetworkBridge;
 import com.aetherium.economy.paper.CoinItems;
 import com.aetherium.economy.service.EconomyApiImpl;
 import com.aetherium.economy.paper.CoinProtectionListener;
@@ -64,6 +65,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     private PlayerMarketService playerMarket;
     private MarketCommands marketCommands;
     private AuctionCommands auctionCommands;
+    private AuctionNetworkBridge auctionNetworkBridge;
     private final CommandCompleter completer = new CommandCompleter();
     private File backupDir;
 
@@ -108,6 +110,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     }
     @Override public void onDisable() {
         if(vanillaShopBridge!=null) vanillaShopBridge.unregister();
+        if(auctionNetworkBridge!=null) auctionNetworkBridge.unregister();
         if(npcMarket!=null)getServer().getServicesManager().unregister(NpcMarketApi.class,npcMarket);
         if(economyApi!=null)getServer().getServicesManager().unregister(EconomyApi.class,economyApi);
         getLogger().info("AETHERIUM Economy detenido.");
@@ -138,6 +141,9 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
                 getConfig().getLong("auctions.anti-snipe-extend-seconds", 120) * 1000L, System::currentTimeMillis);
         auctionCommands = new AuctionCommands(this, auctionService, items, getConfig().getLong("auctions.default-hours", 24),
                 getConfig().getLong("auctions.max-hours", 168));
+        auctionNetworkBridge = new AuctionNetworkBridge(this, auctionService, items,
+                getConfig().getLong("auctions.max-hours", 168));
+        auctionNetworkBridge.register();
         extended = new ExtendedCommands(this, coinService, adminService, integrityService, items, backupDir);
         var report = integrityService.check();
         if (report.ok()) getLogger().info("Integridad económica correcta al iniciar (" + report.accounts() + " cuentas).");

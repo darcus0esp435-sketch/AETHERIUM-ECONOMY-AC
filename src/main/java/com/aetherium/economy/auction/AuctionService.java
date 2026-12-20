@@ -170,6 +170,27 @@ public final class AuctionService {
         return closed;
     }
 
+    /** Busca una subasta activa para la pantalla de detalle. */
+    public Auction findActive(long auctionId) throws SQLException {
+        try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
+                "SELECT id, seller_uuid, item_label, quantity, start_price_ac, current_bid_ac, high_bidder, ends_at "
+                        + "FROM auctions WHERE id = ? AND status = 'ACTIVE' AND ends_at > ?")) {
+            p.setLong(1, auctionId);
+            p.setLong(2, nowMillis.getAsLong());
+            try (ResultSet r = p.executeQuery()) {
+                if (!r.next()) return null;
+                return new Auction(r.getLong(1), UUID.fromString(r.getString(2)), r.getString(3), r.getInt(4),
+                        r.getLong(5), r.getLong(6),
+                        r.getString(7) == null ? null : UUID.fromString(r.getString(7)), r.getLong(8));
+            }
+        }
+    }
+
+    /** Incremento mínimo calculado con la configuración real de este servidor. */
+    public long minimumBidFor(Auction auction) {
+        return minimumBid(auction.startPriceAc(), auction.currentBidAc(), minIncrementBps);
+    }
+
     public List<Auction> browse(int limit, int offset) throws SQLException {
         return query("status = 'ACTIVE' AND ends_at > ?", nowMillis.getAsLong(), Math.max(1, Math.min(limit, 50)), Math.max(0, offset));
     }
