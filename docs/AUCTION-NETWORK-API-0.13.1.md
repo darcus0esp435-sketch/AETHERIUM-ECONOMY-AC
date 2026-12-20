@@ -78,5 +78,10 @@ La respuesta exitosa se envía después de la entrega real, nunca antes.
 6. Contrato de integración con AETHERIUM-VISUALS 0.42.0.
 7. CI, smoke test del JAR y prueba manual Paper 1.21.4 + Fabric 1.21.4.
 
-## Estado
-Este archivo establece el contrato de implementación. No registra todavía los canales ni activa la GUI. La implementación se hará después de validar el flujo de tienda y el proveedor Vault; no se declara funcional hasta superar CI y pruebas manuales.
+## Estado de implementación
+- `AuctionNetworkBridge` registra los canales Paper de entrada/salida y delega en el `AuctionService` existente.
+- Implementadas solicitudes de explorar, detalle, mis subastas, publicar, pujar, cancelar y reclamar.
+- Consultas y transacciones SQLite se ejecutan async; lectura/reserva/entrega de inventario en el hilo principal Bukkit.
+- Paper valida permisos, versión, tamaño de paquete, slot real, precio, duración, límites de tamaño del objeto y frecuencia de mutaciones.
+- Los reclamos se marcan atómicamente; la entrega de ItemStack ocurre en el hilo principal y se libera el reclamo si falla la deserialización.
+- Pendiente: CI completa, pruebas de contrato y prueba manual Paper 1.21.4 + Fabric 1.21.4. La recuperación ante cierre abrupto del proceso durante una entrega necesita una fase adicional antes de producción.
