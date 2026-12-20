@@ -73,6 +73,17 @@ public final class AuctionNetworkBridge implements PluginMessageListener {
                 result(player, "protocol", false, "Versión de protocolo de subastas incompatible.", 0, 0);
                 return;
             }
+            int expected = switch (channel) {
+                case PREFIX + "browse_request", PREFIX + "mine_request" -> 4;
+                case PREFIX + "detail_request", PREFIX + "cancel_request", PREFIX + "claim_request" -> 8;
+                case PREFIX + "create_request", PREFIX + "bid_request" -> 16;
+                default -> -1;
+            };
+            if (expected < 0) return;
+            if (in.available() != expected) {
+                result(player, "protocol", false, "Longitud de solicitud inválida.", 0, 0);
+                return;
+            }
             switch (channel) {
                 case PREFIX + "browse_request" -> browse(player, in, false);
                 case PREFIX + "mine_request" -> browse(player, in, true);
@@ -83,7 +94,6 @@ public final class AuctionNetworkBridge implements PluginMessageListener {
                 case PREFIX + "claim_request" -> claim(player, in);
                 default -> { return; }
             }
-            if (in.available() != 0) result(player, "protocol", false, "Paquete de subasta inválido.", 0, 0);
         } catch (IOException | RuntimeException ex) {
             result(player, "protocol", false, "Solicitud de subasta inválida.", 0, 0);
         }
