@@ -14,8 +14,10 @@ repositories {
 
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'
-    // Vault is optional at runtime; only its API is compiled into this plugin.
-    compileOnly 'com.github.MilkBowl:VaultAPI:1.7'
+    // VaultAPI 1.7 publishes an obsolete Bukkit API transitively; Paper supplies the runtime API.
+    compileOnly('com.github.MilkBowl:VaultAPI:1.7') {
+        exclude group: 'org.bukkit', module: 'bukkit'
+    }
     implementation 'org.xerial:sqlite-jdbc:3.46.1.0'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
