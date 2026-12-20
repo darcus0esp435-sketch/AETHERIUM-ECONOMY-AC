@@ -11,13 +11,14 @@ Importar la propuesta de `AETHERIUM-CORE/docs/MASTER_PRICE_LIST.md` como datos c
 - Catálogo: `aetherium:vanilla`.
 - Moneda: AC.
 - Estado de activación: **deshabilitado / borrador**.
-- La propuesta conserva los valores por producto como `proposed_unit_price_ac`; no sobrescribe el precio operativo uniforme que hoy registra el puente 0.10.0.
+- La propuesta conserva los valores por producto como `proposed_unit_price_ac`; el cargador solo acepta `approved_unit_price_ac` cuando `activation.enabled: true` y `activation.mode: approved`.
+- El archivo se instala como `plugins/AetheriumEconomy/vanilla-shop-prices.yml`; el recurso incluido está desactivado por defecto.
 
 ## Por qué no se activan los precios todavía
 
 La rama 0.10.0 ya tiene una tienda vanilla funcional en código, pero su puente registra una base de 3 AC y serializa 3 AC para todos los materiales. El servicio de mercados actual calcula el precio base a nivel de tienda, no a nivel de SKU. Por eso, cargar esta lista sin ampliar primero el modelo de precios por artículo haría que la interfaz mostrara importes distintos a los cobrados por el servidor.
 
-Esta rama prepara el contrato y el archivo de importación. La siguiente implementación debe añadir precios base por SKU en el servidor y asegurar que cotización, compra, catálogo Fabric y recibo usen exactamente el mismo valor.
+La rama 0.11.0 añade una tabla persistente de precios por SKU. El mismo precio base aprobado se usa en la cotización y en el checkout transaccional; el catálogo Fabric recibe ese precio desde el servidor. Los SKUs sin precio individual mantienen el cálculo anterior de la tienda.
 
 ## Reglas de activación obligatorias
 
@@ -61,4 +62,4 @@ Se reserva el ID independiente `aetherium:worlds-special`, propiedad de `AETHERI
 
 ## Historial
 
-- 0.11.0 — prepara la importación controlada de la lista maestra 0.1.0 y separa la futura tienda física de WORLDS. No activa precios.
+- 0.11.0 — añade precios base persistentes por SKU, carga validada y desactivada por defecto, sincronización catálogo/cotización/checkout y tienda WORLDS separada. No activa precios propuestos.
