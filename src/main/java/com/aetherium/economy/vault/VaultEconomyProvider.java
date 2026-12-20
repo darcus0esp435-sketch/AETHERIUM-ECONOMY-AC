@@ -45,14 +45,21 @@ public final class VaultEconomyProvider extends AbstractEconomy {
     @Override public String currencyNameSingular() { return "Aether Coin"; }
 
     @Override public boolean hasAccount(String playerName) {
-        return playerName != null && !playerName.isBlank();
+        return playerName != null && !playerName.isBlank() && hasAccount(Bukkit.getOfflinePlayer(playerName));
     }
 
     @Override public boolean hasAccount(String playerName, String worldName) {
         return hasAccount(playerName);
     }
 
-    @Override public boolean hasAccount(OfflinePlayer player) { return player != null; }
+    @Override public boolean hasAccount(OfflinePlayer player) {
+        if (player == null) return false;
+        try { return economy.hasAccount(player.getUniqueId()); }
+        catch (SQLException exception) {
+            plugin.getLogger().warning("Vault no pudo comprobar la cuenta: " + exception.getMessage());
+            return false;
+        }
+    }
     @Override public boolean hasAccount(OfflinePlayer player, String worldName) { return hasAccount(player); }
 
     @Override public double getBalance(String playerName) {
@@ -103,6 +110,7 @@ public final class VaultEconomyProvider extends AbstractEconomy {
         try {
             UUID id = player.getUniqueId();
             economy.ensureAccount(id, 0);
+            if (economy.isAccountFrozen(id)) return failure(amount, getBalance(player), "La cuenta AETHERIUM está bloqueada");
             admin.burn(vaultActor, id, ac, "Vault withdrawal");
             return success(ac, getBalance(player));
         } catch (Exception exception) {
@@ -129,6 +137,7 @@ public final class VaultEconomyProvider extends AbstractEconomy {
         try {
             UUID id = player.getUniqueId();
             economy.ensureAccount(id, 0);
+            if (economy.isAccountFrozen(id)) return failure(amount, getBalance(player), "La cuenta AETHERIUM está bloqueada");
             admin.mint(vaultActor, id, ac, "Vault deposit");
             return success(ac, getBalance(player));
         } catch (Exception exception) {
