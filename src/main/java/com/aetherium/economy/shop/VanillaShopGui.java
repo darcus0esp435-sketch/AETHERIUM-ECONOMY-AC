@@ -147,7 +147,7 @@ public final class VanillaShopGui implements Listener {
     public void openHistory(Player player) {
         Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
             try {
-                List<NpcMarketApi.HistoryEntry> history = market.purchaseHistory(player.getUniqueId(), 45);
+                List<NpcMarketApi.HistoryEntry> history = market.purchaseHistory(player.getUniqueId(), SHOP, 45);
                 Bukkit.getScheduler().runTask(plugin, () -> {
                     if (!player.isOnline()) return;
                     Holder holder = new Holder("history", 0);
