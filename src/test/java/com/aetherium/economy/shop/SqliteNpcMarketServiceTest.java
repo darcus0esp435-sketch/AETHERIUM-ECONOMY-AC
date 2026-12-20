@@ -194,4 +194,45 @@ class SqliteNpcMarketServiceTest {
         assertNull(market.itemBasePrice("constellation:merchant", "IRON_INGOT"));
     }
 
+
+    @Test void cartCheckoutChargesOnceAndCreatesOneDeliveryPerSku() throws Exception {
+        market.setStock("aetherium:vanilla", "IRON_INGOT", 10);
+        market.setStock("aetherium:vanilla", "DIAMOND", 5);
+        market.setItemBasePrice("aetherium:vanilla", "IRON_INGOT", 7);
+        market.setItemBasePrice("aetherium:vanilla", "DIAMOND", 10);
+        UUID operation = UUID.randomUUID();
+        var lines = java.util.Map.of("IRON_INGOT", 2L, "DIAMOND", 1L);
+
+        var first = market.purchaseCart(buyer, "aetherium:vanilla", lines, operation);
+        assertEquals(2, first.size());
+        assertEquals(24, first.stream().mapToLong(NpcMarketApi.Purchase::totalPriceAc).sum());
+        EconomyService economy = new EconomyService(storage, 9_000_000_000_000_000_000L);
+        assertEquals(976, economy.getBalance(buyer));
+        assertEquals(24, economy.getBalance(seller));
+        assertEquals(8, new ShopStockService(storage).get("aetherium:vanilla", "IRON_INGOT").quantity());
+        assertEquals(4, new ShopStockService(storage).get("aetherium:vanilla", "DIAMOND").quantity());
+        assertEquals(2, market.pendingDeliveries(buyer).size());
+
+        var retry = market.purchaseCart(buyer, "aetherium:vanilla", lines, operation);
+        assertEquals(first.stream().map(NpcMarketApi.Purchase::deliveryId).toList(),
+                retry.stream().map(NpcMarketApi.Purchase::deliveryId).toList());
+        assertEquals(976, economy.getBalance(buyer), "un reintento no debe cobrar dos veces");
+        assertEquals(2, market.pendingDeliveries(buyer).size());
+    }
+
+    @Test void cartFailureOnOneLineRollsBackEveryLineAndMoney() throws Exception {
+        market.setStock("aetherium:vanilla", "IRON_INGOT", 10);
+        market.setStock("aetherium:vanilla", "DIAMOND", 0);
+        market.setItemBasePrice("aetherium:vanilla", "IRON_INGOT", 7);
+        market.setItemBasePrice("aetherium:vanilla", "DIAMOND", 10);
+        var lines = java.util.Map.of("IRON_INGOT", 2L, "DIAMOND", 1L);
+        assertThrows(IllegalStateException.class,
+                () -> market.purchaseCart(buyer, "aetherium:vanilla", lines, UUID.randomUUID()));
+        EconomyService economy = new EconomyService(storage, 9_000_000_000_000_000_000L);
+        assertEquals(1000, economy.getBalance(buyer));
+        assertEquals(0, economy.getBalance(seller));
+        assertEquals(10, new ShopStockService(storage).get("aetherium:vanilla", "IRON_INGOT").quantity());
+        assertTrue(market.pendingDeliveries(buyer).isEmpty());
+    }
+
 }
