@@ -17,6 +17,8 @@ import com.aetherium.economy.coins.CoinSigner;
 import com.aetherium.economy.bank.BankService;
 import com.aetherium.economy.paper.BankCommands;
 import com.aetherium.economy.api.EconomyApi;
+import com.aetherium.economy.vault.VaultEconomyProvider;
+import net.milkbowl.vault.economy.Economy;
 import com.aetherium.economy.paper.CommandCompleter;
 import com.aetherium.economy.market.PlayerMarketService;
 import com.aetherium.economy.paper.MarketCommands;
@@ -61,6 +63,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     private BankService bankService;
     private BankCommands bankCommands;
     private EconomyApi economyApi;
+    private VaultEconomyProvider vaultEconomyProvider;
     private PlayerMarketService playerMarket;
     private MarketCommands marketCommands;
     private AuctionCommands auctionCommands;
@@ -98,6 +101,13 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         getServer().getServicesManager().register(NpcMarketApi.class,npcMarket,this,ServicePriority.Normal);
         economyApi = new EconomyApiImpl(getConfig().getString("currency.code", "AC"), economy, bankService);
         getServer().getServicesManager().register(EconomyApi.class, economyApi, this, ServicePriority.Normal);
+        if (getServer().getPluginManager().getPlugin("Vault") != null) {
+            vaultEconomyProvider = new VaultEconomyProvider(this, economy, adminService, getConfig().getString("currency.code", "AC"));
+            getServer().getServicesManager().register(Economy.class, vaultEconomyProvider, this, ServicePriority.High);
+            getLogger().info("Proveedor Vault registrado: Aether Coins (AC).");
+        } else {
+            getLogger().info("Vault no está instalado; compatibilidad desactivada (la economía AETHERIUM funciona normalmente).");
+        }
         scheduleBackups();
         scheduleInterest();
         Bukkit.getScheduler().runTaskTimerAsynchronously(this, () -> auctionCommands.settleAndNotify(), 600L, 600L);
@@ -110,6 +120,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         if(vanillaShopBridge!=null) vanillaShopBridge.unregister();
         if(npcMarket!=null)getServer().getServicesManager().unregister(NpcMarketApi.class,npcMarket);
         if(economyApi!=null)getServer().getServicesManager().unregister(EconomyApi.class,economyApi);
+        if(vaultEconomyProvider!=null)getServer().getServicesManager().unregister(Economy.class,vaultEconomyProvider);
         getLogger().info("AETHERIUM Economy detenido.");
     }
     private void wireCoinsAndAdmin(long maxBalance) throws SQLException, java.io.IOException {
