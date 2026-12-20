@@ -5,6 +5,7 @@ import com.aetherium.economy.auction.AuctionService;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 
@@ -141,6 +142,7 @@ public final class AuctionNetworkBridge implements PluginMessageListener {
                 ? PlainTextComponentSerializer.plainText().serialize(reserved.getItemMeta().displayName())
                 : reserved.getType().name().toLowerCase(java.util.Locale.ROOT).replace('_', ' ');
         label = safeLabel(label);
+        Location returnLocation = player.getLocation().clone();
         player.getInventory().setItem(slot, null);
         UUID actor = player.getUniqueId();
         String itemLabel = label;
@@ -155,8 +157,11 @@ public final class AuctionNetworkBridge implements PluginMessageListener {
                         Map<Integer, ItemStack> leftovers = player.getInventory().addItem(reserved);
                         leftovers.values().forEach(item -> player.getWorld().dropItemNaturally(player.getLocation(), item));
                         result(player, "create", false, safeMessage(ex), 0, 0);
+                    } else if (returnLocation.getWorld() != null) {
+                        returnLocation.getWorld().dropItemNaturally(returnLocation, reserved);
+                        plugin.getLogger().warning("Objeto de subasta devuelto al último lugar conocido de " + actor + " tras desconexión.");
                     } else {
-                        plugin.getLogger().severe("No se pudo crear la subasta de " + actor + " tras desconectarse; objeto reservado requiere recuperación: " + ex.getMessage());
+                        plugin.getLogger().severe("No se pudo devolver el objeto reservado de " + actor + "; requiere recuperación administrativa: " + ex.getMessage());
                     }
                 });
             }
