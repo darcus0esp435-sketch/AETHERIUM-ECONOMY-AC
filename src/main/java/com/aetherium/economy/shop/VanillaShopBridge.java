@@ -28,6 +28,7 @@ public final class VanillaShopBridge implements PluginMessageListener {
     private final AetheriumEconomyPlugin plugin;
     private final NpcMarketApi market;
     private volatile boolean seeded;
+    private volatile java.util.Map<String, Long> approvedPrices = java.util.Map.of();
 
     public VanillaShopBridge(AetheriumEconomyPlugin plugin, NpcMarketApi market) {
         this.plugin = plugin;
@@ -40,6 +41,7 @@ public final class VanillaShopBridge implements PluginMessageListener {
         plugin.getServer().getMessenger().registerOutgoingPluginChannel(plugin, RESULT);
         try {
             market.registerShop(SHOP_ID, TREASURY, "aetherium-vanilla-shop", 3L, INFINITE_STOCK);
+            approvedPrices = new VanillaShopPriceCatalog(plugin, market).loadAndApply();
         } catch (Exception ex) {
             plugin.getLogger().severe("No se pudo registrar el Shop vanilla: " + ex.getMessage());
         }
@@ -139,7 +141,7 @@ public final class VanillaShopBridge implements PluginMessageListener {
         for (Material material : materials) {
             out.writeUTF(material.name());
             out.writeLong(INFINITE_STOCK);
-            out.writeLong(3L);
+            out.writeLong(approvedPrices.getOrDefault(material.name(), 3L));
         }
         out.flush();
         return bytes.toByteArray();

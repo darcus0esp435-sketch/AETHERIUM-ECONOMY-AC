@@ -1,0 +1,170 @@
+# AETHERIUM-ECONOMY-AC — importación de precios maestros
+# Estado: BORRADOR. No cargar como precios activos hasta aprobación explícita del Arquitecto.
+schema_version: 1
+catalog_id: aetherium:vanilla
+currency: AC
+activation:
+  enabled: false
+  approval_required: true
+  source: AETHERIUM-CORE/docs/MASTER_PRICE_LIST.md
+  source_version: 0.1.0
+  imported_at: "2026-12-20"
+  mode: draft
+pricing:
+  dynamic_ai:
+    mode: recommendation_only
+    auto_apply: false
+    max_change_per_review_percent: 10
+    max_cumulative_change_percent: 20
+    minimum_price_ac: 1
+  buyback:
+    enabled: false
+    proposed_percent_of_sell_price: 35
+    approval_required: true
+# Solo productos con SKU vanilla inequívoco y precio unitario entero.
+# Las filas que el documento maestro define como lotes se dejan fuera hasta soportar paquetes.
+products:
+  - item: DIRT
+    category: basic_materials
+    proposed_unit_price_ac: 1
+    status: proposed
+  - item: SAND
+    category: basic_materials
+    proposed_unit_price_ac: 1
+    status: proposed
+  - item: GRAVEL
+    category: basic_materials
+    proposed_unit_price_ac: 1
+    status: proposed
+  - item: STONE
+    category: basic_materials
+    proposed_unit_price_ac: 2
+    status: proposed
+  - item: COBBLESTONE
+    category: basic_materials
+    proposed_unit_price_ac: 2
+    status: proposed
+  - item: STONE_BRICKS
+    category: basic_materials
+    proposed_unit_price_ac: 2
+    status: proposed
+  - item: OAK_LOG
+    category: vanilla_wood
+    proposed_unit_price_ac: 3
+    status: proposed
+  - item: OAK_WOOD
+    category: vanilla_wood
+    proposed_unit_price_ac: 3
+    status: proposed
+  - item: GLASS
+    category: building
+    proposed_unit_price_ac: 3
+    status: proposed
+  - item: BRICKS
+    category: building
+    proposed_unit_price_ac: 6
+    status: proposed
+  - item: QUARTZ_BLOCK
+    category: building
+    proposed_unit_price_ac: 6
+    status: proposed
+  - item: LANTERN
+    category: lighting
+    proposed_unit_price_ac: 8
+    status: proposed
+  - item: WHEAT_SEEDS
+    category: farming
+    proposed_unit_price_ac: 1
+    status: proposed
+  - item: WHEAT
+    category: farming
+    proposed_unit_price_ac: 2
+    status: proposed
+  - item: CARROT
+    category: farming
+    proposed_unit_price_ac: 2
+    status: proposed
+  - item: POTATO
+    category: farming
+    proposed_unit_price_ac: 2
+    status: proposed
+  - item: SUGAR_CANE
+    category: farming
+    proposed_unit_price_ac: 2
+    status: proposed
+  - item: BREAD
+    category: food
+    proposed_unit_price_ac: 4
+    status: proposed
+  - item: APPLE
+    category: food
+    proposed_unit_price_ac: 3
+    status: proposed
+  - item: COOKED_BEEF
+    category: food
+    proposed_unit_price_ac: 5
+    status: proposed
+  - item: WATER_BOTTLE
+    category: vanilla_alchemy
+    proposed_unit_price_ac: 2
+    status: proposed
+  - item: BLAZE_POWDER
+    category: vanilla_alchemy
+    proposed_unit_price_ac: 12
+    status: proposed
+  - item: COAL
+    category: vanilla_ores
+    proposed_unit_price_ac: 4
+    status: proposed
+  - item: RAW_COPPER
+    category: vanilla_ores
+    proposed_unit_price_ac: 4
+    status: proposed
+  - item: RAW_IRON
+    category: vanilla_ores
+    proposed_unit_price_ac: 7
+    status: proposed
+  - item: RAW_GOLD
+    category: vanilla_ores
+    proposed_unit_price_ac: 10
+    status: proposed
+  - item: DIAMOND
+    category: vanilla_ores
+    proposed_unit_price_ac: 45
+    status: proposed
+  - item: RAIL
+    category: transport
+    proposed_unit_price_ac: 4
+    status: proposed
+  - item: POWERED_RAIL
+    category: transport
+    proposed_unit_price_ac: 12
+    status: proposed
+  - item: CHEST
+    category: utility
+    proposed_unit_price_ac: 8
+    status: proposed
+  - item: ANVIL
+    category: utility
+    proposed_unit_price_ac: 45
+    status: proposed
+# No importar como precio unitario hasta implementar bundles:
+excluded_pending_bundle_support:
+  - item: OAK_PLANKS
+    source_price_ac: 3
+    source_quantity: 4
+    reason: "Precio definido para lote de 4; el checkout actual cobra por unidad."
+  - item: TORCH
+    source_price_ac: 3
+    source_quantity: 4
+    reason: "Precio definido para lote de 4; el checkout actual cobra por unidad."
+# AETHERIUM-WORLDS no aporta SKUs al catálogo vanilla/general.
+worlds_special_shop:
+  catalog_id: aetherium:worlds-special
+  owner_module: AETHERIUM-WORLDS
+  presentation: physical_in_world_structure
+  activation:
+    enabled: false
+    approval_required: true
+  products: []
+  note: "Catálogo dedicado pendiente; nunca fusionar con aetherium:vanilla."
