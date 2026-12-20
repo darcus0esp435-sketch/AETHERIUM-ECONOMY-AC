@@ -18,7 +18,7 @@ commands:
     usage: /historial
   tienda:
     description: Compra en mercados NPC y reclama entregas.
-    usage: /tienda comprar|reclamar|precio|stock|ver
+    usage: /tienda [abrir]|comprar|reclamar|precio|stock|ver
   economia:
     description: Administración del sistema económico.
     usage: /economia info|reload|dar|quitar|bloquear|desbloquear|auditoria|integridad|respaldo
