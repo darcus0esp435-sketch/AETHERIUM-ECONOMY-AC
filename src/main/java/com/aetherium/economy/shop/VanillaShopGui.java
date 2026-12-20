@@ -178,6 +178,9 @@ public final class VanillaShopGui implements Listener {
             case "redstone" -> containsAny(n,"REDSTONE","REPEATER","COMPARATOR","PISTON","OBSERVER","HOPPER","DISPENSER","DROPPER","LEVER","DAYLIGHT_DETECTOR","NOTE_BLOCK","TARGET","TRIPWIRE","SCULK_SENSOR");
             case "transport" -> containsAny(n,"MINECART","RAIL","BOAT","CHEST_BOAT","SADDLE","HORSE_ARMOR","ELYTRA","LEAD","BUNDLE");
             case "brewing" -> containsAny(n,"POTION","SPLASH_POTION","LINGERING_POTION","BREWING_STAND","CAULDRON","BLAZE_POWDER","GHAST_TEAR","FERMENTED_SPIDER_EYE","NETHER_WART","DRAGON_BREATH");
+            case "misc" -> !inCategory(m,"building") && !inCategory(m,"combat") && !inCategory(m,"tools")
+                    && !inCategory(m,"food") && !inCategory(m,"nature") && !inCategory(m,"redstone")
+                    && !inCategory(m,"transport") && !inCategory(m,"brewing");
             default -> true;
         };
     }
