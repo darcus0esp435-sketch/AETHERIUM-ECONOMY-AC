@@ -76,6 +76,39 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         }
     }
 
+    @Override public void replaceItemBasePrices(String shopId, java.util.Map<String, Long> prices) throws SQLException {
+        validateShop(shopId);
+        Objects.requireNonNull(prices);
+        for (var entry : prices.entrySet()) {
+            validateItem(entry.getKey());
+            if (entry.getValue() == null || entry.getValue() <= 0)
+                throw new IllegalArgumentException("Todos los precios SKU deben ser positivos.");
+        }
+        try (Connection c = storage.open()) {
+            c.setAutoCommit(false);
+            try {
+                try (PreparedStatement delete = c.prepareStatement("DELETE FROM npc_market_item_prices WHERE shop_id=?")) {
+                    delete.setString(1, shopId); delete.executeUpdate();
+                }
+                try (PreparedStatement insert = c.prepareStatement(
+                        "INSERT INTO npc_market_item_prices(shop_id,item_key,base_price_ac,updated_at) VALUES(?,?,?,?)")) {
+                    long now = System.currentTimeMillis();
+                    for (var entry : prices.entrySet()) {
+                        insert.setString(1, shopId); insert.setString(2, entry.getKey());
+                        insert.setLong(3, entry.getValue()); insert.setLong(4, now); insert.addBatch();
+                    }
+                    insert.executeBatch();
+                }
+                c.commit();
+            } catch (Exception ex) {
+                c.rollback();
+                if (ex instanceof SQLException sql) throw sql;
+                if (ex instanceof RuntimeException runtime) throw runtime;
+                throw new SQLException("No se pudo reemplazar el catálogo de precios SKU.", ex);
+            } finally { c.setAutoCommit(true); }
+        }
+    }
+
     @Override public void setStock(String shopId, String itemKey, long quantity) throws SQLException {
         validateShop(shopId); validateItem(itemKey);
         if (quantity < 0) throw new IllegalArgumentException("Stock negativo.");
