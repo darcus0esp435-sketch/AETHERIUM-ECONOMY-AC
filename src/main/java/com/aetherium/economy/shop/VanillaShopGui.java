@@ -167,7 +167,7 @@ public final class VanillaShopGui implements Listener {
     private void adjust(CartState state, Material material, ClickType click, Player player) {
         long current = state.lines.getOrDefault(material.name(), 0L);
         long delta = click.isRightClick() ? -1 : click.isShiftClick() ? 16 : 1;
-        long next = Math.max(0, Math.min(64, current + delta));
+        long next = Math.max(0, Math.min(material.getMaxStackSize(), current + delta));
         if (next == 0) state.lines.remove(material.name()); else state.lines.put(material.name(), next);
         player.sendMessage("§7Carrito: §f" + pretty(material) + " x" + next + " §8(" + state.lines.size() + " tipos)");
     }
