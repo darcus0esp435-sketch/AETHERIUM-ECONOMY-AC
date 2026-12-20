@@ -60,7 +60,7 @@ public final class VanillaShopBridge implements PluginMessageListener {
                             var existing = market.stockSnapshot(SHOP_ID);
                             for (Material material : materials()) {
                                 if (!existing.containsKey(material.name()))
-                                    market.setStock(SHOP_ID, material.name(), INFINITE_STOCK);
+                                    plugin.shopStock().setStock(SHOP_ID, material.name(), INFINITE_STOCK);
                             }
                             seeded = true;
                         }
