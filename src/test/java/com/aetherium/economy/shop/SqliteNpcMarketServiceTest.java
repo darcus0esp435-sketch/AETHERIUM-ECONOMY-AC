@@ -184,4 +184,14 @@ class SqliteNpcMarketServiceTest {
         assertEquals(91, restored.quote("constellation:merchant", "DIAMOND", 1).unitPriceAc());
     }
 
+
+    @Test void replacingSkuCatalogRemovesStalePricesAtomically() throws Exception {
+        market.setItemBasePrice("constellation:merchant", "DIAMOND", 90);
+        market.replaceItemBasePrices("constellation:merchant", java.util.Map.of("IRON_INGOT", 7L));
+        assertNull(market.itemBasePrice("constellation:merchant", "DIAMOND"));
+        assertEquals(7L, market.itemBasePrice("constellation:merchant", "IRON_INGOT"));
+        market.replaceItemBasePrices("constellation:merchant", java.util.Map.of());
+        assertNull(market.itemBasePrice("constellation:merchant", "IRON_INGOT"));
+    }
+
 }
