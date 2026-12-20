@@ -21,6 +21,8 @@ public interface NpcMarketApi {
     java.util.Map<String, Long> stockSnapshot(String shopId) throws SQLException;
     Quote quote(String shopId, String itemKey, long quantity) throws SQLException;
     Purchase purchase(UUID buyer, String shopId, String itemKey, long quantity) throws SQLException;
+    /** Checkout atómico de varias líneas; operationId hace idempotentes los reintentos. */
+    List<Purchase> purchaseCart(UUID buyer, String shopId, java.util.Map<String, Long> quantities, UUID operationId) throws SQLException;
     List<Delivery> pendingDeliveries(UUID buyer) throws SQLException;
     /** Reclama atómicamente una entrega: solo una llamada puede ganar; las demás lanzan IllegalStateException. */
     void markDelivered(UUID buyer, UUID deliveryId) throws SQLException;
