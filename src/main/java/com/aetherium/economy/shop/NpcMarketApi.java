@@ -15,6 +15,8 @@ public interface NpcMarketApi {
 
     void registerShop(String shopId, UUID sellerAccount, String ownerEntityId, long basePriceAc, long targetStock) throws SQLException;
     void setStock(String shopId, String itemKey, long quantity) throws SQLException;
+    void setItemBasePrice(String shopId, String itemKey, long basePriceAc) throws SQLException;
+    Long itemBasePrice(String shopId, String itemKey) throws SQLException;
     java.util.Map<String, Long> stockSnapshot(String shopId) throws SQLException;
     Quote quote(String shopId, String itemKey, long quantity) throws SQLException;
     Purchase purchase(UUID buyer, String shopId, String itemKey, long quantity) throws SQLException;
