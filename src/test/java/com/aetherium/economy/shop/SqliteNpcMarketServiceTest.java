@@ -161,4 +161,27 @@ class SqliteNpcMarketServiceTest {
         assertEquals(0, new ShopStockService(storage).get("constellation:merchant", "DIAMOND").quantity());
         assertEquals(buyers * 100L, total, "el dinero total (compradores + comerciante) se conserva");
     }
+
+    @Test void perSkuBasePriceIsUsedByQuoteAndTransactionalPurchase() throws Exception {
+        market.setItemBasePrice("constellation:merchant", "DIAMOND", 77);
+        var quote = market.quote("constellation:merchant", "DIAMOND", 2);
+        assertEquals(77, quote.unitPriceAc());
+        assertEquals(154, quote.totalPriceAc());
+
+        var purchase = market.purchase(buyer, "constellation:merchant", "DIAMOND", 1);
+        assertEquals(77, purchase.totalPriceAc());
+        EconomyService economy = new EconomyService(storage, 9_000_000_000_000_000_000L);
+        assertEquals(923, economy.getBalance(buyer));
+        assertEquals(77, economy.getBalance(seller));
+    }
+
+    @Test void perSkuBasePricePersistsAcrossMarketServiceRestart() throws Exception {
+        market.setItemBasePrice("constellation:merchant", "DIAMOND", 91);
+        SqliteNpcMarketService restored = new SqliteNpcMarketService(storage, 9_000_000_000_000_000_000L,
+                new ShopPricingService(), 0.5, 2.5);
+        restored.initialize();
+        assertEquals(91L, restored.itemBasePrice("constellation:merchant", "DIAMOND"));
+        assertEquals(91, restored.quote("constellation:merchant", "DIAMOND", 1).unitPriceAc());
+    }
+
 }
