@@ -12,6 +12,8 @@ public interface NpcMarketApi {
                     long quantity, long totalPriceAc, UUID sellerAccount, String ownerEntityId) {}
     record Delivery(UUID deliveryId, String shopId, String itemKey, long quantity,
                     long totalPriceAc, long createdAt) {}
+    record HistoryEntry(UUID deliveryId, String shopId, String itemKey, long quantity,
+                        long totalPriceAc, long createdAt, boolean delivered) {}
 
     void registerShop(String shopId, UUID sellerAccount, String ownerEntityId, long basePriceAc, long targetStock) throws SQLException;
     void setStock(String shopId, String itemKey, long quantity) throws SQLException;
@@ -24,6 +26,9 @@ public interface NpcMarketApi {
     /** Checkout atómico de varias líneas; operationId hace idempotentes los reintentos. */
     List<Purchase> purchaseCart(UUID buyer, String shopId, java.util.Map<String, Long> quantities, UUID operationId) throws SQLException;
     List<Delivery> pendingDeliveries(UUID buyer) throws SQLException;
+    List<HistoryEntry> purchaseHistory(UUID buyer, int limit) throws SQLException;
+    void setFavorite(UUID player, String itemKey, boolean favorite) throws SQLException;
+    List<String> favoriteItems(UUID player) throws SQLException;
     /** Reclama atómicamente una entrega: solo una llamada puede ganar; las demás lanzan IllegalStateException. */
     void markDelivered(UUID buyer, UUID deliveryId) throws SQLException;
     /** Devuelve a pendiente una entrega reclamada que no pudo entregarse (inventario lleno, jugador desconectado). */
