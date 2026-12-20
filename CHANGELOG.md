@@ -78,6 +78,7 @@ Una oferta guarda el objeto serializado por Paper; si una actualización futura 
 - Añadido carrito con varios materiales, ajuste de cantidades, vista previa del total calculada desde las cotizaciones del servidor y confirmación de compra.
 - Añadido checkout SQLite atómico multi-SKU: o se cobran y reservan todas las líneas, o se revierte el carrito completo.
 - Añadida clave de operación para reintentos idempotentes y un recibo de entrega por artículo; las entregas se reclaman con `/tienda reclamar`.
-- Añadidas pruebas para compra múltiple, rollback ante stock insuficiente y reintentos sin doble cobro.\n- Añadidas 16 categorías dentro del inventario, búsqueda con `/tienda buscar <texto>`, favoritos persistentes (clic central sobre el objeto o `/tienda favoritos`) e historial con estado de entrega (`/tienda historial`).
+- Añadidas pruebas para compra múltiple, rollback ante stock insuficiente y reintentos sin doble cobro.
+- Añadidas 16 categorías dentro del inventario, búsqueda con `/tienda buscar <texto>`, favoritos persistentes (clic central sobre el objeto o `/tienda favoritos`) e historial con estado de entrega (`/tienda historial`).
 - Se mantienen los precios SKU y la autoridad de Paper; los precios propuestos siguen desactivados y los catálogos especiales de WORLDS permanecen separados.
 - Pendiente de validar CI, pruebas, JAR y prueba manual en Paper 1.21.4 antes de declarar 0.12.0 listo.
