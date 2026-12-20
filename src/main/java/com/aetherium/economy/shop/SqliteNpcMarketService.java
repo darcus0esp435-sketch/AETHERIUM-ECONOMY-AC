@@ -43,6 +43,7 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
             try { s.executeUpdate("ALTER TABLE npc_market_deliveries ADD COLUMN order_uuid TEXT NOT NULL DEFAULT ''"); } catch (SQLException ignored) { /* columna existente */ }
             s.executeUpdate("CREATE INDEX IF NOT EXISTS idx_npc_market_deliveries_buyer ON npc_market_deliveries(buyer_uuid,delivered,created_at)");
             s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_cart_orders (order_uuid TEXT PRIMARY KEY, buyer_uuid TEXT NOT NULL, shop_id TEXT NOT NULL, total_price_ac INTEGER NOT NULL CHECK(total_price_ac>0), created_at INTEGER NOT NULL)");
+            s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_favorites (player_uuid TEXT NOT NULL, item_key TEXT NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY(player_uuid,item_key))");
         }
     }
 
@@ -320,6 +321,48 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         try (Connection c=storage.open(); PreparedStatement p=c.prepareStatement("SELECT delivery_uuid,shop_id,item_key,quantity,total_price_ac,created_at FROM npc_market_deliveries WHERE buyer_uuid=? AND delivered=0 ORDER BY created_at")) {
             p.setString(1,buyer.toString());
             try(ResultSet r=p.executeQuery()){while(r.next())out.add(new Delivery(UUID.fromString(r.getString(1)),r.getString(2),r.getString(3),r.getLong(4),r.getLong(5),r.getLong(6)));}
+        }
+        return List.copyOf(out);
+    }
+
+    @Override public List<HistoryEntry> purchaseHistory(UUID buyer, int limit) throws SQLException {
+        Objects.requireNonNull(buyer);
+        if (limit < 1 || limit > 100) throw new IllegalArgumentException("El historial admite entre 1 y 100 registros.");
+        List<HistoryEntry> out = new ArrayList<>();
+        try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
+                "SELECT delivery_uuid,shop_id,item_key,quantity,total_price_ac,created_at,delivered FROM npc_market_deliveries WHERE buyer_uuid=? ORDER BY created_at DESC,rowid DESC LIMIT ?")) {
+            p.setString(1, buyer.toString()); p.setInt(2, limit);
+            try (ResultSet r = p.executeQuery()) {
+                while (r.next()) out.add(new HistoryEntry(UUID.fromString(r.getString(1)), r.getString(2),
+                        r.getString(3), r.getLong(4), r.getLong(5), r.getLong(6), r.getInt(7) != 0));
+            }
+        }
+        return List.copyOf(out);
+    }
+
+    @Override public void setFavorite(UUID player, String itemKey, boolean favorite) throws SQLException {
+        Objects.requireNonNull(player); validateItem(itemKey);
+        try (Connection c = storage.open()) {
+            if (favorite) {
+                try (PreparedStatement p = c.prepareStatement(
+                        "INSERT OR IGNORE INTO npc_market_favorites(player_uuid,item_key,created_at) VALUES(?,?,?)")) {
+                    p.setString(1, player.toString()); p.setString(2, itemKey); p.setLong(3, System.currentTimeMillis()); p.executeUpdate();
+                }
+            } else {
+                try (PreparedStatement p = c.prepareStatement("DELETE FROM npc_market_favorites WHERE player_uuid=? AND item_key=?")) {
+                    p.setString(1, player.toString()); p.setString(2, itemKey); p.executeUpdate();
+                }
+            }
+        }
+    }
+
+    @Override public List<String> favoriteItems(UUID player) throws SQLException {
+        Objects.requireNonNull(player);
+        List<String> out = new ArrayList<>();
+        try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
+                "SELECT item_key FROM npc_market_favorites WHERE player_uuid=? ORDER BY created_at DESC,item_key")) {
+            p.setString(1, player.toString());
+            try (ResultSet r = p.executeQuery()) { while (r.next()) out.add(r.getString(1)); }
         }
         return List.copyOf(out);
     }
