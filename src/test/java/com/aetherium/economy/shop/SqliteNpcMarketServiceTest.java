@@ -264,7 +264,7 @@ class SqliteNpcMarketServiceTest {
 
     @Test void cartRejectsUnknownMaterialsAndAmountsAboveVanillaStackLimit() throws Exception {
         assertThrows(IllegalArgumentException.class, () -> market.purchaseCart(buyer,
-                "constellation:merchant", java.util.Map.of("NOT_A_MATERIAL", 1L), UUID.randomUUID()));
+                "constellation:merchant", java.util.Map.of("NOT-A-MATERIAL", 1L), UUID.randomUUID()));
         assertThrows(IllegalArgumentException.class, () -> market.purchaseCart(buyer,
                 "constellation:merchant", java.util.Map.of("DIAMOND", 65L), UUID.randomUUID()));
         assertEquals(1000, new EconomyService(storage, 9_000_000_000_000_000_000L).getBalance(buyer));
