@@ -8,6 +8,7 @@ import com.aetherium.economy.shop.NpcShopQuoteService;
 import com.aetherium.economy.shop.NpcMarketApi;
 import com.aetherium.economy.shop.SqliteNpcMarketService;
 import com.aetherium.economy.shop.VanillaShopBridge;
+import com.aetherium.economy.shop.VanillaShopGui;
 import com.aetherium.economy.admin.AdminEconomyService;
 import com.aetherium.economy.admin.IntegrityService;
 import com.aetherium.economy.coins.CoinDenominations;
@@ -51,6 +52,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     private NpcShopQuoteService npcShopQuotes;
     private SqliteNpcMarketService npcMarket;
     private VanillaShopBridge vanillaShopBridge;
+    private VanillaShopGui vanillaShopGui;
     private NamespacedKey deliveryKey;
     private CoinService coinService;
     private AdminEconomyService adminService;
@@ -91,6 +93,8 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         npcMarket.setPurchaseListener(purchase -> Bukkit.getScheduler().runTask(this, () -> recordDivinityMarketPurchase(purchase)));
         vanillaShopBridge = new VanillaShopBridge(this, npcMarket);
         vanillaShopBridge.register();
+        vanillaShopGui = new VanillaShopGui(this, npcMarket);
+        getServer().getPluginManager().registerEvents(vanillaShopGui, this);
         getServer().getServicesManager().register(NpcMarketApi.class,npcMarket,this,ServicePriority.Normal);
         economyApi = new EconomyApiImpl(getConfig().getString("currency.code", "AC"), economy, bankService);
         getServer().getServicesManager().register(EconomyApi.class, economyApi, this, ServicePriority.Normal);
@@ -227,7 +231,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
             if (args.length == 0 || (args.length == 1 && args[0].equalsIgnoreCase("abrir"))) {
                 if (!(sender instanceof Player player)) { sender.sendMessage("Solo jugadores."); return true; }
                 if (vanillaShopBridge == null) { player.sendMessage("§cEl Shop vanilla no está disponible."); return true; }
-                vanillaShopBridge.open(player);
+                vanillaShopGui.open(player);
                 return true;
             }
             if(args.length>=1 && args[0].equalsIgnoreCase("comprar")) {
