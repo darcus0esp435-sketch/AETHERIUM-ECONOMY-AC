@@ -86,7 +86,7 @@ public final class VanillaShopGui implements Listener {
                             .filter(m -> !favoritesOnly || favorites.contains(m.name())).toList();
                     int pages = Math.max(1, (filtered.size() + PAGE_SIZE - 1) / PAGE_SIZE);
                     int safePage = Math.max(0, Math.min(page, pages - 1));
-                    Holder holder = new Holder("catalog", safePage, category, query, favoritesOnly);
+                    Holder holder = new Holder("catalog", safePage, category, query, favoritesOnly);\n                    holder.favoriteSnapshot = Set.copyOf(favorites);
                     Inventory inv = Bukkit.createInventory(holder, 54, "§5AETHERIUM §8» §0Tienda vanilla");
                     holder.inventory = inv;
                     int start = safePage * PAGE_SIZE;
@@ -120,7 +120,7 @@ public final class VanillaShopGui implements Listener {
     }
 
     private void openCategories(Player player, Holder previous) {
-        Holder holder = new Holder("categories", previous.page, previous.category, previous.query, previous.favoritesOnly);
+        Holder holder = new Holder("categories", previous.page, previous.category, previous.query, previous.favoritesOnly);\n        holder.favoriteSnapshot = previous.favoriteSnapshot;
         Inventory inv = Bukkit.createInventory(holder, 27, "§5AETHERIUM §8» §0Categorías");
         holder.inventory = inv;
         String[][] categories = {
@@ -270,14 +270,14 @@ public final class VanillaShopGui implements Listener {
             List<Material> filtered = catalog.stream()
                     .filter(m -> holder.category.equals("all") || inCategory(m, holder.category))
                     .filter(m -> holder.query.isBlank() || m.name().toLowerCase(java.util.Locale.ROOT).contains(holder.query))
-                    .filter(m -> !holder.favoritesOnly || market.favoriteItems(player.getUniqueId()).contains(m.name())).toList();
+                    .filter(m -> !holder.favoritesOnly || holder.favoriteSnapshot.contains(m.name())).toList();
             int index = holder.page * PAGE_SIZE + slot;
             if (index >= filtered.size()) return;
             Material material = filtered.get(index);
             if (event.getClick().isMiddleClick()) {
                 Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
                     try {
-                        boolean wasFavorite = market.favoriteItems(player.getUniqueId()).contains(material.name());
+                        boolean wasFavorite = holder.favoriteSnapshot.contains(material.name());
                         market.setFavorite(player.getUniqueId(), material.name(), !wasFavorite);
                         Bukkit.getScheduler().runTask(plugin, () -> {
                             if(player.isOnline()) player.sendMessage(!wasFavorite?"§d★ Añadido a favoritos.":"§7Quitado de favoritos.");
