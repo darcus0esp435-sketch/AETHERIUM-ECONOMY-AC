@@ -288,7 +288,7 @@ public final class VanillaShopGui implements Listener {
             if (slot < 0 || slot >= PAGE_SIZE) return;
             List<Material> filtered = catalog.stream()
                     .filter(m -> holder.category.equals("all") || inCategory(m, holder.category))
-                    .filter(m -> holder.query.isBlank() || m.name().toLowerCase(java.util.Locale.ROOT).contains(holder.query))
+                    .filter(m -> holder.query.isBlank() || m.name().toLowerCase(java.util.Locale.ROOT).contains(holder.query) || pretty(m).toLowerCase(java.util.Locale.ROOT).contains(holder.query))
                     .filter(m -> !holder.favoritesOnly || holder.favoriteSnapshot.contains(m.name())).toList();
             int index = holder.page * PAGE_SIZE + slot;
             if (index >= filtered.size()) return;
@@ -388,8 +388,12 @@ public final class VanillaShopGui implements Listener {
     }
     private static final class CartState { private final Map<String, Long> lines = new LinkedHashMap<>(); private UUID operationId; }
     private static final class Holder implements InventoryHolder {
-        private final String mode; private final int page; private Inventory inventory;
-        private Holder(String mode, int page) { this.mode = mode; this.page = page; }
+        private final String mode; private final int page; private final String category; private final String query;
+        private final boolean favoritesOnly; private Set<String> favoriteSnapshot = Set.of(); private Inventory inventory;
+        private Holder(String mode, int page) { this(mode, page, "all", "", false); }
+        private Holder(String mode, int page, String category, String query, boolean favoritesOnly) {
+            this.mode = mode; this.page = page; this.category = category; this.query = query; this.favoritesOnly = favoritesOnly;
+        }
         @Override public Inventory getInventory() { return inventory; }
     }
 }
