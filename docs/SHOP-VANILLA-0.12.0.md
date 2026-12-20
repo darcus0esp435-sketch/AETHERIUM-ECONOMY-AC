@@ -61,6 +61,6 @@ Implementado en el código de esta rama:
 - Sembrado del stock inicial infinito y precio base 3 AC por unidad cuando no exista un precio SKU aprobado.
 - Pruebas de checkout multiartículo, rollback e idempotencia.
 
-Pendiente para completar el alcance más amplio de tienda: búsqueda textual, filtros de las 16 categorías, favoritos e historial de compras en la GUI. Tampoco se ha validado todavía la ejecución manual dentro de un servidor Paper 1.21.4.
+Implementado también: búsqueda textual con `/tienda buscar <texto>` (admite nombres legibles), 16 categorías seleccionables desde la GUI, favoritos persistentes mediante clic central o `/tienda favoritos`, e historial de compras con estado de entrega mediante `/tienda historial`. Los datos de favoritos e historial se guardan en SQLite.\n\nPendiente: prueba manual dentro de Paper 1.21.4, revisión visual y smoke test del JAR final. Tampoco se ha validado todavía la ejecución manual dentro de un servidor Paper 1.21.4.
 
 Esta rama es una actualización en desarrollo, no una versión publicada. No se deben fusionar ni desplegar los cambios hasta que la CI del último commit, las pruebas y el smoke test del JAR estén en verde.
