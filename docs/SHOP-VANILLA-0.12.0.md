@@ -52,4 +52,15 @@ La rama parte de `feature/0.11.0-master-price-catalog` (base 0.11.0), por lo que
 - [ ] Smoke test del JAR sombreado y prueba manual en servidor Paper 1.21.4 antes de considerar la versión lista.
 
 ## Estado de esta rama
-Documento de alcance y contrato técnico inicial. No declara implementado el carrito, no cambia la versión publicada del plugin y no activa precios. La versión 0.12.0 solo se marcará como terminada cuando el código, las pruebas y los artefactos de Paper/Fabric estén verificados.
+Implementado en el código de esta rama:
+- GUI nativa Paper con paginación, catálogo vanilla y carrito; funciona con cliente vanilla sin requerir Fabric.
+- Apertura con `/tienda` y vista del carrito con `/tienda carrito`.
+- Ajuste de cantidades con clic, clic derecho y Mayús+clic, respetando el límite de pila de cada Material.
+- Cotización de cada línea en el servidor y total visible antes de confirmar.
+- Checkout multi-SKU en una sola transacción SQLite, con una operación idempotente, auditoría agregada y un recibo reclamable por línea.
+- Sembrado del stock inicial infinito y precio base 3 AC por unidad cuando no exista un precio SKU aprobado.
+- Pruebas de checkout multiartículo, rollback e idempotencia.
+
+Pendiente para completar el alcance más amplio de tienda: búsqueda textual, filtros de las 16 categorías, favoritos e historial de compras en la GUI. Tampoco se ha validado todavía la ejecución manual dentro de un servidor Paper 1.21.4.
+
+Esta rama es una actualización en desarrollo, no una versión publicada. No se deben fusionar ni desplegar los cambios hasta que la CI del último commit, las pruebas y el smoke test del JAR estén en verde.
