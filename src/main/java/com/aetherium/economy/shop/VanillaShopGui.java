@@ -78,7 +78,7 @@ public final class VanillaShopGui implements Listener {
                     "§cClic derecho: §fquitar 1 del carrito")));
         }
         inv.setItem(45, button(Material.ARROW, "§ePágina anterior", List.of("§7" + (safePage + 1) + " / " + pages)));
-        inv.setItem(49, button(Material.CHEST, "§6Ver carrito", List.of("§7Artículos: " + carts.get(player.getUniqueId()).size(),
+        inv.setItem(49, button(Material.CHEST, "§6Ver carrito", List.of("§7Artículos: " + carts.get(player.getUniqueId()).lines.size(),
                 "§ePulsa para revisar y confirmar")));
         inv.setItem(53, button(Material.ARROW, "§ePágina siguiente", List.of("§7" + (safePage + 1) + " / " + pages)));
         player.openInventory(inv);
