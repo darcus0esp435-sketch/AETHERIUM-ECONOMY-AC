@@ -84,7 +84,7 @@ public final class VanillaShopGui implements Listener {
         player.openInventory(inv);
     }
 
-    private void openCart(Player player) {
+    public void openCart(Player player) {
         CartState state = carts.computeIfAbsent(player.getUniqueId(), ignored -> new CartState());
         Holder holder = new Holder("cart", 0);
         Inventory inv = Bukkit.createInventory(holder, 54, "§5AETHERIUM §8» §0Tu carrito");
