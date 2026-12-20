@@ -29,18 +29,36 @@ public final class VanillaShopGui implements Listener {
     private final NpcMarketApi market;
     private final Map<UUID, CartState> carts = new ConcurrentHashMap<>();
     private final List<Material> catalog;
+    private volatile boolean seeded;
 
     public VanillaShopGui(JavaPlugin plugin, NpcMarketApi market) {
         this.plugin = plugin;
         this.market = market;
         this.catalog = java.util.Arrays.stream(Material.values())
-                .filter(m -> m.isItem() && !m.isAir() && !m.isLegacy() && !adminOnly(m))
+                .filter(m -> m.isItem() && !m.isAir() && !m.isLegacy() && !m.name().startsWith("DEBUG_") && !m.name().startsWith("LEGACY_") && !adminOnly(m))
                 .sorted(Comparator.comparing(Material::name)).toList();
     }
 
     public void open(Player player) {
         carts.putIfAbsent(player.getUniqueId(), new CartState());
-        openCatalog(player, 0);
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            try {
+                if (!seeded) {
+                    synchronized (this) {
+                        if (!seeded) {
+                            Map<String, Long> existing = market.stockSnapshot(SHOP);
+                            for (Material material : catalog) {
+                                if (!existing.containsKey(material.name())) market.setStock(SHOP, material.name(), Long.MAX_VALUE);
+                            }
+                            seeded = true;
+                        }
+                    }
+                }
+                Bukkit.getScheduler().runTask(plugin, () -> { if (player.isOnline()) openCatalog(player, 0); });
+            } catch (Exception ex) {
+                Bukkit.getScheduler().runTask(plugin, () -> player.sendMessage("§cNo se pudo cargar la tienda: " + safe(ex.getMessage())));
+            }
+        });
     }
 
     private void openCatalog(Player player, int page) {
@@ -156,7 +174,8 @@ public final class VanillaShopGui implements Listener {
     private void checkout(Player player, CartState state) {
         if (state.lines.isEmpty()) { player.sendMessage("§7Tu carrito está vacío."); return; }
         Map<String, Long> lines = new LinkedHashMap<>(state.lines);
-        UUID operationId = UUID.randomUUID();
+        if (state.operationId == null) state.operationId = UUID.randomUUID();
+        UUID operationId = state.operationId;
         player.closeInventory();
         player.sendMessage("§eProcesando tu carrito de " + lines.size() + " tipos de objetos...");
         Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
@@ -165,6 +184,7 @@ public final class VanillaShopGui implements Listener {
                 long total = receipts.stream().mapToLong(NpcMarketApi.Purchase::totalPriceAc).reduce(0L, Math::addExact);
                 Bukkit.getScheduler().runTask(plugin, () -> {
                     state.lines.clear();
+                    state.operationId = null;
                     if (player.isOnline()) player.sendMessage("§aCompra completa: §e" + receipts.size()
                             + " artículos · " + total + " AC§a. Usa §e/tienda reclamar§a para recibirlos.");
                 });
@@ -207,7 +227,7 @@ public final class VanillaShopGui implements Listener {
             default -> false;
         };
     }
-    private static final class CartState { private final Map<String, Long> lines = new LinkedHashMap<>(); }
+    private static final class CartState { private final Map<String, Long> lines = new LinkedHashMap<>(); private UUID operationId; }
     private static final class Holder implements InventoryHolder {
         private final String mode; private final int page; private Inventory inventory;
         private Holder(String mode, int page) { this.mode = mode; this.page = page; }
