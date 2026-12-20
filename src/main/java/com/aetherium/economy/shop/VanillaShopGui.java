@@ -49,6 +49,7 @@ public final class VanillaShopGui implements Listener {
                             Map<String, Long> existing = market.stockSnapshot(SHOP);
                             for (Material material : catalog) {
                                 if (!existing.containsKey(material.name())) market.setStock(SHOP, material.name(), Long.MAX_VALUE);
+                                if (market.itemBasePrice(SHOP, material.name()) == null) market.setItemBasePrice(SHOP, material.name(), 3L);
                             }
                             seeded = true;
                         }
