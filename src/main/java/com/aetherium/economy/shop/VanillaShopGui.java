@@ -293,7 +293,7 @@ public final class VanillaShopGui implements Listener {
             int index = holder.page * PAGE_SIZE + slot;
             if (index >= filtered.size()) return;
             Material material = filtered.get(index);
-            if (event.getClick().isMiddleClick()) {
+            if (event.getClick() == ClickType.MIDDLE) {
                 Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
                     try {
                         boolean wasFavorite = holder.favoriteSnapshot.contains(material.name());
