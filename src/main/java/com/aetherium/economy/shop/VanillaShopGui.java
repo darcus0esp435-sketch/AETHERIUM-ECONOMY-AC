@@ -82,7 +82,7 @@ public final class VanillaShopGui implements Listener {
                     if (!player.isOnline()) return;
                     List<Material> filtered = catalog.stream()
                             .filter(m -> category.equals("all") || inCategory(m, category))
-                            .filter(m -> query.isBlank() || m.name().toLowerCase(java.util.Locale.ROOT).contains(query))
+                            .filter(m -> query.isBlank() || m.name().toLowerCase(java.util.Locale.ROOT).contains(query) || pretty(m).toLowerCase(java.util.Locale.ROOT).contains(query))
                             .filter(m -> !favoritesOnly || favorites.contains(m.name())).toList();
                     int pages = Math.max(1, (filtered.size() + PAGE_SIZE - 1) / PAGE_SIZE);
                     int safePage = Math.max(0, Math.min(page, pages - 1));
