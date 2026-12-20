@@ -23,7 +23,8 @@ public final class VanillaShopPriceCatalog {
         if (!file.exists()) plugin.saveResource("vanilla-shop-prices.yml", false);
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
         if (!yaml.getBoolean("activation.enabled", false)) {
-            plugin.getLogger().info("Catálogo de precios por SKU desactivado; se mantienen los precios actuales.");
+            market.replaceItemBasePrices(VanillaShopBridge.SHOP_ID, Map.of());
+            plugin.getLogger().info("Catálogo de precios por SKU desactivado; se mantienen los precios base actuales.");
             return Map.of();
         }
         if (!yaml.getBoolean("activation.approval_required", true)
@@ -45,8 +46,7 @@ public final class VanillaShopPriceCatalog {
                 throw new IllegalStateException("SKU duplicado en catálogo: " + material.name());
         }
         if (prices.isEmpty()) throw new IllegalStateException("No se puede activar un catálogo SKU vacío.");
-        for (Map.Entry<String, Long> entry : prices.entrySet())
-            market.setItemBasePrice(VanillaShopBridge.SHOP_ID, entry.getKey(), entry.getValue());
+        market.replaceItemBasePrices(VanillaShopBridge.SHOP_ID, prices);
         plugin.getLogger().info("Precios aprobados cargados: " + prices.size() + " SKU(s).");
         return Map.copyOf(prices);
     }
