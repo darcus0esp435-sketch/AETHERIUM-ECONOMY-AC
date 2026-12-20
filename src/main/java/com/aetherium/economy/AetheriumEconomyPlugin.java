@@ -234,6 +234,11 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
                 vanillaShopGui.open(player);
                 return true;
             }
+            if (args.length == 1 && args[0].equalsIgnoreCase("carrito")) {
+                if (!(sender instanceof Player player)) { sender.sendMessage("Solo jugadores."); return true; }
+                vanillaShopGui.openCart(player);
+                return true;
+            }
             if(args.length>=1 && args[0].equalsIgnoreCase("comprar")) {
                 if(!(sender instanceof Player player)){sender.sendMessage("Solo jugadores pueden comprar.");return true;}
                 if(args.length!=4){player.sendMessage("§eUso: /tienda comprar <tienda> <MATERIAL> <cantidad>");return true;}
