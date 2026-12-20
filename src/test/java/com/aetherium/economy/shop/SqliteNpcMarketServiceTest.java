@@ -194,4 +194,80 @@ class SqliteNpcMarketServiceTest {
         assertNull(market.itemBasePrice("constellation:merchant", "IRON_INGOT"));
     }
 
+
+    @Test void cartCheckoutChargesOnceAndCreatesOneDeliveryPerSku() throws Exception {
+        market.setStock("constellation:merchant", "IRON_INGOT", 10);
+        market.setStock("constellation:merchant", "DIAMOND", 5);
+        market.setItemBasePrice("constellation:merchant", "IRON_INGOT", 7);
+        market.setItemBasePrice("constellation:merchant", "DIAMOND", 10);
+        UUID operation = UUID.randomUUID();
+        var lines = java.util.Map.of("IRON_INGOT", 2L, "DIAMOND", 1L);
+
+        var first = market.purchaseCart(buyer, "constellation:merchant", lines, operation);
+        assertEquals(2, first.size());
+        assertEquals(24, first.stream().mapToLong(NpcMarketApi.Purchase::totalPriceAc).sum());
+        EconomyService economy = new EconomyService(storage, 9_000_000_000_000_000_000L);
+        assertEquals(976, economy.getBalance(buyer));
+        assertEquals(24, economy.getBalance(seller));
+        assertEquals(8, new ShopStockService(storage).get("constellation:merchant", "IRON_INGOT").quantity());
+        assertEquals(4, new ShopStockService(storage).get("constellation:merchant", "DIAMOND").quantity());
+        assertEquals(2, market.pendingDeliveries(buyer).size());
+
+        var retry = market.purchaseCart(buyer, "constellation:merchant", lines, operation);
+        assertEquals(first.stream().map(NpcMarketApi.Purchase::deliveryId).toList(),
+                retry.stream().map(NpcMarketApi.Purchase::deliveryId).toList());
+        assertEquals(976, economy.getBalance(buyer), "un reintento no debe cobrar dos veces");
+        assertEquals(2, market.pendingDeliveries(buyer).size());
+    }
+
+    @Test void cartFailureOnOneLineRollsBackEveryLineAndMoney() throws Exception {
+        market.setStock("constellation:merchant", "IRON_INGOT", 10);
+        market.setStock("constellation:merchant", "DIAMOND", 0);
+        market.setItemBasePrice("constellation:merchant", "IRON_INGOT", 7);
+        market.setItemBasePrice("constellation:merchant", "DIAMOND", 10);
+        var lines = java.util.Map.of("IRON_INGOT", 2L, "DIAMOND", 1L);
+        assertThrows(IllegalStateException.class,
+                () -> market.purchaseCart(buyer, "constellation:merchant", lines, UUID.randomUUID()));
+        EconomyService economy = new EconomyService(storage, 9_000_000_000_000_000_000L);
+        assertEquals(1000, economy.getBalance(buyer));
+        assertEquals(0, economy.getBalance(seller));
+        assertEquals(10, new ShopStockService(storage).get("constellation:merchant", "IRON_INGOT").quantity());
+        assertTrue(market.pendingDeliveries(buyer).isEmpty());
+    }
+
+
+    @Test void favoritesPersistAndCanBeRemoved() throws Exception {
+        market.setFavorite(buyer, "DIAMOND", true);
+        market.setFavorite(buyer, "IRON_INGOT", true);
+        assertEquals(java.util.Set.of("DIAMOND", "IRON_INGOT"), java.util.Set.copyOf(market.favoriteItems(buyer)));
+        market.setFavorite(buyer, "DIAMOND", false);
+        assertEquals(java.util.List.of("IRON_INGOT"), market.favoriteItems(buyer));
+        SqliteNpcMarketService restored = new SqliteNpcMarketService(storage, 9_000_000_000_000_000_000L,
+                new ShopPricingService(), 1.0, 1.0);
+        restored.initialize();
+        assertEquals(java.util.List.of("IRON_INGOT"), restored.favoriteItems(buyer));
+    }
+
+    @Test void purchaseHistoryContainsClaimStateAndNewestPurchasesFirst() throws Exception {
+        var first = market.purchase(buyer, "constellation:merchant", "DIAMOND", 1);
+        market.markDelivered(buyer, first.deliveryId());
+        var second = market.purchase(buyer, "constellation:merchant", "DIAMOND", 2);
+        var history = market.purchaseHistory(buyer, "constellation:merchant", 10);
+        assertEquals(2, history.size());
+        assertEquals(second.deliveryId(), history.get(0).deliveryId());
+        assertFalse(history.get(0).delivered());
+        assertEquals(first.deliveryId(), history.get(1).deliveryId());
+        assertTrue(history.get(1).delivered());
+        assertThrows(IllegalArgumentException.class, () -> market.purchaseHistory(buyer, "constellation:merchant", 101));
+    }
+
+
+    @Test void cartRejectsUnknownMaterialsAndAmountsAboveVanillaStackLimit() throws Exception {
+        assertThrows(IllegalArgumentException.class, () -> market.purchaseCart(buyer,
+                "constellation:merchant", java.util.Map.of("NOT-A-MATERIAL", 1L), UUID.randomUUID()));
+        assertThrows(IllegalArgumentException.class, () -> market.purchaseCart(buyer,
+                "constellation:merchant", java.util.Map.of("DIAMOND", 65L), UUID.randomUUID()));
+        assertEquals(1000, new EconomyService(storage, 9_000_000_000_000_000_000L).getBalance(buyer));
+    }
+
 }
