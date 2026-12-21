@@ -8,10 +8,10 @@ El plugin registra estos canales de plugin messaging para clientes Fabric compat
 |---|---|---|
 | C2S | `aetherium:ac_balance_request` | versión byte |
 | S2C | `aetherium:ac_balance` | versión byte, saldo `long` |
-| C2S | `aetherium:market_catalog_request` | versión byte, ID tienda UTF |
-| S2C | `aetherium:market_catalog` | formato compatible con VISUALS 0.42+ |
-| C2S | `aetherium:market_buy` | formato existente de VISUALS |
-| S2C | `aetherium:market_result` | formato existente de VISUALS |
+| C2S | `aetherium:ac_market_catalog_request` | versión byte, ID tienda UTF |
+| S2C | `aetherium:ac_market_catalog` | formato compatible con VISUALS 0.42+ |
+| C2S | `aetherium:ac_market_buy` | formato existente de VISUALS |
+| S2C | `aetherium:ac_market_result` | formato existente de VISUALS |
 
 ## Autoridad y seguridad
 
