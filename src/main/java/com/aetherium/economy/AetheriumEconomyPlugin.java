@@ -142,7 +142,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         if (command.getName().equalsIgnoreCase("economia")) {
             if (!sender.hasPermission("aetherium.economy.admin")) { sender.sendMessage("§cNo tienes permiso."); return true; }
             if(args.length==1 && args[0].equalsIgnoreCase("reload")){reloadConfig();sender.sendMessage("§aConfiguración recargada.");return true;}
-            sender.sendMessage("§6AETHERIUM Economy §7v0.4.2 §8| §fAC · SQLite + mercados NPC transaccionales"); sender.sendMessage("§7Uso: /economia info | /economia reload"); return true;
+            sender.sendMessage("§6AETHERIUM Economy §7v0.4.4 §8| §fAC · SQLite + mercados NPC transaccionales"); sender.sendMessage("§7Uso: /economia info | /economia reload"); return true;
         }
         return false;
     }
