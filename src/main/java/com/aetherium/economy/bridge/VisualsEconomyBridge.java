@@ -100,12 +100,13 @@ public final class VisualsEconomyBridge implements PluginMessageListener {
                     long price = 0;
                     if (quantity > 0) {
                         try { price = markets.quote(shopId, key, 1).unitPriceAc(); }
-                        catch (RuntimeException ignored) { /* Out-of-stock/invalid entries remain visible at zero. */ }
+                        catch (Exception ignored) { /* Out-of-stock/invalid entries remain visible at zero. */ }
                     }
                     items.add(new CatalogItem(key, quantity, Math.max(0, price)));
                 }
             } catch (Exception ex) {
-                sendResult(player, false, "No se pudo cargar el mercado: " + safeMessage(ex));
+                String error = "No se pudo cargar el mercado: " + safeMessage(ex);
+                Bukkit.getScheduler().runTask(plugin, () -> sendResult(player, false, error));
                 return;
             }
 
