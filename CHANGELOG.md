@@ -71,3 +71,10 @@ Una oferta guarda el objeto serializado por Paper; si una actualización futura 
 - Al cerrar (tarea cada 30 s, segura de repetir) el vendedor cobra el precio menos el impuesto, que se destruye (`MARKET_TAX`); sin pujas el objeto vuelve al vendedor. Si el vendedor superaría el saldo máximo, la liquidación se pospone sin perder dinero.
 - Se avisa al vendedor y al ganador si están conectados. La entrega es "claim-first" (una sola vez), igual que el mercado.
 - Esquema v5 (tabla `auctions`). Haz copia de `economy.db` antes de actualizar.
+
+## 0.10.0 - Contratos
+- Nuevo `/contrato crear <recompensa> <descripción> | ver [página] | mis | aceptar | entregar | abandonar | aprobar | rechazar | cancelar <id>`.
+- **La recompensa queda retenida** al crear el contrato (el empleador paga por adelantado) y cuenta en la comprobación de integridad. Flujo: abierto → aceptado → entregado → completado; el trabajador cobra la recompensa menos el impuesto (5 %, destruido).
+- **Protecciones para ambos lados:** el empleador solo puede rechazar una entrega 2 veces; si no responde en 24 h la entrega se aprueba sola; si nadie acepta (7 días) o el trabajador no entrega en 48 h, la recompensa vuelve al empleador. Cada transición es un cambio atómico de estado: no se puede pagar ni reembolsar dos veces.
+- Las cuentas bloqueadas no operan; un reembolso o pago que no se puede hacer (cuenta bloqueada, saldo máximo) se pospone sin perder dinero. Se avisa a los jugadores conectados.
+- Esquema v6 (tabla `contracts`). Haz copia de `economy.db` antes de actualizar. Configuración en la sección `contracts` de `config.yml`.

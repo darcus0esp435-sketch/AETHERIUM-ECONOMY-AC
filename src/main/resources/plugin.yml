@@ -35,6 +35,10 @@ commands:
     description: Subastas entre jugadores.
     usage: /subasta crear <precio> [horas] | ver | mis | pujar <id> <cantidad> | cancelar <id> | reclamar
     permission: aetherium.economy.auction
+  contrato:
+    description: Contratos entre jugadores con recompensa en custodia.
+    usage: /contrato crear <recompensa> <descripción> | ver | mis | aceptar|entregar|abandonar|aprobar|rechazar|cancelar <id>
+    permission: aetherium.economy.contract
   banco:
     description: Ahorros bancarios en Aether Coins.
     usage: /banco [saldo] | depositar <cantidad> | retirar <cantidad>
@@ -48,6 +52,9 @@ commands:
     usage: /depositar
     permission: aetherium.economy.coins
 permissions:
+  aetherium.economy.contract:
+    description: Usar los contratos.
+    default: true
   aetherium.economy.auction:
     description: Usar las subastas.
     default: true
