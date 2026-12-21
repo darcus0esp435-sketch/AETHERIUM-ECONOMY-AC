@@ -1,0 +1,6859 @@
+# AETHERIUM-ECONOMY-AC — catálogo COMPLETO de precios (Minecraft 1.21.4) — BORRADOR PARA REVISIÓN
+# Generado con tools/generate_price_catalog.py. No se aplica hasta que el Arquitecto lo apruebe (ver docs/PRICE-CATALOG-FULL.md).
+schema_version: 1
+catalog_id: aetherium:vanilla
+currency: AC
+activation:
+  enabled: false
+  approval_required: true
+  mode: draft
+  source: tools/generate_price_catalog.py (reglas + anclas del catálogo maestro)
+pricing:
+  buyback:
+    enabled: false
+products:
+  - item: KELP
+    category: aquatic
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: SEAGRASS
+    category: aquatic
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: SEA_PICKLE
+    category: aquatic
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: BRAIN_CORAL
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BRAIN_CORAL_FAN
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BUBBLE_CORAL
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BUBBLE_CORAL_FAN
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEAD_BRAIN_CORAL
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEAD_BRAIN_CORAL_FAN
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEAD_BUBBLE_CORAL
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEAD_BUBBLE_CORAL_FAN
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEAD_FIRE_CORAL
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEAD_FIRE_CORAL_FAN
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEAD_HORN_CORAL
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEAD_HORN_CORAL_FAN
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEAD_TUBE_CORAL
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEAD_TUBE_CORAL_FAN
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: FIRE_CORAL
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: FIRE_CORAL_FAN
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: HORN_CORAL
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: HORN_CORAL_FAN
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: INK_SAC
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: TUBE_CORAL
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: TUBE_CORAL_FAN
+    category: aquatic
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BRAIN_CORAL_BLOCK
+    category: aquatic
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: BUBBLE_CORAL_BLOCK
+    category: aquatic
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: DEAD_BRAIN_CORAL_BLOCK
+    category: aquatic
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: DEAD_BUBBLE_CORAL_BLOCK
+    category: aquatic
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: DEAD_FIRE_CORAL_BLOCK
+    category: aquatic
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: DEAD_HORN_CORAL_BLOCK
+    category: aquatic
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: DEAD_TUBE_CORAL_BLOCK
+    category: aquatic
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: FIRE_CORAL_BLOCK
+    category: aquatic
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: HORN_CORAL_BLOCK
+    category: aquatic
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: TUBE_CORAL_BLOCK
+    category: aquatic
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: GLOW_INK_SAC
+    category: aquatic
+    proposed_unit_price_ac: 5
+    basis: anchor
+    status: proposed
+  - item: TURTLE_SCUTE
+    category: aquatic
+    proposed_unit_price_ac: 5
+    basis: anchor
+    status: proposed
+  - item: PRISMARINE_SLAB
+    category: aquatic
+    proposed_unit_price_ac: 10
+    basis: derived
+    status: proposed
+  - item: ARMADILLO_SCUTE
+    category: aquatic
+    proposed_unit_price_ac: 12
+    basis: anchor
+    status: proposed
+  - item: SEA_LANTERN
+    category: aquatic
+    proposed_unit_price_ac: 12
+    basis: anchor
+    status: proposed
+  - item: SPONGE
+    category: aquatic
+    proposed_unit_price_ac: 12
+    basis: anchor
+    status: proposed
+  - item: TURTLE_EGG
+    category: aquatic
+    proposed_unit_price_ac: 12
+    basis: anchor
+    status: proposed
+  - item: WET_SPONGE
+    category: aquatic
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: PRISMARINE_BRICK_SLAB
+    category: aquatic
+    proposed_unit_price_ac: 15
+    basis: derived
+    status: proposed
+  - item: DARK_PRISMARINE_SLAB
+    category: aquatic
+    proposed_unit_price_ac: 18
+    basis: derived
+    status: proposed
+  - item: PRISMARINE
+    category: aquatic
+    proposed_unit_price_ac: 20
+    basis: derived
+    status: proposed
+  - item: PRISMARINE_STAIRS
+    category: aquatic
+    proposed_unit_price_ac: 20
+    basis: derived
+    status: proposed
+  - item: PRISMARINE_WALL
+    category: aquatic
+    proposed_unit_price_ac: 20
+    basis: derived
+    status: proposed
+  - item: NAUTILUS_SHELL
+    category: aquatic
+    proposed_unit_price_ac: 25
+    basis: anchor
+    status: proposed
+  - item: PRISMARINE_BRICKS
+    category: aquatic
+    proposed_unit_price_ac: 30
+    basis: derived
+    status: proposed
+  - item: PRISMARINE_BRICK_STAIRS
+    category: aquatic
+    proposed_unit_price_ac: 30
+    basis: derived
+    status: proposed
+  - item: DARK_PRISMARINE
+    category: aquatic
+    proposed_unit_price_ac: 36
+    basis: derived
+    status: proposed
+  - item: DARK_PRISMARINE_STAIRS
+    category: aquatic
+    proposed_unit_price_ac: 36
+    basis: derived
+    status: proposed
+  - item: HEART_OF_THE_SEA
+    category: aquatic
+    proposed_unit_price_ac: 150
+    basis: anchor
+    status: proposed
+  - item: CONDUIT
+    category: aquatic
+    proposed_unit_price_ac: 1500
+    basis: anchor
+    status: proposed
+  - item: SILVERFISH_SPAWN_EGG
+    category: aquatic
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: TURTLE_SPAWN_EGG
+    category: aquatic
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: NETHER_WART
+    category: brewing
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: GLASS_BOTTLE
+    category: brewing
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: NETHER_WART_BLOCK
+    category: brewing
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: BLAZE_POWDER
+    category: brewing
+    proposed_unit_price_ac: 12
+    basis: anchor
+    status: proposed
+  - item: LINGERING_POTION
+    category: brewing
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: POTION
+    category: brewing
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: SPLASH_POTION
+    category: brewing
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: BREWING_STAND
+    category: brewing
+    proposed_unit_price_ac: 24
+    basis: derived
+    status: proposed
+  - item: GHAST_TEAR
+    category: brewing
+    proposed_unit_price_ac: 25
+    basis: anchor
+    status: proposed
+  - item: DRAGON_BREATH
+    category: brewing
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: CAULDRON
+    category: brewing
+    proposed_unit_price_ac: 44
+    basis: derived
+    status: proposed
+  - item: ACACIA_PLANKS
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: ACACIA_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: ANDESITE_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: BIRCH_PLANKS
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: BIRCH_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: CHERRY_PLANKS
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: CHERRY_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: CLAY_BALL
+    category: building
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: COARSE_DIRT
+    category: building
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: COBBLED_DEEPSLATE
+    category: building
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: COBBLED_DEEPSLATE_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: COBBLESTONE_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_PLANKS
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: DIORITE_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: DIRT
+    category: building
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: DIRT_PATH
+    category: building
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: GRANITE_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: GRAVEL
+    category: building
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: JUNGLE_PLANKS
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: JUNGLE_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: MANGROVE_PLANKS
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: MANGROVE_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: MUD
+    category: building
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: OAK_PLANKS
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: OAK_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: PALE_OAK_PLANKS
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: PALE_OAK_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: RED_SAND
+    category: building
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: RED_SANDSTONE_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: ROOTED_DIRT
+    category: building
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: SAND
+    category: building
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: SANDSTONE_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: SNOW
+    category: building
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: SNOWBALL
+    category: building
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: SPRUCE_PLANKS
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: SPRUCE_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: STONE_BRICK_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: STONE_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: TUFF_SLAB
+    category: building
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: ACACIA_FENCE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: ACACIA_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: ANDESITE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: ANDESITE_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: ANDESITE_WALL
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BIRCH_FENCE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BIRCH_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: CHERRY_FENCE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: CHERRY_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: CLAY
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: COBBLED_DEEPSLATE_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: COBBLED_DEEPSLATE_WALL
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: COBBLESTONE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: COBBLESTONE_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: COBBLESTONE_WALL
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: CRACKED_STONE_BRICKS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: CUT_RED_SANDSTONE_SLAB
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: CUT_SANDSTONE_SLAB
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_FENCE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: DEEPSLATE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: DEEPSLATE_BRICK_SLAB
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: DEEPSLATE_TILE_SLAB
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: DIORITE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: DIORITE_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: DIORITE_WALL
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: GRANITE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: GRANITE_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: GRANITE_WALL
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: ICE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: JUNGLE_FENCE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: JUNGLE_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: MANGROVE_FENCE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: MANGROVE_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: MUD_BRICKS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: MUD_BRICK_SLAB
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: OAK_FENCE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: OAK_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: PACKED_ICE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: PACKED_MUD
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: PALE_OAK_FENCE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: PALE_OAK_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: POLISHED_ANDESITE_SLAB
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: POLISHED_DEEPSLATE_SLAB
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: POLISHED_DIORITE_SLAB
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: POLISHED_GRANITE_SLAB
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: POLISHED_TUFF_SLAB
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: RED_SANDSTONE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: RED_SANDSTONE_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: RED_SANDSTONE_WALL
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: SANDSTONE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: SANDSTONE_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: SANDSTONE_WALL
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: SMOOTH_RED_SANDSTONE_SLAB
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: SMOOTH_SANDSTONE_SLAB
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: SMOOTH_STONE_SLAB
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: SNOW_BLOCK
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: SPRUCE_FENCE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: SPRUCE_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: STONE
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: STONE_BRICKS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: STONE_BRICK_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: STONE_BRICK_WALL
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: STONE_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: TUFF
+    category: building
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: TUFF_BRICK_SLAB
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: TUFF_STAIRS
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: TUFF_WALL
+    category: building
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: ACACIA_FENCE_GATE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: ACACIA_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: ACACIA_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BIRCH_FENCE_GATE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BIRCH_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BIRCH_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BRICK_SLAB
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CHERRY_FENCE_GATE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CHERRY_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CHERRY_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CHISELED_STONE_BRICKS
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CHISELED_TUFF
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CRACKED_DEEPSLATE_BRICKS
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CRACKED_DEEPSLATE_TILES
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CUT_RED_SANDSTONE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CUT_SANDSTONE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_FENCE_GATE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEEPSLATE_BRICKS
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEEPSLATE_BRICK_STAIRS
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEEPSLATE_BRICK_WALL
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEEPSLATE_TILES
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEEPSLATE_TILE_STAIRS
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DEEPSLATE_TILE_WALL
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: JUNGLE_FENCE_GATE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: JUNGLE_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: JUNGLE_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MANGROVE_FENCE_GATE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MANGROVE_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MANGROVE_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MUD_BRICK_STAIRS
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MUD_BRICK_WALL
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: OAK_FENCE_GATE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: OAK_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: OAK_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: PALE_OAK_FENCE_GATE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PALE_OAK_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PALE_OAK_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_ANDESITE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_ANDESITE_STAIRS
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_DEEPSLATE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_DEEPSLATE_STAIRS
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_DEEPSLATE_WALL
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_DIORITE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_DIORITE_STAIRS
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_GRANITE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_GRANITE_STAIRS
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_TUFF
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_TUFF_STAIRS
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_TUFF_WALL
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: RESIN_BRICK_SLAB
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SMOOTH_RED_SANDSTONE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SMOOTH_RED_SANDSTONE_STAIRS
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SMOOTH_SANDSTONE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SMOOTH_SANDSTONE_STAIRS
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SMOOTH_STONE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SPRUCE_FENCE_GATE
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SPRUCE_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SPRUCE_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_ACACIA_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_ACACIA_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_BIRCH_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_BIRCH_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_CHERRY_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_CHERRY_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_DARK_OAK_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_DARK_OAK_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_JUNGLE_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_JUNGLE_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_MANGROVE_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_MANGROVE_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_OAK_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_OAK_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_PALE_OAK_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_PALE_OAK_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_SPRUCE_LOG
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: STRIPPED_SPRUCE_WOOD
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: TUFF_BRICKS
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: TUFF_BRICK_STAIRS
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: TUFF_BRICK_WALL
+    category: building
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CHISELED_DEEPSLATE
+    category: building
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: CHISELED_RED_SANDSTONE
+    category: building
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: CHISELED_SANDSTONE
+    category: building
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: CHISELED_TUFF_BRICKS
+    category: building
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: BRICKS
+    category: building
+    proposed_unit_price_ac: 6
+    basis: anchor
+    status: proposed
+  - item: BRICK_STAIRS
+    category: building
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: BRICK_WALL
+    category: building
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: RESIN_BRICK
+    category: building
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: RESIN_BRICKS
+    category: building
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: RESIN_BRICK_STAIRS
+    category: building
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: RESIN_BRICK_WALL
+    category: building
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: CHISELED_RESIN_BRICKS
+    category: building
+    proposed_unit_price_ac: 8
+    basis: derived
+    status: proposed
+  - item: OBSIDIAN
+    category: building
+    proposed_unit_price_ac: 10
+    basis: anchor
+    status: proposed
+  - item: BLUE_ICE
+    category: building
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: INFESTED_CHISELED_STONE_BRICKS
+    category: building
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: INFESTED_COBBLESTONE
+    category: building
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: INFESTED_CRACKED_STONE_BRICKS
+    category: building
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: INFESTED_DEEPSLATE
+    category: building
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: INFESTED_STONE
+    category: building
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: INFESTED_STONE_BRICKS
+    category: building
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: PETRIFIED_OAK_SLAB
+    category: building
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: SUSPICIOUS_GRAVEL
+    category: building
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: SUSPICIOUS_SAND
+    category: building
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: BOWL
+    category: combat
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: ARROW
+    category: combat
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: WOODEN_SWORD
+    category: combat
+    proposed_unit_price_ac: 5
+    basis: derived
+    status: proposed
+  - item: SPECTRAL_ARROW
+    category: combat
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: WOODEN_AXE
+    category: combat
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: STONE_SWORD
+    category: combat
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: BOW
+    category: combat
+    proposed_unit_price_ac: 8
+    basis: derived
+    status: proposed
+  - item: STONE_AXE
+    category: combat
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: TIPPED_ARROW
+    category: combat
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: LEATHER_BOOTS
+    category: combat
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: LEATHER_HELMET
+    category: combat
+    proposed_unit_price_ac: 17
+    basis: derived
+    status: proposed
+  - item: SHIELD
+    category: combat
+    proposed_unit_price_ac: 18
+    basis: derived
+    status: proposed
+  - item: CROSSBOW
+    category: combat
+    proposed_unit_price_ac: 20
+    basis: derived
+    status: proposed
+  - item: LEATHER_HORSE_ARMOR
+    category: combat
+    proposed_unit_price_ac: 24
+    basis: derived
+    status: proposed
+  - item: LEATHER_LEGGINGS
+    category: combat
+    proposed_unit_price_ac: 24
+    basis: derived
+    status: proposed
+  - item: IRON_SWORD
+    category: combat
+    proposed_unit_price_ac: 25
+    basis: derived
+    status: proposed
+  - item: LEATHER_CHESTPLATE
+    category: combat
+    proposed_unit_price_ac: 27
+    basis: derived
+    status: proposed
+  - item: TURTLE_HELMET
+    category: combat
+    proposed_unit_price_ac: 28
+    basis: derived
+    status: proposed
+  - item: CHAINMAIL_BOOTS
+    category: combat
+    proposed_unit_price_ac: 36
+    basis: derived
+    status: proposed
+  - item: GOLDEN_SWORD
+    category: combat
+    proposed_unit_price_ac: 36
+    basis: derived
+    status: proposed
+  - item: IRON_AXE
+    category: combat
+    proposed_unit_price_ac: 36
+    basis: derived
+    status: proposed
+  - item: CHAINMAIL_HELMET
+    category: combat
+    proposed_unit_price_ac: 44
+    basis: derived
+    status: proposed
+  - item: IRON_BOOTS
+    category: combat
+    proposed_unit_price_ac: 44
+    basis: derived
+    status: proposed
+  - item: GOLDEN_AXE
+    category: combat
+    proposed_unit_price_ac: 52
+    basis: derived
+    status: proposed
+  - item: IRON_HELMET
+    category: combat
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WOLF_ARMOR
+    category: combat
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: CHAINMAIL_LEGGINGS
+    category: combat
+    proposed_unit_price_ac: 62
+    basis: derived
+    status: proposed
+  - item: GOLDEN_BOOTS
+    category: combat
+    proposed_unit_price_ac: 66
+    basis: derived
+    status: proposed
+  - item: IRON_HORSE_ARMOR
+    category: combat
+    proposed_unit_price_ac: 66
+    basis: derived
+    status: proposed
+  - item: CHAINMAIL_CHESTPLATE
+    category: combat
+    proposed_unit_price_ac: 71
+    basis: derived
+    status: proposed
+  - item: IRON_LEGGINGS
+    category: combat
+    proposed_unit_price_ac: 77
+    basis: derived
+    status: proposed
+  - item: GOLDEN_HELMET
+    category: combat
+    proposed_unit_price_ac: 83
+    basis: derived
+    status: proposed
+  - item: IRON_CHESTPLATE
+    category: combat
+    proposed_unit_price_ac: 88
+    basis: derived
+    status: proposed
+  - item: GOLDEN_HORSE_ARMOR
+    category: combat
+    proposed_unit_price_ac: 100
+    basis: derived
+    status: proposed
+  - item: DIAMOND_SWORD
+    category: combat
+    proposed_unit_price_ac: 102
+    basis: derived
+    status: proposed
+  - item: GOLDEN_LEGGINGS
+    category: combat
+    proposed_unit_price_ac: 116
+    basis: derived
+    status: proposed
+  - item: GOLDEN_CHESTPLATE
+    category: combat
+    proposed_unit_price_ac: 132
+    basis: derived
+    status: proposed
+  - item: TRIDENT
+    category: combat
+    proposed_unit_price_ac: 150
+    basis: anchor
+    status: proposed
+  - item: DIAMOND_AXE
+    category: combat
+    proposed_unit_price_ac: 151
+    basis: derived
+    status: proposed
+  - item: DIAMOND_BOOTS
+    category: combat
+    proposed_unit_price_ac: 199
+    basis: derived
+    status: proposed
+  - item: DIAMOND_HELMET
+    category: combat
+    proposed_unit_price_ac: 248
+    basis: derived
+    status: proposed
+  - item: DIAMOND_HORSE_ARMOR
+    category: combat
+    proposed_unit_price_ac: 297
+    basis: derived
+    status: proposed
+  - item: DIAMOND_LEGGINGS
+    category: combat
+    proposed_unit_price_ac: 347
+    basis: derived
+    status: proposed
+  - item: DIAMOND_CHESTPLATE
+    category: combat
+    proposed_unit_price_ac: 397
+    basis: derived
+    status: proposed
+  - item: NETHERITE_SWORD
+    category: combat
+    proposed_unit_price_ac: 2192
+    basis: derived
+    status: proposed
+  - item: NETHERITE_AXE
+    category: combat
+    proposed_unit_price_ac: 2241
+    basis: derived
+    status: proposed
+  - item: NETHERITE_BOOTS
+    category: combat
+    proposed_unit_price_ac: 2289
+    basis: derived
+    status: proposed
+  - item: NETHERITE_HELMET
+    category: combat
+    proposed_unit_price_ac: 2338
+    basis: derived
+    status: proposed
+  - item: NETHERITE_LEGGINGS
+    category: combat
+    proposed_unit_price_ac: 2437
+    basis: derived
+    status: proposed
+  - item: NETHERITE_CHESTPLATE
+    category: combat
+    proposed_unit_price_ac: 2487
+    basis: derived
+    status: proposed
+  - item: MACE
+    category: combat
+    proposed_unit_price_ac: 2500
+    basis: anchor
+    status: proposed
+  - item: BLACK_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: BLUE_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: BROWN_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: CYAN_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: GRAY_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: GREEN_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: LIGHT_BLUE_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: LIGHT_GRAY_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: LIME_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: MAGENTA_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: ORANGE_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: PINK_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: PURPLE_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: RED_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: WHITE_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: YELLOW_STAINED_GLASS_PANE
+    category: decoration
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: BLACK_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BLACK_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BLUE_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BLUE_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BROWN_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BROWN_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: CYAN_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: CYAN_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: GRAY_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: GRAY_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: GREEN_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: GREEN_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: LIGHT_BLUE_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: LIGHT_BLUE_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: LIGHT_GRAY_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: LIGHT_GRAY_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: LIME_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: LIME_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: MAGENTA_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: MAGENTA_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: ORANGE_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: ORANGE_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: PINK_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: PINK_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: PURPLE_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: PURPLE_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: RED_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: RED_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: TORCH
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: WHITE_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: WHITE_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: YELLOW_CARPET
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: YELLOW_DYE
+    category: decoration
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BLACK_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BLACK_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BLACK_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BLACK_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BLACK_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BLUE_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BLUE_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BLUE_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BLUE_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BLUE_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BROWN_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BROWN_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BROWN_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BROWN_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BROWN_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CYAN_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CYAN_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CYAN_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CYAN_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CYAN_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: GLASS
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: GRAY_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: GRAY_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: GRAY_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: GRAY_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: GRAY_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: GREEN_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: GREEN_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: GREEN_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: GREEN_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: GREEN_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LIGHT_BLUE_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LIGHT_BLUE_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LIGHT_BLUE_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LIGHT_BLUE_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LIGHT_BLUE_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LIGHT_GRAY_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LIGHT_GRAY_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LIGHT_GRAY_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LIGHT_GRAY_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LIGHT_GRAY_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LIME_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LIME_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LIME_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LIME_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LIME_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MAGENTA_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MAGENTA_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MAGENTA_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MAGENTA_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MAGENTA_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: ORANGE_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: ORANGE_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: ORANGE_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: ORANGE_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: ORANGE_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PINK_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PINK_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PINK_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PINK_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PINK_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PURPLE_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PURPLE_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PURPLE_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PURPLE_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PURPLE_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: RED_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: RED_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: RED_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: RED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: RED_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: WHITE_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: WHITE_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: WHITE_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: WHITE_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: WHITE_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: YELLOW_CANDLE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: YELLOW_CONCRETE
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: YELLOW_CONCRETE_POWDER
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: YELLOW_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: YELLOW_WOOL
+    category: decoration
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BLACK_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: BLUE_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: BROWN_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: CYAN_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: GRAY_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: GREEN_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: LIGHT_BLUE_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: LIGHT_GRAY_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: LIME_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: MAGENTA_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: ORANGE_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: PINK_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: PURPLE_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: RED_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: WHITE_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: YELLOW_STAINED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: JACK_O_LANTERN
+    category: decoration
+    proposed_unit_price_ac: 5
+    basis: derived
+    status: proposed
+  - item: BLACK_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: BLUE_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: BROWN_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: CYAN_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: GRAY_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: GREEN_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: ITEM_FRAME
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: LIGHT_BLUE_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: LIGHT_GRAY_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: LIME_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: MAGENTA_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: ORANGE_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: PINK_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: PURPLE_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: RED_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: WHITE_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: YELLOW_GLAZED_TERRACOTTA
+    category: decoration
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: LANTERN
+    category: decoration
+    proposed_unit_price_ac: 8
+    basis: anchor
+    status: proposed
+  - item: PAINTING
+    category: decoration
+    proposed_unit_price_ac: 8
+    basis: derived
+    status: proposed
+  - item: BLACK_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: BLUE_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: BROWN_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: CYAN_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: GRAY_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: GREEN_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: LIGHT_BLUE_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: LIGHT_GRAY_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: LIME_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: MAGENTA_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: ORANGE_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: PINK_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: PURPLE_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: RED_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: TINTED_GLASS
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: WHITE_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: YELLOW_BANNER
+    category: decoration
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: GLOW_ITEM_FRAME
+    category: decoration
+    proposed_unit_price_ac: 10
+    basis: derived
+    status: proposed
+  - item: ARMOR_STAND
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: BLACK_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: BLUE_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: BROWN_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: CHAIN
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: CYAN_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: GRAY_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: GREEN_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: LIGHT_BLUE_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: LIGHT_GRAY_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: LIME_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: MAGENTA_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: ORANGE_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: PINK_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: PURPLE_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: RED_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: WHITE_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: YELLOW_BED
+    category: decoration
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: ANGLER_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: ARCHER_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: ARMS_UP_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: BELL
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: BLADE_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: BREWER_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: BURN_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: DANGER_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: EXPLORER_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: FLOW_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: GUSTER_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: HEARTBREAK_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: HEART_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: HOWL_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: MINER_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: MOURNER_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: PLENTY_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: PRIZE_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: SCRAPE_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: SHEAF_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: SHELTER_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: SKULL_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: SNORT_POTTERY_SHERD
+    category: decoration
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: BORDURE_INDENTED_BANNER_PATTERN
+    category: decoration
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: CREEPER_BANNER_PATTERN
+    category: decoration
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: FIELD_MASONED_BANNER_PATTERN
+    category: decoration
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: FLOW_BANNER_PATTERN
+    category: decoration
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: GLOBE_BANNER_PATTERN
+    category: decoration
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: GUSTER_BANNER_PATTERN
+    category: decoration
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: MOJANG_BANNER_PATTERN
+    category: decoration
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: SKULL_BANNER_PATTERN
+    category: decoration
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: BOLT_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: COAST_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: DUNE_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: EYE_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: FLOW_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: HOST_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: RAISER_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: RIB_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: TIDE_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: VEX_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: WARD_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: WILD_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: CREEPER_HEAD
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_11
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_13
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_BLOCKS
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_CAT
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_CHIRP
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_FAR
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_MALL
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_MELLOHI
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_STAL
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_STRAD
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_WAIT
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_WARD
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: PLAYER_HEAD
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: SKELETON_SKULL
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: ZOMBIE_HEAD
+    category: decoration
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: DISC_FRAGMENT_5
+    category: decoration
+    proposed_unit_price_ac: 250
+    basis: anchor
+    status: proposed
+  - item: MUSIC_DISC_5
+    category: decoration
+    proposed_unit_price_ac: 300
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_CREATOR
+    category: decoration
+    proposed_unit_price_ac: 300
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_CREATOR_MUSIC_BOX
+    category: decoration
+    proposed_unit_price_ac: 300
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_OTHERSIDE
+    category: decoration
+    proposed_unit_price_ac: 300
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_PIGSTEP
+    category: decoration
+    proposed_unit_price_ac: 300
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_PRECIPICE
+    category: decoration
+    proposed_unit_price_ac: 300
+    basis: derived
+    status: proposed
+  - item: MUSIC_DISC_RELIC
+    category: decoration
+    proposed_unit_price_ac: 300
+    basis: derived
+    status: proposed
+  - item: END_STONE_BRICK_SLAB
+    category: end
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: END_STONE
+    category: end
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: END_STONE_BRICKS
+    category: end
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: END_STONE_BRICK_STAIRS
+    category: end
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: END_STONE_BRICK_WALL
+    category: end
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: PURPUR_SLAB
+    category: end
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: CHORUS_FLOWER
+    category: end
+    proposed_unit_price_ac: 10
+    basis: derived
+    status: proposed
+  - item: CHORUS_PLANT
+    category: end
+    proposed_unit_price_ac: 10
+    basis: derived
+    status: proposed
+  - item: CHORUS_FRUIT
+    category: end
+    proposed_unit_price_ac: 12
+    basis: anchor
+    status: proposed
+  - item: END_ROD
+    category: end
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: POPPED_CHORUS_FRUIT
+    category: end
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: PURPUR_BLOCK
+    category: end
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: PURPUR_PILLAR
+    category: end
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: PURPUR_STAIRS
+    category: end
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: FRIEND_POTTERY_SHERD
+    category: end
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: END_CRYSTAL
+    category: end
+    proposed_unit_price_ac: 220
+    basis: derived
+    status: proposed
+  - item: SHULKER_SHELL
+    category: end
+    proposed_unit_price_ac: 250
+    basis: anchor
+    status: proposed
+  - item: SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 260
+    basis: derived
+    status: proposed
+  - item: BLACK_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: BLUE_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: BROWN_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: CYAN_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: GRAY_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: GREEN_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: LIGHT_BLUE_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: LIGHT_GRAY_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: LIME_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: MAGENTA_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: ORANGE_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: PINK_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: PURPLE_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: RED_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: WHITE_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: YELLOW_SHULKER_BOX
+    category: end
+    proposed_unit_price_ac: 280
+    basis: derived
+    status: proposed
+  - item: DRAGON_HEAD
+    category: end
+    proposed_unit_price_ac: 1500
+    basis: anchor
+    status: proposed
+  - item: DRAGON_EGG
+    category: end
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: ENDER_DRAGON_SPAWN_EGG
+    category: end
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: SHULKER_SPAWN_EGG
+    category: end
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: BONE_MEAL
+    category: farming
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: FARMLAND
+    category: farming
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: PODZOL
+    category: farming
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: WHEAT_SEEDS
+    category: farming
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: EGG
+    category: farming
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: MELON_SEEDS
+    category: farming
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: PITCHER_POD
+    category: farming
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: PUMPKIN_SEEDS
+    category: farming
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: SUGAR_CANE
+    category: farming
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: TORCHFLOWER_SEEDS
+    category: farming
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: WHEAT
+    category: farming
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: CARVED_PUMPKIN
+    category: farming
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: COCOA_BEANS
+    category: farming
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: HAY_BLOCK
+    category: farming
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: MANGROVE_PROPAGULE
+    category: farming
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MELON
+    category: farming
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: PUMPKIN
+    category: farming
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: COMPOSTER
+    category: farming
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: SNIFFER_EGG
+    category: farming
+    proposed_unit_price_ac: 12
+    basis: anchor
+    status: proposed
+  - item: ALLAY_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: ARMADILLO_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: AXOLOTL_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: BAT_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: BEE_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: BOGGED_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: BREEZE_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: CAMEL_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: CAT_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: CAVE_SPIDER_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: COW_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: CREAKING_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: CREEPER_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: DOLPHIN_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: DONKEY_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: DROWNED_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: ELDER_GUARDIAN_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: ENDERMAN_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: ENDERMITE_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: EVOKER_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: FOX_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: FROG_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: GLOW_SQUID_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: GOAT_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: GUARDIAN_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: HOGLIN_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: HORSE_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: HUSK_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: IRON_GOLEM_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: LLAMA_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: MOOSHROOM_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: MULE_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: OCELOT_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: PANDA_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: PARROT_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: PHANTOM_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: PIG_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: PILLAGER_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: POLAR_BEAR_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: RAVAGER_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: SHEEP_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: SKELETON_HORSE_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: SKELETON_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: SLIME_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: SNIFFER_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: SNOW_GOLEM_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: SPIDER_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: SQUID_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: STRAY_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: TADPOLE_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: TRADER_LLAMA_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: VEX_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: VILLAGER_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: VINDICATOR_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: WANDERING_TRADER_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: WARDEN_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: WITCH_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: WOLF_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: ZOGLIN_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: ZOMBIE_HORSE_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: ZOMBIE_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: ZOMBIE_VILLAGER_SPAWN_EGG
+    category: farming
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: MELON_SLICE
+    category: food
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: POISONOUS_POTATO
+    category: food
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: ROTTEN_FLESH
+    category: food
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: BEETROOT
+    category: food
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: BEETROOT_SEEDS
+    category: food
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: CARROT
+    category: food
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: CHICKEN
+    category: food
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: COD
+    category: food
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: COOKIE
+    category: food
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: DRIED_KELP
+    category: food
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: GLOW_BERRIES
+    category: food
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: POTATO
+    category: food
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: SWEET_BERRIES
+    category: food
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: APPLE
+    category: food
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: BAKED_POTATO
+    category: food
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BEEF
+    category: food
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MUTTON
+    category: food
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PORKCHOP
+    category: food
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: RABBIT
+    category: food
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: RABBIT_HIDE
+    category: food
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: SALMON
+    category: food
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SPIDER_EYE
+    category: food
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BREAD
+    category: food
+    proposed_unit_price_ac: 4
+    basis: anchor
+    status: proposed
+  - item: COOKED_CHICKEN
+    category: food
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: COOKED_COD
+    category: food
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: TROPICAL_FISH
+    category: food
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: COOKED_BEEF
+    category: food
+    proposed_unit_price_ac: 5
+    basis: anchor
+    status: proposed
+  - item: COOKED_MUTTON
+    category: food
+    proposed_unit_price_ac: 5
+    basis: derived
+    status: proposed
+  - item: COOKED_RABBIT
+    category: food
+    proposed_unit_price_ac: 5
+    basis: derived
+    status: proposed
+  - item: COOKED_SALMON
+    category: food
+    proposed_unit_price_ac: 5
+    basis: derived
+    status: proposed
+  - item: MUSHROOM_STEW
+    category: food
+    proposed_unit_price_ac: 5
+    basis: derived
+    status: proposed
+  - item: BEETROOT_SOUP
+    category: food
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: COOKED_PORKCHOP
+    category: food
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: FERMENTED_SPIDER_EYE
+    category: food
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: HONEY_BOTTLE
+    category: food
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: PUFFERFISH
+    category: food
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: PUMPKIN_PIE
+    category: food
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: CARROT_ON_A_STICK
+    category: food
+    proposed_unit_price_ac: 8
+    basis: derived
+    status: proposed
+  - item: SUSPICIOUS_STEW
+    category: food
+    proposed_unit_price_ac: 10
+    basis: derived
+    status: proposed
+  - item: RABBIT_STEW
+    category: food
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: CAKE
+    category: food
+    proposed_unit_price_ac: 18
+    basis: derived
+    status: proposed
+  - item: DRIED_KELP_BLOCK
+    category: food
+    proposed_unit_price_ac: 18
+    basis: derived
+    status: proposed
+  - item: GOLDEN_CARROT
+    category: food
+    proposed_unit_price_ac: 18
+    basis: derived
+    status: proposed
+  - item: GLISTERING_MELON_SLICE
+    category: food
+    proposed_unit_price_ac: 20
+    basis: derived
+    status: proposed
+  - item: RABBIT_FOOT
+    category: food
+    proposed_unit_price_ac: 25
+    basis: anchor
+    status: proposed
+  - item: GOLDEN_APPLE
+    category: food
+    proposed_unit_price_ac: 140
+    basis: derived
+    status: proposed
+  - item: ENCHANTED_GOLDEN_APPLE
+    category: food
+    proposed_unit_price_ac: 1500
+    basis: derived
+    status: proposed
+  - item: CHICKEN_SPAWN_EGG
+    category: food
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: COD_SPAWN_EGG
+    category: food
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: PUFFERFISH_SPAWN_EGG
+    category: food
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: RABBIT_SPAWN_EGG
+    category: food
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: SALMON_SPAWN_EGG
+    category: food
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: TROPICAL_FISH_SPAWN_EGG
+    category: food
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: GOLD_NUGGET
+    category: minerals
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: IRON_NUGGET
+    category: minerals
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: CHARCOAL
+    category: minerals
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: QUARTZ_SLAB
+    category: minerals
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: COAL
+    category: minerals
+    proposed_unit_price_ac: 4
+    basis: anchor
+    status: proposed
+  - item: COAL_ORE
+    category: minerals
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: RAW_COPPER
+    category: minerals
+    proposed_unit_price_ac: 4
+    basis: anchor
+    status: proposed
+  - item: SMOOTH_QUARTZ_SLAB
+    category: minerals
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: COPPER_ORE
+    category: minerals
+    proposed_unit_price_ac: 5
+    basis: derived
+    status: proposed
+  - item: DEEPSLATE_COAL_ORE
+    category: minerals
+    proposed_unit_price_ac: 5
+    basis: derived
+    status: proposed
+  - item: LAPIS_LAZULI
+    category: minerals
+    proposed_unit_price_ac: 5
+    basis: anchor
+    status: proposed
+  - item: PRISMARINE_CRYSTALS
+    category: minerals
+    proposed_unit_price_ac: 5
+    basis: anchor
+    status: proposed
+  - item: PRISMARINE_SHARD
+    category: minerals
+    proposed_unit_price_ac: 5
+    basis: anchor
+    status: proposed
+  - item: AMETHYST_SHARD
+    category: minerals
+    proposed_unit_price_ac: 6
+    basis: anchor
+    status: proposed
+  - item: COPPER_INGOT
+    category: minerals
+    proposed_unit_price_ac: 6
+    basis: anchor
+    status: proposed
+  - item: DEEPSLATE_COPPER_ORE
+    category: minerals
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: LAPIS_ORE
+    category: minerals
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: NETHER_QUARTZ_ORE
+    category: minerals
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: QUARTZ
+    category: minerals
+    proposed_unit_price_ac: 6
+    basis: anchor
+    status: proposed
+  - item: QUARTZ_BLOCK
+    category: minerals
+    proposed_unit_price_ac: 6
+    basis: anchor
+    status: proposed
+  - item: QUARTZ_STAIRS
+    category: minerals
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: DEEPSLATE_LAPIS_ORE
+    category: minerals
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: QUARTZ_BRICKS
+    category: minerals
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: QUARTZ_PILLAR
+    category: minerals
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: RAW_IRON
+    category: minerals
+    proposed_unit_price_ac: 7
+    basis: anchor
+    status: proposed
+  - item: SMOOTH_QUARTZ
+    category: minerals
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: SMOOTH_QUARTZ_STAIRS
+    category: minerals
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: CHISELED_QUARTZ_BLOCK
+    category: minerals
+    proposed_unit_price_ac: 8
+    basis: derived
+    status: proposed
+  - item: IRON_ORE
+    category: minerals
+    proposed_unit_price_ac: 8
+    basis: derived
+    status: proposed
+  - item: SMALL_AMETHYST_BUD
+    category: minerals
+    proposed_unit_price_ac: 8
+    basis: derived
+    status: proposed
+  - item: DEEPSLATE_IRON_ORE
+    category: minerals
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: IRON_INGOT
+    category: minerals
+    proposed_unit_price_ac: 10
+    basis: anchor
+    status: proposed
+  - item: NETHER_GOLD_ORE
+    category: minerals
+    proposed_unit_price_ac: 10
+    basis: derived
+    status: proposed
+  - item: RAW_GOLD
+    category: minerals
+    proposed_unit_price_ac: 10
+    basis: anchor
+    status: proposed
+  - item: MEDIUM_AMETHYST_BUD
+    category: minerals
+    proposed_unit_price_ac: 11
+    basis: derived
+    status: proposed
+  - item: GOLD_ORE
+    category: minerals
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: DEEPSLATE_GOLD_ORE
+    category: minerals
+    proposed_unit_price_ac: 13
+    basis: derived
+    status: proposed
+  - item: GOLD_INGOT
+    category: minerals
+    proposed_unit_price_ac: 15
+    basis: anchor
+    status: proposed
+  - item: LARGE_AMETHYST_BUD
+    category: minerals
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: AMETHYST_BLOCK
+    category: minerals
+    proposed_unit_price_ac: 24
+    basis: derived
+    status: proposed
+  - item: AMETHYST_CLUSTER
+    category: minerals
+    proposed_unit_price_ac: 25
+    basis: derived
+    status: proposed
+  - item: CUT_COPPER_SLAB
+    category: minerals
+    proposed_unit_price_ac: 27
+    basis: derived
+    status: proposed
+  - item: EXPOSED_CUT_COPPER_SLAB
+    category: minerals
+    proposed_unit_price_ac: 27
+    basis: derived
+    status: proposed
+  - item: OXIDIZED_CUT_COPPER_SLAB
+    category: minerals
+    proposed_unit_price_ac: 27
+    basis: derived
+    status: proposed
+  - item: WAXED_CUT_COPPER_SLAB
+    category: minerals
+    proposed_unit_price_ac: 27
+    basis: derived
+    status: proposed
+  - item: WAXED_EXPOSED_CUT_COPPER_SLAB
+    category: minerals
+    proposed_unit_price_ac: 27
+    basis: derived
+    status: proposed
+  - item: WAXED_OXIDIZED_CUT_COPPER_SLAB
+    category: minerals
+    proposed_unit_price_ac: 27
+    basis: derived
+    status: proposed
+  - item: WAXED_WEATHERED_CUT_COPPER_SLAB
+    category: minerals
+    proposed_unit_price_ac: 27
+    basis: derived
+    status: proposed
+  - item: WEATHERED_CUT_COPPER_SLAB
+    category: minerals
+    proposed_unit_price_ac: 27
+    basis: derived
+    status: proposed
+  - item: EMERALD
+    category: minerals
+    proposed_unit_price_ac: 30
+    basis: anchor
+    status: proposed
+  - item: EMERALD_ORE
+    category: minerals
+    proposed_unit_price_ac: 35
+    basis: derived
+    status: proposed
+  - item: COAL_BLOCK
+    category: minerals
+    proposed_unit_price_ac: 36
+    basis: derived
+    status: proposed
+  - item: DEEPSLATE_EMERALD_ORE
+    category: minerals
+    proposed_unit_price_ac: 36
+    basis: derived
+    status: proposed
+  - item: RAW_COPPER_BLOCK
+    category: minerals
+    proposed_unit_price_ac: 36
+    basis: derived
+    status: proposed
+  - item: DIAMOND
+    category: minerals
+    proposed_unit_price_ac: 45
+    basis: anchor
+    status: proposed
+  - item: LAPIS_BLOCK
+    category: minerals
+    proposed_unit_price_ac: 45
+    basis: derived
+    status: proposed
+  - item: DIAMOND_ORE
+    category: minerals
+    proposed_unit_price_ac: 50
+    basis: derived
+    status: proposed
+  - item: DEEPSLATE_DIAMOND_ORE
+    category: minerals
+    proposed_unit_price_ac: 51
+    basis: derived
+    status: proposed
+  - item: CHISELED_COPPER
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: COPPER_BLOCK
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: COPPER_GRATE
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: CUT_COPPER
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: CUT_COPPER_STAIRS
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: EXPOSED_CHISELED_COPPER
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: EXPOSED_COPPER
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: EXPOSED_COPPER_GRATE
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: EXPOSED_CUT_COPPER
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: EXPOSED_CUT_COPPER_STAIRS
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: OXIDIZED_CHISELED_COPPER
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: OXIDIZED_COPPER
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: OXIDIZED_COPPER_GRATE
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: OXIDIZED_CUT_COPPER
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: OXIDIZED_CUT_COPPER_STAIRS
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: WAXED_COPPER_GRATE
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: WAXED_EXPOSED_COPPER_GRATE
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: WAXED_OXIDIZED_COPPER_GRATE
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: WAXED_WEATHERED_COPPER_GRATE
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: WEATHERED_CHISELED_COPPER
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: WEATHERED_COPPER
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: WEATHERED_COPPER_GRATE
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: WEATHERED_CUT_COPPER
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: WEATHERED_CUT_COPPER_STAIRS
+    category: minerals
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: COPPER_TRAPDOOR
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: EXPOSED_COPPER_TRAPDOOR
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: OXIDIZED_COPPER_TRAPDOOR
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_CHISELED_COPPER
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_COPPER_BLOCK
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_COPPER_TRAPDOOR
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_CUT_COPPER
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_CUT_COPPER_STAIRS
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_EXPOSED_CHISELED_COPPER
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_EXPOSED_COPPER
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_EXPOSED_COPPER_TRAPDOOR
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_EXPOSED_CUT_COPPER
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_EXPOSED_CUT_COPPER_STAIRS
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_OXIDIZED_CHISELED_COPPER
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_OXIDIZED_COPPER
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_OXIDIZED_COPPER_TRAPDOOR
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_OXIDIZED_CUT_COPPER
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_OXIDIZED_CUT_COPPER_STAIRS
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_WEATHERED_CHISELED_COPPER
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_WEATHERED_COPPER
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_WEATHERED_COPPER_TRAPDOOR
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_WEATHERED_CUT_COPPER
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WAXED_WEATHERED_CUT_COPPER_STAIRS
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: WEATHERED_COPPER_TRAPDOOR
+    category: minerals
+    proposed_unit_price_ac: 56
+    basis: derived
+    status: proposed
+  - item: COPPER_DOOR
+    category: minerals
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: EXPOSED_COPPER_DOOR
+    category: minerals
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: OXIDIZED_COPPER_DOOR
+    category: minerals
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: WAXED_COPPER_DOOR
+    category: minerals
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: WAXED_EXPOSED_COPPER_DOOR
+    category: minerals
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: WAXED_OXIDIZED_COPPER_DOOR
+    category: minerals
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: WAXED_WEATHERED_COPPER_DOOR
+    category: minerals
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: WEATHERED_COPPER_DOOR
+    category: minerals
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: RAW_IRON_BLOCK
+    category: minerals
+    proposed_unit_price_ac: 63
+    basis: derived
+    status: proposed
+  - item: IRON_BLOCK
+    category: minerals
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: RAW_GOLD_BLOCK
+    category: minerals
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: GOLD_BLOCK
+    category: minerals
+    proposed_unit_price_ac: 135
+    basis: derived
+    status: proposed
+  - item: EMERALD_BLOCK
+    category: minerals
+    proposed_unit_price_ac: 270
+    basis: derived
+    status: proposed
+  - item: NETHERITE_SCRAP
+    category: minerals
+    proposed_unit_price_ac: 400
+    basis: derived
+    status: proposed
+  - item: DIAMOND_BLOCK
+    category: minerals
+    proposed_unit_price_ac: 405
+    basis: derived
+    status: proposed
+  - item: ANCIENT_DEBRIS
+    category: minerals
+    proposed_unit_price_ac: 450
+    basis: derived
+    status: proposed
+  - item: NETHERITE_UPGRADE_SMITHING_TEMPLATE
+    category: minerals
+    proposed_unit_price_ac: 480
+    basis: derived
+    status: proposed
+  - item: NETHERITE_INGOT
+    category: minerals
+    proposed_unit_price_ac: 2000
+    basis: anchor
+    status: proposed
+  - item: BUDDING_AMETHYST
+    category: minerals
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: NETHERITE_BLOCK
+    category: minerals
+    proposed_unit_price_ac: 15000
+    basis: derived
+    status: proposed
+  - item: FLINT
+    category: misc
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: MYCELIUM
+    category: misc
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: BONE
+    category: misc
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: BRICK
+    category: misc
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: CALCITE
+    category: misc
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: COBWEB
+    category: misc
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: FEATHER
+    category: misc
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: RESIN_CLUMP
+    category: misc
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: SUGAR
+    category: misc
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: CLOSED_EYEBLOSSOM
+    category: misc
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: GUNPOWDER
+    category: misc
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: IRON_BARS
+    category: misc
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LEATHER
+    category: misc
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: LILY_OF_THE_VALLEY
+    category: misc
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: OPEN_EYEBLOSSOM
+    category: misc
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SLIME_BALL
+    category: misc
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: HONEYCOMB
+    category: misc
+    proposed_unit_price_ac: 6
+    basis: anchor
+    status: proposed
+  - item: CAMPFIRE
+    category: misc
+    proposed_unit_price_ac: 8
+    basis: derived
+    status: proposed
+  - item: WIND_CHARGE
+    category: misc
+    proposed_unit_price_ac: 8
+    basis: anchor
+    status: proposed
+  - item: BREEZE_ROD
+    category: misc
+    proposed_unit_price_ac: 10
+    basis: anchor
+    status: proposed
+  - item: DECORATED_POT
+    category: misc
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: BONE_BLOCK
+    category: misc
+    proposed_unit_price_ac: 18
+    basis: derived
+    status: proposed
+  - item: RESIN_BLOCK
+    category: misc
+    proposed_unit_price_ac: 18
+    basis: derived
+    status: proposed
+  - item: OCHRE_FROGLIGHT
+    category: misc
+    proposed_unit_price_ac: 20
+    basis: derived
+    status: proposed
+  - item: PEARLESCENT_FROGLIGHT
+    category: misc
+    proposed_unit_price_ac: 20
+    basis: derived
+    status: proposed
+  - item: VERDANT_FROGLIGHT
+    category: misc
+    proposed_unit_price_ac: 20
+    basis: derived
+    status: proposed
+  - item: HONEYCOMB_BLOCK
+    category: misc
+    proposed_unit_price_ac: 24
+    basis: derived
+    status: proposed
+  - item: PHANTOM_MEMBRANE
+    category: misc
+    proposed_unit_price_ac: 25
+    basis: anchor
+    status: proposed
+  - item: OMINOUS_BOTTLE
+    category: misc
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: CREAKING_HEART
+    category: misc
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: ECHO_SHARD
+    category: misc
+    proposed_unit_price_ac: 250
+    basis: anchor
+    status: proposed
+  - item: HEAVY_CORE
+    category: misc
+    proposed_unit_price_ac: 250
+    basis: anchor
+    status: proposed
+  - item: FROGSPAWN
+    category: misc
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: OMINOUS_TRIAL_KEY
+    category: misc
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: TRIAL_KEY
+    category: misc
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: TRIAL_SPAWNER
+    category: misc
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: VAULT
+    category: misc
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: ACACIA_LEAVES
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: AZALEA_LEAVES
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: BAMBOO
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: BAMBOO_MOSAIC_SLAB
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: BAMBOO_PLANKS
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: BAMBOO_SLAB
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: BAMBOO_STAIRS
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: BIRCH_LEAVES
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: CHERRY_LEAVES
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_LEAVES
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: DEAD_BUSH
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: FERN
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: FLOWERING_AZALEA_LEAVES
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: GRASS_BLOCK
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: JUNGLE_LEAVES
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: LARGE_FERN
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: LILY_PAD
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: MANGROVE_LEAVES
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: OAK_LEAVES
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: PALE_OAK_LEAVES
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: SHORT_GRASS
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: SPRUCE_LEAVES
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: TALL_GRASS
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: VINE
+    category: nature
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: ACACIA_SAPLING
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BAMBOO_BLOCK
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BAMBOO_FENCE
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BAMBOO_MOSAIC
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BAMBOO_MOSAIC_STAIRS
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BIG_DRIPLEAF
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: BIRCH_SAPLING
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BROWN_MUSHROOM
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: CHERRY_SAPLING
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_SAPLING
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: DRIPSTONE_BLOCK
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: GLOW_LICHEN
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: HANGING_ROOTS
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: JUNGLE_SAPLING
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: MANGROVE_ROOTS
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: MOSSY_COBBLESTONE_SLAB
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: MOSSY_STONE_BRICK_SLAB
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: MOSS_BLOCK
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: MOSS_CARPET
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: MUDDY_MANGROVE_ROOTS
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: OAK_SAPLING
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: PALE_HANGING_MOSS
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: PALE_MOSS_BLOCK
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: PALE_MOSS_CARPET
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: PALE_OAK_SAPLING
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: POINTED_DRIPSTONE
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: RED_MUSHROOM
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: SMALL_DRIPLEAF
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: SPRUCE_SAPLING
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: STRIPPED_BAMBOO_BLOCK
+    category: nature
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: ALLIUM
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: AZALEA
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: AZURE_BLUET
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BAMBOO_DOOR
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BAMBOO_FENCE_GATE
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BAMBOO_SIGN
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BAMBOO_TRAPDOOR
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BLUE_ORCHID
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BROWN_MUSHROOM_BLOCK
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CACTUS
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: CORNFLOWER
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DANDELION
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: FLOWERING_AZALEA
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: LILAC
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MOSSY_COBBLESTONE
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MOSSY_COBBLESTONE_STAIRS
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MOSSY_COBBLESTONE_WALL
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MOSSY_STONE_BRICKS
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MOSSY_STONE_BRICK_STAIRS
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MOSSY_STONE_BRICK_WALL
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MUSHROOM_STEM
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: ORANGE_TULIP
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: OXEYE_DAISY
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PEONY
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PINK_PETALS
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PINK_TULIP
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PITCHER_PLANT
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POPPY
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: RED_MUSHROOM_BLOCK
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: RED_TULIP
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: ROSE_BUSH
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SPORE_BLOSSOM
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SUNFLOWER
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: TORCHFLOWER
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: TWISTING_VINES
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: WEEPING_VINES
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: WHITE_TULIP
+    category: nature
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: FLOWER_POT
+    category: nature
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: BAMBOO_HANGING_SIGN
+    category: nature
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: FLOWER_BANNER_PATTERN
+    category: nature
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: INFESTED_MOSSY_STONE_BRICKS
+    category: nature
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: BLACKSTONE_SLAB
+    category: nether
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: CRIMSON_PLANKS
+    category: nether
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: CRIMSON_SLAB
+    category: nether
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: NETHERRACK
+    category: nether
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: SOUL_SAND
+    category: nether
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: SOUL_SOIL
+    category: nether
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: WARPED_PLANKS
+    category: nether
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: WARPED_SLAB
+    category: nether
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: BASALT
+    category: nether
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: BLACKSTONE
+    category: nether
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: BLACKSTONE_STAIRS
+    category: nether
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BLACKSTONE_WALL
+    category: nether
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: CRIMSON_FENCE
+    category: nether
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: CRIMSON_STAIRS
+    category: nether
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: MAGMA_BLOCK
+    category: nether
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: NETHER_BRICK
+    category: nether
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: NETHER_BRICK_SLAB
+    category: nether
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: POLISHED_BLACKSTONE_BRICK_SLAB
+    category: nether
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: POLISHED_BLACKSTONE_SLAB
+    category: nether
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: SMOOTH_BASALT
+    category: nether
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: WARPED_FENCE
+    category: nether
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: WARPED_STAIRS
+    category: nether
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: CRIMSON_DOOR
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CRIMSON_FENCE_GATE
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CRIMSON_FUNGUS
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: CRIMSON_NYLIUM
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CRIMSON_ROOTS
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: CRIMSON_SIGN
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CRIMSON_TRAPDOOR
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: GLOWSTONE_DUST
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: NETHER_BRICK_STAIRS
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: NETHER_BRICK_WALL
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: NETHER_SPROUTS
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: POLISHED_BASALT
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_BLACKSTONE
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_BLACKSTONE_STAIRS
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_BLACKSTONE_WALL
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: RED_NETHER_BRICK_SLAB
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SOUL_TORCH
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: WARPED_DOOR
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: WARPED_FENCE_GATE
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: WARPED_FUNGUS
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: WARPED_NYLIUM
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: WARPED_ROOTS
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: WARPED_SIGN
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: WARPED_TRAPDOOR
+    category: nether
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CHISELED_POLISHED_BLACKSTONE
+    category: nether
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: CRACKED_NETHER_BRICKS
+    category: nether
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: CRACKED_POLISHED_BLACKSTONE_BRICKS
+    category: nether
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: CRIMSON_HYPHAE
+    category: nether
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: CRIMSON_STEM
+    category: nether
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: NETHER_BRICKS
+    category: nether
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: POLISHED_BLACKSTONE_BRICKS
+    category: nether
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: POLISHED_BLACKSTONE_BRICK_STAIRS
+    category: nether
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: POLISHED_BLACKSTONE_BRICK_WALL
+    category: nether
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: STRIPPED_CRIMSON_HYPHAE
+    category: nether
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: STRIPPED_CRIMSON_STEM
+    category: nether
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: STRIPPED_WARPED_HYPHAE
+    category: nether
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: STRIPPED_WARPED_STEM
+    category: nether
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: WARPED_HYPHAE
+    category: nether
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: WARPED_STEM
+    category: nether
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: CHISELED_NETHER_BRICKS
+    category: nether
+    proposed_unit_price_ac: 5
+    basis: derived
+    status: proposed
+  - item: NETHER_BRICK_FENCE
+    category: nether
+    proposed_unit_price_ac: 5
+    basis: derived
+    status: proposed
+  - item: RED_NETHER_BRICK_STAIRS
+    category: nether
+    proposed_unit_price_ac: 5
+    basis: derived
+    status: proposed
+  - item: RED_NETHER_BRICK_WALL
+    category: nether
+    proposed_unit_price_ac: 5
+    basis: derived
+    status: proposed
+  - item: RED_NETHER_BRICKS
+    category: nether
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: CRIMSON_HANGING_SIGN
+    category: nether
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: WARPED_HANGING_SIGN
+    category: nether
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: SOUL_LANTERN
+    category: nether
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: WARPED_WART_BLOCK
+    category: nether
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: BLAZE_ROD
+    category: nether
+    proposed_unit_price_ac: 10
+    basis: anchor
+    status: proposed
+  - item: MAGMA_CREAM
+    category: nether
+    proposed_unit_price_ac: 10
+    basis: anchor
+    status: proposed
+  - item: SOUL_CAMPFIRE
+    category: nether
+    proposed_unit_price_ac: 10
+    basis: derived
+    status: proposed
+  - item: GLOWSTONE
+    category: nether
+    proposed_unit_price_ac: 12
+    basis: anchor
+    status: proposed
+  - item: SHROOMLIGHT
+    category: nether
+    proposed_unit_price_ac: 12
+    basis: anchor
+    status: proposed
+  - item: GILDED_BLACKSTONE
+    category: nether
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: CRYING_OBSIDIAN
+    category: nether
+    proposed_unit_price_ac: 24
+    basis: derived
+    status: proposed
+  - item: PIGLIN_BANNER_PATTERN
+    category: nether
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: WITHER_ROSE
+    category: nether
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: PIGLIN_HEAD
+    category: nether
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: WITHER_SKELETON_SKULL
+    category: nether
+    proposed_unit_price_ac: 150
+    basis: anchor
+    status: proposed
+  - item: RESPAWN_ANCHOR
+    category: nether
+    proposed_unit_price_ac: 300
+    basis: derived
+    status: proposed
+  - item: NETHER_STAR
+    category: nether
+    proposed_unit_price_ac: 1500
+    basis: anchor
+    status: proposed
+  - item: BLAZE_SPAWN_EGG
+    category: nether
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: GHAST_SPAWN_EGG
+    category: nether
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: MAGMA_CUBE_SPAWN_EGG
+    category: nether
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: PIGLIN_BRUTE_SPAWN_EGG
+    category: nether
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: PIGLIN_SPAWN_EGG
+    category: nether
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: STRIDER_SPAWN_EGG
+    category: nether
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: WITHER_SKELETON_SPAWN_EGG
+    category: nether
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: WITHER_SPAWN_EGG
+    category: nether
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: ZOMBIFIED_PIGLIN_SPAWN_EGG
+    category: nether
+    proposed_unit_price_ac: 5000
+    basis: creative_only
+    status: proposed
+  - item: ACACIA_BUTTON
+    category: redstone
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: BAMBOO_BUTTON
+    category: redstone
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: BIRCH_BUTTON
+    category: redstone
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: CHERRY_BUTTON
+    category: redstone
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: CRIMSON_BUTTON
+    category: redstone
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_BUTTON
+    category: redstone
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: JUNGLE_BUTTON
+    category: redstone
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: MANGROVE_BUTTON
+    category: redstone
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: OAK_BUTTON
+    category: redstone
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: PALE_OAK_BUTTON
+    category: redstone
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: SPRUCE_BUTTON
+    category: redstone
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: WARPED_BUTTON
+    category: redstone
+    proposed_unit_price_ac: 1
+    basis: derived
+    status: proposed
+  - item: ACACIA_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BAMBOO_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: BIRCH_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: CHERRY_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: CRIMSON_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: JUNGLE_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: MANGROVE_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: OAK_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: PALE_OAK_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: POLISHED_BLACKSTONE_BUTTON
+    category: redstone
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: SPRUCE_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: STONE_BUTTON
+    category: redstone
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: WARPED_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: LEVER
+    category: redstone
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: POLISHED_BLACKSTONE_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: REDSTONE
+    category: redstone
+    proposed_unit_price_ac: 3
+    basis: anchor
+    status: proposed
+  - item: RAIL
+    category: redstone
+    proposed_unit_price_ac: 4
+    basis: anchor
+    status: proposed
+  - item: REDSTONE_ORE
+    category: redstone
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: SCULK_VEIN
+    category: redstone
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: STONE_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: DEEPSLATE_REDSTONE_ORE
+    category: redstone
+    proposed_unit_price_ac: 5
+    basis: derived
+    status: proposed
+  - item: REDSTONE_TORCH
+    category: redstone
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: SCULK
+    category: redstone
+    proposed_unit_price_ac: 8
+    basis: derived
+    status: proposed
+  - item: POWERED_RAIL
+    category: redstone
+    proposed_unit_price_ac: 12
+    basis: anchor
+    status: proposed
+  - item: ACTIVATOR_RAIL
+    category: redstone
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: NOTE_BLOCK
+    category: redstone
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: TRIPWIRE_HOOK
+    category: redstone
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: REPEATER
+    category: redstone
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: DETECTOR_RAIL
+    category: redstone
+    proposed_unit_price_ac: 18
+    basis: derived
+    status: proposed
+  - item: PISTON
+    category: redstone
+    proposed_unit_price_ac: 18
+    basis: derived
+    status: proposed
+  - item: TARGET
+    category: redstone
+    proposed_unit_price_ac: 18
+    basis: derived
+    status: proposed
+  - item: DROPPER
+    category: redstone
+    proposed_unit_price_ac: 22
+    basis: derived
+    status: proposed
+  - item: HEAVY_WEIGHTED_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 22
+    basis: derived
+    status: proposed
+  - item: REDSTONE_LAMP
+    category: redstone
+    proposed_unit_price_ac: 22
+    basis: derived
+    status: proposed
+  - item: TNT
+    category: redstone
+    proposed_unit_price_ac: 24
+    basis: derived
+    status: proposed
+  - item: DISPENSER
+    category: redstone
+    proposed_unit_price_ac: 26
+    basis: derived
+    status: proposed
+  - item: OBSERVER
+    category: redstone
+    proposed_unit_price_ac: 26
+    basis: derived
+    status: proposed
+  - item: STICKY_PISTON
+    category: redstone
+    proposed_unit_price_ac: 26
+    basis: derived
+    status: proposed
+  - item: REDSTONE_BLOCK
+    category: redstone
+    proposed_unit_price_ac: 27
+    basis: derived
+    status: proposed
+  - item: SLIME_BLOCK
+    category: redstone
+    proposed_unit_price_ac: 27
+    basis: derived
+    status: proposed
+  - item: COPPER_BULB
+    category: redstone
+    proposed_unit_price_ac: 28
+    basis: derived
+    status: proposed
+  - item: EXPOSED_COPPER_BULB
+    category: redstone
+    proposed_unit_price_ac: 28
+    basis: derived
+    status: proposed
+  - item: OXIDIZED_COPPER_BULB
+    category: redstone
+    proposed_unit_price_ac: 28
+    basis: derived
+    status: proposed
+  - item: WAXED_COPPER_BULB
+    category: redstone
+    proposed_unit_price_ac: 28
+    basis: derived
+    status: proposed
+  - item: WAXED_EXPOSED_COPPER_BULB
+    category: redstone
+    proposed_unit_price_ac: 28
+    basis: derived
+    status: proposed
+  - item: WAXED_OXIDIZED_COPPER_BULB
+    category: redstone
+    proposed_unit_price_ac: 28
+    basis: derived
+    status: proposed
+  - item: WAXED_WEATHERED_COPPER_BULB
+    category: redstone
+    proposed_unit_price_ac: 28
+    basis: derived
+    status: proposed
+  - item: WEATHERED_COPPER_BULB
+    category: redstone
+    proposed_unit_price_ac: 28
+    basis: derived
+    status: proposed
+  - item: LIGHT_WEIGHTED_PRESSURE_PLATE
+    category: redstone
+    proposed_unit_price_ac: 33
+    basis: derived
+    status: proposed
+  - item: LIGHTNING_ROD
+    category: redstone
+    proposed_unit_price_ac: 38
+    basis: derived
+    status: proposed
+  - item: COMPARATOR
+    category: redstone
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: TNT_MINECART
+    category: redstone
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: DAYLIGHT_DETECTOR
+    category: redstone
+    proposed_unit_price_ac: 48
+    basis: derived
+    status: proposed
+  - item: HOPPER
+    category: redstone
+    proposed_unit_price_ac: 48
+    basis: derived
+    status: proposed
+  - item: HONEY_BLOCK
+    category: redstone
+    proposed_unit_price_ac: 54
+    basis: derived
+    status: proposed
+  - item: CRAFTER
+    category: redstone
+    proposed_unit_price_ac: 55
+    basis: derived
+    status: proposed
+  - item: SCULK_SENSOR
+    category: redstone
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: HOPPER_MINECART
+    category: redstone
+    proposed_unit_price_ac: 80
+    basis: derived
+    status: proposed
+  - item: CALIBRATED_SCULK_SENSOR
+    category: redstone
+    proposed_unit_price_ac: 110
+    basis: derived
+    status: proposed
+  - item: SCULK_CATALYST
+    category: redstone
+    proposed_unit_price_ac: 110
+    basis: derived
+    status: proposed
+  - item: SCULK_SHRIEKER
+    category: redstone
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: WOODEN_SHOVEL
+    category: tools
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: STONE_SHOVEL
+    category: tools
+    proposed_unit_price_ac: 5
+    basis: derived
+    status: proposed
+  - item: WOODEN_HOE
+    category: tools
+    proposed_unit_price_ac: 5
+    basis: derived
+    status: proposed
+  - item: WOODEN_PICKAXE
+    category: tools
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: STONE_HOE
+    category: tools
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: FISHING_ROD
+    category: tools
+    proposed_unit_price_ac: 8
+    basis: derived
+    status: proposed
+  - item: STONE_PICKAXE
+    category: tools
+    proposed_unit_price_ac: 9
+    basis: derived
+    status: proposed
+  - item: BRUSH
+    category: tools
+    proposed_unit_price_ac: 10
+    basis: derived
+    status: proposed
+  - item: FLINT_AND_STEEL
+    category: tools
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: IRON_SHOVEL
+    category: tools
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: GOLDEN_SHOVEL
+    category: tools
+    proposed_unit_price_ac: 19
+    basis: derived
+    status: proposed
+  - item: SHEARS
+    category: tools
+    proposed_unit_price_ac: 22
+    basis: derived
+    status: proposed
+  - item: IRON_HOE
+    category: tools
+    proposed_unit_price_ac: 25
+    basis: derived
+    status: proposed
+  - item: SPYGLASS
+    category: tools
+    proposed_unit_price_ac: 28
+    basis: derived
+    status: proposed
+  - item: BUCKET
+    category: tools
+    proposed_unit_price_ac: 32
+    basis: derived
+    status: proposed
+  - item: MILK_BUCKET
+    category: tools
+    proposed_unit_price_ac: 34
+    basis: derived
+    status: proposed
+  - item: POWDER_SNOW_BUCKET
+    category: tools
+    proposed_unit_price_ac: 34
+    basis: derived
+    status: proposed
+  - item: WATER_BUCKET
+    category: tools
+    proposed_unit_price_ac: 34
+    basis: derived
+    status: proposed
+  - item: COD_BUCKET
+    category: tools
+    proposed_unit_price_ac: 36
+    basis: derived
+    status: proposed
+  - item: GOLDEN_HOE
+    category: tools
+    proposed_unit_price_ac: 36
+    basis: derived
+    status: proposed
+  - item: IRON_PICKAXE
+    category: tools
+    proposed_unit_price_ac: 36
+    basis: derived
+    status: proposed
+  - item: SALMON_BUCKET
+    category: tools
+    proposed_unit_price_ac: 37
+    basis: derived
+    status: proposed
+  - item: TROPICAL_FISH_BUCKET
+    category: tools
+    proposed_unit_price_ac: 38
+    basis: derived
+    status: proposed
+  - item: LAVA_BUCKET
+    category: tools
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: PUFFERFISH_BUCKET
+    category: tools
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: COMPASS
+    category: tools
+    proposed_unit_price_ac: 45
+    basis: derived
+    status: proposed
+  - item: TADPOLE_BUCKET
+    category: tools
+    proposed_unit_price_ac: 50
+    basis: derived
+    status: proposed
+  - item: DIAMOND_SHOVEL
+    category: tools
+    proposed_unit_price_ac: 52
+    basis: derived
+    status: proposed
+  - item: GOLDEN_PICKAXE
+    category: tools
+    proposed_unit_price_ac: 52
+    basis: derived
+    status: proposed
+  - item: AXOLOTL_BUCKET
+    category: tools
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: CLOCK
+    category: tools
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: DIAMOND_HOE
+    category: tools
+    proposed_unit_price_ac: 102
+    basis: derived
+    status: proposed
+  - item: RECOVERY_COMPASS
+    category: tools
+    proposed_unit_price_ac: 150
+    basis: derived
+    status: proposed
+  - item: DIAMOND_PICKAXE
+    category: tools
+    proposed_unit_price_ac: 151
+    basis: derived
+    status: proposed
+  - item: NETHERITE_SHOVEL
+    category: tools
+    proposed_unit_price_ac: 2142
+    basis: derived
+    status: proposed
+  - item: NETHERITE_HOE
+    category: tools
+    proposed_unit_price_ac: 2192
+    basis: derived
+    status: proposed
+  - item: NETHERITE_PICKAXE
+    category: tools
+    proposed_unit_price_ac: 2241
+    basis: derived
+    status: proposed
+  - item: ACACIA_BOAT
+    category: transport
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: BAMBOO_RAFT
+    category: transport
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: BIRCH_BOAT
+    category: transport
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: CHERRY_BOAT
+    category: transport
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_BOAT
+    category: transport
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: JUNGLE_BOAT
+    category: transport
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: MANGROVE_BOAT
+    category: transport
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: OAK_BOAT
+    category: transport
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: PALE_OAK_BOAT
+    category: transport
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: SPRUCE_BOAT
+    category: transport
+    proposed_unit_price_ac: 4
+    basis: derived
+    status: proposed
+  - item: CRAFTING_TABLE
+    category: transport
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: WARPED_FUNGUS_ON_A_STICK
+    category: transport
+    proposed_unit_price_ac: 10
+    basis: derived
+    status: proposed
+  - item: ACACIA_CHEST_BOAT
+    category: transport
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: BAMBOO_CHEST_RAFT
+    category: transport
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: BIRCH_CHEST_BOAT
+    category: transport
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: CHERRY_CHEST_BOAT
+    category: transport
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_CHEST_BOAT
+    category: transport
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: JUNGLE_CHEST_BOAT
+    category: transport
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: LEAD
+    category: transport
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: MANGROVE_CHEST_BOAT
+    category: transport
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: OAK_CHEST_BOAT
+    category: transport
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: PALE_OAK_CHEST_BOAT
+    category: transport
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: SPRUCE_CHEST_BOAT
+    category: transport
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: MINECART
+    category: transport
+    proposed_unit_price_ac: 32
+    basis: derived
+    status: proposed
+  - item: CHEST_MINECART
+    category: transport
+    proposed_unit_price_ac: 38
+    basis: derived
+    status: proposed
+  - item: FURNACE_MINECART
+    category: transport
+    proposed_unit_price_ac: 38
+    basis: derived
+    status: proposed
+  - item: SADDLE
+    category: transport
+    proposed_unit_price_ac: 90
+    basis: derived
+    status: proposed
+  - item: ELYTRA
+    category: transport
+    proposed_unit_price_ac: 1500
+    basis: derived
+    status: proposed
+  - item: SCAFFOLDING
+    category: utility
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: STICK
+    category: utility
+    proposed_unit_price_ac: 1
+    basis: anchor
+    status: proposed
+  - item: LADDER
+    category: utility
+    proposed_unit_price_ac: 2
+    basis: derived
+    status: proposed
+  - item: PAPER
+    category: utility
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: STRING
+    category: utility
+    proposed_unit_price_ac: 2
+    basis: anchor
+    status: proposed
+  - item: ACACIA_DOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: ACACIA_SIGN
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: ACACIA_TRAPDOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BIRCH_DOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BIRCH_SIGN
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BIRCH_TRAPDOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CHERRY_DOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CHERRY_SIGN
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: CHERRY_TRAPDOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_DOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_SIGN
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_TRAPDOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: JUNGLE_DOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: JUNGLE_SIGN
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: JUNGLE_TRAPDOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MANGROVE_DOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MANGROVE_SIGN
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: MANGROVE_TRAPDOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: OAK_DOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: OAK_SIGN
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: OAK_TRAPDOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PALE_OAK_DOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PALE_OAK_SIGN
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: PALE_OAK_TRAPDOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SPRUCE_DOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SPRUCE_SIGN
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: SPRUCE_TRAPDOOR
+    category: utility
+    proposed_unit_price_ac: 3
+    basis: derived
+    status: proposed
+  - item: BARREL
+    category: utility
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: FIREWORK_ROCKET
+    category: utility
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: FURNACE
+    category: utility
+    proposed_unit_price_ac: 6
+    basis: derived
+    status: proposed
+  - item: ACACIA_HANGING_SIGN
+    category: utility
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: BIRCH_HANGING_SIGN
+    category: utility
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: CHERRY_HANGING_SIGN
+    category: utility
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: DARK_OAK_HANGING_SIGN
+    category: utility
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: FIRE_CHARGE
+    category: utility
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: JUNGLE_HANGING_SIGN
+    category: utility
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: MANGROVE_HANGING_SIGN
+    category: utility
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: OAK_HANGING_SIGN
+    category: utility
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: PALE_OAK_HANGING_SIGN
+    category: utility
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: SPRUCE_HANGING_SIGN
+    category: utility
+    proposed_unit_price_ac: 7
+    basis: derived
+    status: proposed
+  - item: CARTOGRAPHY_TABLE
+    category: utility
+    proposed_unit_price_ac: 8
+    basis: derived
+    status: proposed
+  - item: CHEST
+    category: utility
+    proposed_unit_price_ac: 8
+    basis: anchor
+    status: proposed
+  - item: FIREWORK_STAR
+    category: utility
+    proposed_unit_price_ac: 8
+    basis: derived
+    status: proposed
+  - item: FLETCHING_TABLE
+    category: utility
+    proposed_unit_price_ac: 8
+    basis: derived
+    status: proposed
+  - item: LOOM
+    category: utility
+    proposed_unit_price_ac: 8
+    basis: derived
+    status: proposed
+  - item: BOOK
+    category: utility
+    proposed_unit_price_ac: 10
+    basis: anchor
+    status: proposed
+  - item: CHISELED_BOOKSHELF
+    category: utility
+    proposed_unit_price_ac: 10
+    basis: derived
+    status: proposed
+  - item: ENDER_PEARL
+    category: utility
+    proposed_unit_price_ac: 10
+    basis: anchor
+    status: proposed
+  - item: GRINDSTONE
+    category: utility
+    proposed_unit_price_ac: 12
+    basis: derived
+    status: proposed
+  - item: BOOKSHELF
+    category: utility
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: BUNDLE
+    category: utility
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: LECTERN
+    category: utility
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: SMITHING_TABLE
+    category: utility
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: SMOKER
+    category: utility
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: WRITABLE_BOOK
+    category: utility
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: WRITTEN_BOOK
+    category: utility
+    proposed_unit_price_ac: 14
+    basis: derived
+    status: proposed
+  - item: BLACK_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: BLUE_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: BROWN_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: CYAN_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: GRAY_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: GREEN_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: LIGHT_BLUE_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: LIGHT_GRAY_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: LIME_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: MAGENTA_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: ORANGE_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: PINK_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: PURPLE_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: RED_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: TRAPPED_CHEST
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: WHITE_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: YELLOW_BUNDLE
+    category: utility
+    proposed_unit_price_ac: 16
+    basis: derived
+    status: proposed
+  - item: IRON_DOOR
+    category: utility
+    proposed_unit_price_ac: 22
+    basis: derived
+    status: proposed
+  - item: BEEHIVE
+    category: utility
+    proposed_unit_price_ac: 24
+    basis: derived
+    status: proposed
+  - item: STONECUTTER
+    category: utility
+    proposed_unit_price_ac: 24
+    basis: derived
+    status: proposed
+  - item: DAMAGED_ANVIL
+    category: utility
+    proposed_unit_price_ac: 25
+    basis: derived
+    status: proposed
+  - item: ENDER_EYE
+    category: utility
+    proposed_unit_price_ac: 28
+    basis: derived
+    status: proposed
+  - item: MAP
+    category: utility
+    proposed_unit_price_ac: 28
+    basis: derived
+    status: proposed
+  - item: FILLED_MAP
+    category: utility
+    proposed_unit_price_ac: 30
+    basis: derived
+    status: proposed
+  - item: CHIPPED_ANVIL
+    category: utility
+    proposed_unit_price_ac: 35
+    basis: derived
+    status: proposed
+  - item: BEE_NEST
+    category: utility
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: NAME_TAG
+    category: utility
+    proposed_unit_price_ac: 40
+    basis: derived
+    status: proposed
+  - item: IRON_TRAPDOOR
+    category: utility
+    proposed_unit_price_ac: 42
+    basis: derived
+    status: proposed
+  - item: ANVIL
+    category: utility
+    proposed_unit_price_ac: 45
+    basis: anchor
+    status: proposed
+  - item: EXPERIENCE_BOTTLE
+    category: utility
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: JUKEBOX
+    category: utility
+    proposed_unit_price_ac: 60
+    basis: derived
+    status: proposed
+  - item: BLAST_FURNACE
+    category: utility
+    proposed_unit_price_ac: 65
+    basis: derived
+    status: proposed
+  - item: ENCHANTED_BOOK
+    category: utility
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: GOAT_HORN
+    category: utility
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: LODESTONE
+    category: utility
+    proposed_unit_price_ac: 120
+    basis: derived
+    status: proposed
+  - item: TOTEM_OF_UNDYING
+    category: utility
+    proposed_unit_price_ac: 150
+    basis: anchor
+    status: proposed
+  - item: ENDER_CHEST
+    category: utility
+    proposed_unit_price_ac: 260
+    basis: derived
+    status: proposed
+  - item: ENCHANTING_TABLE
+    category: utility
+    proposed_unit_price_ac: 520
+    basis: derived
+    status: proposed
+  - item: BEACON
+    category: utility
+    proposed_unit_price_ac: 1500
+    basis: anchor
+    status: proposed
