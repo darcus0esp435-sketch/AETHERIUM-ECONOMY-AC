@@ -7,6 +7,7 @@ import com.aetherium.economy.shop.ShopStockService;
 import com.aetherium.economy.shop.NpcShopQuoteService;
 import com.aetherium.economy.shop.NpcMarketApi;
 import com.aetherium.economy.shop.SqliteNpcMarketService;
+import com.aetherium.economy.bridge.VisualsEconomyBridge;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -31,6 +32,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     private NpcShopQuoteService npcShopQuotes;
     private SqliteNpcMarketService npcMarket;
     private NamespacedKey deliveryKey;
+    private VisualsEconomyBridge visualsBridge;
 
     @Override public void onEnable() {
         saveDefaultConfig();
@@ -56,9 +58,12 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         deliveryKey = new NamespacedKey(this,"market_delivery");
         npcMarket.setPurchaseListener(purchase -> Bukkit.getScheduler().runTask(this, () -> recordDivinityMarketPurchase(purchase)));
         getServer().getServicesManager().register(NpcMarketApi.class,npcMarket,this,ServicePriority.Normal);
-        getLogger().info("AETHERIUM Economy 0.4.3 habilitado. Checkout NPC transaccional y API de mercados.");
+        visualsBridge = new VisualsEconomyBridge(this, economy, npcMarket);
+        visualsBridge.register();
+        getLogger().info("AETHERIUM Economy 0.4.4 habilitado. Checkout NPC transaccional y puente visual AC.");
     }
     @Override public void onDisable() {
+        if (visualsBridge != null) visualsBridge.unregister();
         if(npcMarket!=null)getServer().getServicesManager().unregister(NpcMarketApi.class,npcMarket);
         getLogger().info("AETHERIUM Economy detenido.");
     }
