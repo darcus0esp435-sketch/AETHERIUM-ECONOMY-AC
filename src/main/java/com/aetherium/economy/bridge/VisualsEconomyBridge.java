@@ -24,10 +24,10 @@ import java.util.UUID;
 public final class VisualsEconomyBridge implements PluginMessageListener {
     public static final String BALANCE_REQUEST = "aetherium:ac_balance_request";
     public static final String BALANCE_RESPONSE = "aetherium:ac_balance";
-    public static final String CATALOG_REQUEST = "aetherium:market_catalog_request";
-    public static final String CATALOG_RESPONSE = "aetherium:market_catalog";
-    public static final String MARKET_BUY = "aetherium:market_buy";
-    public static final String MARKET_RESULT = "aetherium:market_result";
+    public static final String CATALOG_REQUEST = "aetherium:ac_market_catalog_request";
+    public static final String CATALOG_RESPONSE = "aetherium:ac_market_catalog";
+    public static final String MARKET_BUY = "aetherium:ac_market_buy";
+    public static final String MARKET_RESULT = "aetherium:ac_market_result";
     private static final int PROTOCOL = 1;
     private static final int MAX_MESSAGE = 4096;
 
