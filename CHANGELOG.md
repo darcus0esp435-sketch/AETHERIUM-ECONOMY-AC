@@ -73,6 +73,7 @@ Una oferta guarda el objeto serializado por Paper; si una actualización futura 
 - Esquema v5 (tabla `auctions`). Haz copia de `economy.db` antes de actualizar.
 
 
+
 ## 0.12.0 - Tienda vanilla dentro de Minecraft
 - Añadida GUI nativa de inventario Paper para abrir la tienda vanilla con `/tienda` (funciona también sin el mod Fabric).
 - Añadido carrito con varios materiales, ajuste de cantidades, vista previa del total calculada desde las cotizaciones del servidor y confirmación de compra.
@@ -82,3 +83,9 @@ Una oferta guarda el objeto serializado por Paper; si una actualización futura 
 - Añadidas 16 categorías dentro del inventario, búsqueda con `/tienda buscar <texto>`, favoritos persistentes (clic central sobre el objeto o `/tienda favoritos`) e historial con estado de entrega (`/tienda historial`).
 - Se mantienen los precios SKU y la autoridad de Paper; los precios propuestos siguen desactivados y los catálogos especiales de WORLDS permanecen separados.
 - Pendiente de validar CI, pruebas, JAR y prueba manual en Paper 1.21.4 antes de declarar 0.12.0 listo.
+## 0.14.0 - Contratos (sobre la base 0.13.1)
+- Nuevo `/contrato crear <recompensa> <descripción> | ver [página] | mis | aceptar | entregar | abandonar | aprobar | rechazar | cancelar <id>`.
+- **La recompensa queda retenida** al crear el contrato (el empleador paga por adelantado) y cuenta en la comprobación de integridad. Flujo: abierto → aceptado → entregado → completado; el trabajador cobra la recompensa menos el impuesto (5 %, destruido).
+- **Protecciones para ambos lados:** el empleador solo puede rechazar una entrega 2 veces; si no responde en 24 h la entrega se aprueba sola; si nadie acepta (7 días) o el trabajador no entrega en 48 h, la recompensa vuelve al empleador. Cada transición es un cambio atómico de estado: no se puede pagar ni reembolsar dos veces.
+- Las cuentas bloqueadas no operan; un reembolso o pago que no se puede hacer (cuenta bloqueada, saldo máximo) se pospone sin perder dinero. Se avisa a los jugadores conectados.
+- Esquema v6 (tabla `contracts`). Haz copia de `economy.db` antes de actualizar. Configuración en la sección `contracts` de `config.yml`.

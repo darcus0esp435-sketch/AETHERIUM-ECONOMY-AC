@@ -59,3 +59,9 @@ auctions:
   max-hours: 168
   anti-snipe-window-seconds: 120   # una puja en los últimos 2 min alarga el cierre
   anti-snipe-extend-seconds: 120
+
+contracts:
+  tax-bps: 500                  # impuesto sobre la recompensa pagada (se destruye)
+  max-active-per-player: 5      # contratos activos como empleador
+  delivery-hours: 48            # plazo del trabajador para entregar tras aceptar
+  review-hours: 24              # si el empleador no responde, la entrega se aprueba sola
