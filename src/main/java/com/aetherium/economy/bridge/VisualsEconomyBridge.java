@@ -193,7 +193,7 @@ public final class VisualsEconomyBridge implements PluginMessageListener {
         } catch (IOException ex) { return null; }
     }
 
-    private static void send(Player player, String channel, Writer writer) {
+    private void send(Player player, String channel, Writer writer) {
         try {
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             DataOutputStream out = new DataOutputStream(bytes);
@@ -201,7 +201,7 @@ public final class VisualsEconomyBridge implements PluginMessageListener {
             out.flush();
             byte[] data = bytes.toByteArray();
             if (data.length <= MAX_MESSAGE && player.isOnline()) player.sendPluginMessage(
-                    Bukkit.getPluginManager().getPlugin("AetheriumEconomy"), channel, data);
+                    plugin, channel, data);
         } catch (IOException ex) {
             // The message is discarded; no economic operation is rolled back here.
         }
