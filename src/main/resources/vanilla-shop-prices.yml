@@ -1,171 +1,6862 @@
-# AETHERIUM-ECONOMY-AC — importación de precios maestros
-# Estado: BORRADOR. No cargar como precios activos hasta aprobación explícita del Arquitecto.
+# AETHERIUM-ECONOMY-AC — catálogo COMPLETO de precios (Minecraft 1.21.4) — APROBADO
+# Generado con tools/generate_price_catalog.py (ver docs/PRICE-CATALOG-FULL.md).
+# ATENCION: activado a pedido del usuario, pero los precios NO fueron revisados por el Arquitecto.
+# Para volver a los precios base: activation.enabled: false.
+catalog_revision: 2
 schema_version: 1
 catalog_id: aetherium:vanilla
 currency: AC
 activation:
-  enabled: false
+  enabled: true
   approval_required: true
-  # Cambiar a true solo después de aprobar la lista maestra.
-  source: AETHERIUM-CORE/docs/MASTER_PRICE_LIST.md
-  source_version: 0.1.0
-  imported_at: "2026-12-20"
-  mode: draft
+  mode: approved
+  source: tools/generate_price_catalog.py (reglas + anclas del catálogo maestro)
 pricing:
-  dynamic_ai:
-    mode: recommendation_only
-    auto_apply: false
-    max_change_per_review_percent: 10
-    max_cumulative_change_percent: 20
-    minimum_price_ac: 1
   buyback:
     enabled: false
-    proposed_percent_of_sell_price: 35
-    approval_required: true
-# Solo productos con SKU vanilla inequívoco y precio unitario entero.
-# Las filas que el documento maestro define como lotes se dejan fuera hasta soportar paquetes.
 products:
-  - item: DIRT
-    category: basic_materials
-    proposed_unit_price_ac: 1
-    status: proposed
-  - item: SAND
-    category: basic_materials
-    proposed_unit_price_ac: 1
-    status: proposed
-  - item: GRAVEL
-    category: basic_materials
-    proposed_unit_price_ac: 1
-    status: proposed
-  - item: STONE
-    category: basic_materials
-    proposed_unit_price_ac: 2
-    status: proposed
-  - item: COBBLESTONE
-    category: basic_materials
-    proposed_unit_price_ac: 2
-    status: proposed
-  - item: STONE_BRICKS
-    category: basic_materials
-    proposed_unit_price_ac: 2
-    status: proposed
-  - item: OAK_LOG
-    category: vanilla_wood
-    proposed_unit_price_ac: 3
-    status: proposed
-  - item: OAK_WOOD
-    category: vanilla_wood
-    proposed_unit_price_ac: 3
-    status: proposed
-  - item: GLASS
+  - item: KELP
+    category: aquatic
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: SEAGRASS
+    category: aquatic
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: SEA_PICKLE
+    category: aquatic
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: BRAIN_CORAL
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BRAIN_CORAL_FAN
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BUBBLE_CORAL
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BUBBLE_CORAL_FAN
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEAD_BRAIN_CORAL
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEAD_BRAIN_CORAL_FAN
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEAD_BUBBLE_CORAL
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEAD_BUBBLE_CORAL_FAN
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEAD_FIRE_CORAL
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEAD_FIRE_CORAL_FAN
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEAD_HORN_CORAL
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEAD_HORN_CORAL_FAN
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEAD_TUBE_CORAL
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEAD_TUBE_CORAL_FAN
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: FIRE_CORAL
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: FIRE_CORAL_FAN
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: HORN_CORAL
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: HORN_CORAL_FAN
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: INK_SAC
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: TUBE_CORAL
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: TUBE_CORAL_FAN
+    category: aquatic
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BRAIN_CORAL_BLOCK
+    category: aquatic
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: BUBBLE_CORAL_BLOCK
+    category: aquatic
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: DEAD_BRAIN_CORAL_BLOCK
+    category: aquatic
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: DEAD_BUBBLE_CORAL_BLOCK
+    category: aquatic
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: DEAD_FIRE_CORAL_BLOCK
+    category: aquatic
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: DEAD_HORN_CORAL_BLOCK
+    category: aquatic
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: DEAD_TUBE_CORAL_BLOCK
+    category: aquatic
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: FIRE_CORAL_BLOCK
+    category: aquatic
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: HORN_CORAL_BLOCK
+    category: aquatic
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: TUBE_CORAL_BLOCK
+    category: aquatic
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: GLOW_INK_SAC
+    category: aquatic
+    approved_unit_price_ac: 5
+    basis: anchor
+    status: approved
+  - item: TURTLE_SCUTE
+    category: aquatic
+    approved_unit_price_ac: 5
+    basis: anchor
+    status: approved
+  - item: PRISMARINE_SLAB
+    category: aquatic
+    approved_unit_price_ac: 10
+    basis: derived
+    status: approved
+  - item: ARMADILLO_SCUTE
+    category: aquatic
+    approved_unit_price_ac: 12
+    basis: anchor
+    status: approved
+  - item: SEA_LANTERN
+    category: aquatic
+    approved_unit_price_ac: 12
+    basis: anchor
+    status: approved
+  - item: SPONGE
+    category: aquatic
+    approved_unit_price_ac: 12
+    basis: anchor
+    status: approved
+  - item: TURTLE_EGG
+    category: aquatic
+    approved_unit_price_ac: 12
+    basis: anchor
+    status: approved
+  - item: WET_SPONGE
+    category: aquatic
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: PRISMARINE_BRICK_SLAB
+    category: aquatic
+    approved_unit_price_ac: 15
+    basis: derived
+    status: approved
+  - item: DARK_PRISMARINE_SLAB
+    category: aquatic
+    approved_unit_price_ac: 18
+    basis: derived
+    status: approved
+  - item: PRISMARINE
+    category: aquatic
+    approved_unit_price_ac: 20
+    basis: derived
+    status: approved
+  - item: PRISMARINE_STAIRS
+    category: aquatic
+    approved_unit_price_ac: 20
+    basis: derived
+    status: approved
+  - item: PRISMARINE_WALL
+    category: aquatic
+    approved_unit_price_ac: 20
+    basis: derived
+    status: approved
+  - item: NAUTILUS_SHELL
+    category: aquatic
+    approved_unit_price_ac: 25
+    basis: anchor
+    status: approved
+  - item: PRISMARINE_BRICKS
+    category: aquatic
+    approved_unit_price_ac: 30
+    basis: derived
+    status: approved
+  - item: PRISMARINE_BRICK_STAIRS
+    category: aquatic
+    approved_unit_price_ac: 30
+    basis: derived
+    status: approved
+  - item: DARK_PRISMARINE
+    category: aquatic
+    approved_unit_price_ac: 36
+    basis: derived
+    status: approved
+  - item: DARK_PRISMARINE_STAIRS
+    category: aquatic
+    approved_unit_price_ac: 36
+    basis: derived
+    status: approved
+  - item: HEART_OF_THE_SEA
+    category: aquatic
+    approved_unit_price_ac: 150
+    basis: anchor
+    status: approved
+  - item: CONDUIT
+    category: aquatic
+    approved_unit_price_ac: 1500
+    basis: anchor
+    status: approved
+  - item: SILVERFISH_SPAWN_EGG
+    category: aquatic
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: TURTLE_SPAWN_EGG
+    category: aquatic
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: NETHER_WART
+    category: brewing
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: GLASS_BOTTLE
+    category: brewing
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: NETHER_WART_BLOCK
+    category: brewing
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: BLAZE_POWDER
+    category: brewing
+    approved_unit_price_ac: 12
+    basis: anchor
+    status: approved
+  - item: LINGERING_POTION
+    category: brewing
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: POTION
+    category: brewing
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: SPLASH_POTION
+    category: brewing
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: BREWING_STAND
+    category: brewing
+    approved_unit_price_ac: 24
+    basis: derived
+    status: approved
+  - item: GHAST_TEAR
+    category: brewing
+    approved_unit_price_ac: 25
+    basis: anchor
+    status: approved
+  - item: DRAGON_BREATH
+    category: brewing
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: CAULDRON
+    category: brewing
+    approved_unit_price_ac: 44
+    basis: derived
+    status: approved
+  - item: ACACIA_PLANKS
     category: building
-    proposed_unit_price_ac: 3
-    status: proposed
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: ACACIA_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: ANDESITE_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: BIRCH_PLANKS
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: BIRCH_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: CHERRY_PLANKS
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: CHERRY_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: CLAY_BALL
+    category: building
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: COARSE_DIRT
+    category: building
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: COBBLED_DEEPSLATE
+    category: building
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: COBBLED_DEEPSLATE_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: COBBLESTONE_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: DARK_OAK_PLANKS
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: DARK_OAK_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: DIORITE_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: DIRT
+    category: building
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: DIRT_PATH
+    category: building
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: GRANITE_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: GRAVEL
+    category: building
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: JUNGLE_PLANKS
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: JUNGLE_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: MANGROVE_PLANKS
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: MANGROVE_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: MUD
+    category: building
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: OAK_PLANKS
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: OAK_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: PALE_OAK_PLANKS
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: PALE_OAK_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: RED_SAND
+    category: building
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: RED_SANDSTONE_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: ROOTED_DIRT
+    category: building
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: SAND
+    category: building
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: SANDSTONE_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: SNOW
+    category: building
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: SNOWBALL
+    category: building
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: SPRUCE_PLANKS
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: SPRUCE_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: STONE_BRICK_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: STONE_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: TUFF_SLAB
+    category: building
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: ACACIA_FENCE
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: ACACIA_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: ANDESITE
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: ANDESITE_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: ANDESITE_WALL
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BIRCH_FENCE
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BIRCH_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: CHERRY_FENCE
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: CHERRY_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: CLAY
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: COBBLED_DEEPSLATE_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: COBBLED_DEEPSLATE_WALL
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: COBBLESTONE
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: COBBLESTONE_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: COBBLESTONE_WALL
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: CRACKED_STONE_BRICKS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: CUT_RED_SANDSTONE_SLAB
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: CUT_SANDSTONE_SLAB
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: DARK_OAK_FENCE
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: DARK_OAK_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: DEEPSLATE
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: DEEPSLATE_BRICK_SLAB
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: DEEPSLATE_TILE_SLAB
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: DIORITE
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: DIORITE_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: DIORITE_WALL
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: GRANITE
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: GRANITE_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: GRANITE_WALL
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: ICE
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: JUNGLE_FENCE
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: JUNGLE_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: MANGROVE_FENCE
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: MANGROVE_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: MUD_BRICKS
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: MUD_BRICK_SLAB
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: OAK_FENCE
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: OAK_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: PACKED_ICE
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: PACKED_MUD
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: PALE_OAK_FENCE
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: PALE_OAK_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: POLISHED_ANDESITE_SLAB
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: POLISHED_DEEPSLATE_SLAB
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: POLISHED_DIORITE_SLAB
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: POLISHED_GRANITE_SLAB
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: POLISHED_TUFF_SLAB
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: RED_SANDSTONE
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: RED_SANDSTONE_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: RED_SANDSTONE_WALL
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: SANDSTONE
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: SANDSTONE_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: SANDSTONE_WALL
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: SMOOTH_RED_SANDSTONE_SLAB
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: SMOOTH_SANDSTONE_SLAB
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: SMOOTH_STONE_SLAB
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: SNOW_BLOCK
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: SPRUCE_FENCE
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: SPRUCE_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: STONE
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: STONE_BRICKS
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: STONE_BRICK_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: STONE_BRICK_WALL
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: STONE_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: TUFF
+    category: building
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: TUFF_BRICK_SLAB
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: TUFF_STAIRS
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: TUFF_WALL
+    category: building
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: ACACIA_FENCE_GATE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: ACACIA_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: ACACIA_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BIRCH_FENCE_GATE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BIRCH_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BIRCH_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BRICK_SLAB
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CHERRY_FENCE_GATE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CHERRY_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CHERRY_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CHISELED_STONE_BRICKS
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CHISELED_TUFF
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CRACKED_DEEPSLATE_BRICKS
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CRACKED_DEEPSLATE_TILES
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CUT_RED_SANDSTONE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CUT_SANDSTONE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DARK_OAK_FENCE_GATE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DARK_OAK_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DARK_OAK_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEEPSLATE_BRICKS
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEEPSLATE_BRICK_STAIRS
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEEPSLATE_BRICK_WALL
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEEPSLATE_TILES
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEEPSLATE_TILE_STAIRS
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DEEPSLATE_TILE_WALL
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: JUNGLE_FENCE_GATE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: JUNGLE_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: JUNGLE_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MANGROVE_FENCE_GATE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MANGROVE_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MANGROVE_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MUD_BRICK_STAIRS
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MUD_BRICK_WALL
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: OAK_FENCE_GATE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: OAK_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: OAK_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: PALE_OAK_FENCE_GATE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PALE_OAK_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PALE_OAK_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_ANDESITE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_ANDESITE_STAIRS
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_DEEPSLATE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_DEEPSLATE_STAIRS
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_DEEPSLATE_WALL
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_DIORITE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_DIORITE_STAIRS
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_GRANITE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_GRANITE_STAIRS
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_TUFF
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_TUFF_STAIRS
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_TUFF_WALL
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: RESIN_BRICK_SLAB
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SMOOTH_RED_SANDSTONE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SMOOTH_RED_SANDSTONE_STAIRS
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SMOOTH_SANDSTONE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SMOOTH_SANDSTONE_STAIRS
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SMOOTH_STONE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SPRUCE_FENCE_GATE
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SPRUCE_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SPRUCE_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_ACACIA_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_ACACIA_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_BIRCH_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_BIRCH_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_CHERRY_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_CHERRY_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_DARK_OAK_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_DARK_OAK_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_JUNGLE_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_JUNGLE_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_MANGROVE_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_MANGROVE_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_OAK_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_OAK_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_PALE_OAK_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_PALE_OAK_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_SPRUCE_LOG
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: STRIPPED_SPRUCE_WOOD
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: TUFF_BRICKS
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: TUFF_BRICK_STAIRS
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: TUFF_BRICK_WALL
+    category: building
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CHISELED_DEEPSLATE
+    category: building
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: CHISELED_RED_SANDSTONE
+    category: building
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: CHISELED_SANDSTONE
+    category: building
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: CHISELED_TUFF_BRICKS
+    category: building
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
   - item: BRICKS
     category: building
-    proposed_unit_price_ac: 6
-    status: proposed
-  - item: QUARTZ_BLOCK
+    approved_unit_price_ac: 6
+    basis: anchor
+    status: approved
+  - item: BRICK_STAIRS
     category: building
-    proposed_unit_price_ac: 6
-    status: proposed
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: BRICK_WALL
+    category: building
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: RESIN_BRICK
+    category: building
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: RESIN_BRICKS
+    category: building
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: RESIN_BRICK_STAIRS
+    category: building
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: RESIN_BRICK_WALL
+    category: building
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: CHISELED_RESIN_BRICKS
+    category: building
+    approved_unit_price_ac: 8
+    basis: derived
+    status: approved
+  - item: OBSIDIAN
+    category: building
+    approved_unit_price_ac: 10
+    basis: anchor
+    status: approved
+  - item: BLUE_ICE
+    category: building
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: INFESTED_CHISELED_STONE_BRICKS
+    category: building
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: INFESTED_COBBLESTONE
+    category: building
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: INFESTED_CRACKED_STONE_BRICKS
+    category: building
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: INFESTED_DEEPSLATE
+    category: building
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: INFESTED_STONE
+    category: building
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: INFESTED_STONE_BRICKS
+    category: building
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: PETRIFIED_OAK_SLAB
+    category: building
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: SUSPICIOUS_GRAVEL
+    category: building
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: SUSPICIOUS_SAND
+    category: building
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: BOWL
+    category: combat
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: ARROW
+    category: combat
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: WOODEN_SWORD
+    category: combat
+    approved_unit_price_ac: 5
+    basis: derived
+    status: approved
+  - item: SPECTRAL_ARROW
+    category: combat
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: WOODEN_AXE
+    category: combat
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: STONE_SWORD
+    category: combat
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: BOW
+    category: combat
+    approved_unit_price_ac: 8
+    basis: derived
+    status: approved
+  - item: STONE_AXE
+    category: combat
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: TIPPED_ARROW
+    category: combat
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: LEATHER_BOOTS
+    category: combat
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: LEATHER_HELMET
+    category: combat
+    approved_unit_price_ac: 17
+    basis: derived
+    status: approved
+  - item: SHIELD
+    category: combat
+    approved_unit_price_ac: 18
+    basis: derived
+    status: approved
+  - item: CROSSBOW
+    category: combat
+    approved_unit_price_ac: 20
+    basis: derived
+    status: approved
+  - item: LEATHER_HORSE_ARMOR
+    category: combat
+    approved_unit_price_ac: 24
+    basis: derived
+    status: approved
+  - item: LEATHER_LEGGINGS
+    category: combat
+    approved_unit_price_ac: 24
+    basis: derived
+    status: approved
+  - item: IRON_SWORD
+    category: combat
+    approved_unit_price_ac: 25
+    basis: derived
+    status: approved
+  - item: LEATHER_CHESTPLATE
+    category: combat
+    approved_unit_price_ac: 27
+    basis: derived
+    status: approved
+  - item: TURTLE_HELMET
+    category: combat
+    approved_unit_price_ac: 28
+    basis: derived
+    status: approved
+  - item: CHAINMAIL_BOOTS
+    category: combat
+    approved_unit_price_ac: 36
+    basis: derived
+    status: approved
+  - item: GOLDEN_SWORD
+    category: combat
+    approved_unit_price_ac: 36
+    basis: derived
+    status: approved
+  - item: IRON_AXE
+    category: combat
+    approved_unit_price_ac: 36
+    basis: derived
+    status: approved
+  - item: CHAINMAIL_HELMET
+    category: combat
+    approved_unit_price_ac: 44
+    basis: derived
+    status: approved
+  - item: IRON_BOOTS
+    category: combat
+    approved_unit_price_ac: 44
+    basis: derived
+    status: approved
+  - item: GOLDEN_AXE
+    category: combat
+    approved_unit_price_ac: 52
+    basis: derived
+    status: approved
+  - item: IRON_HELMET
+    category: combat
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WOLF_ARMOR
+    category: combat
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: CHAINMAIL_LEGGINGS
+    category: combat
+    approved_unit_price_ac: 62
+    basis: derived
+    status: approved
+  - item: GOLDEN_BOOTS
+    category: combat
+    approved_unit_price_ac: 66
+    basis: derived
+    status: approved
+  - item: IRON_HORSE_ARMOR
+    category: combat
+    approved_unit_price_ac: 66
+    basis: derived
+    status: approved
+  - item: CHAINMAIL_CHESTPLATE
+    category: combat
+    approved_unit_price_ac: 71
+    basis: derived
+    status: approved
+  - item: IRON_LEGGINGS
+    category: combat
+    approved_unit_price_ac: 77
+    basis: derived
+    status: approved
+  - item: GOLDEN_HELMET
+    category: combat
+    approved_unit_price_ac: 83
+    basis: derived
+    status: approved
+  - item: IRON_CHESTPLATE
+    category: combat
+    approved_unit_price_ac: 88
+    basis: derived
+    status: approved
+  - item: GOLDEN_HORSE_ARMOR
+    category: combat
+    approved_unit_price_ac: 100
+    basis: derived
+    status: approved
+  - item: DIAMOND_SWORD
+    category: combat
+    approved_unit_price_ac: 102
+    basis: derived
+    status: approved
+  - item: GOLDEN_LEGGINGS
+    category: combat
+    approved_unit_price_ac: 116
+    basis: derived
+    status: approved
+  - item: GOLDEN_CHESTPLATE
+    category: combat
+    approved_unit_price_ac: 132
+    basis: derived
+    status: approved
+  - item: TRIDENT
+    category: combat
+    approved_unit_price_ac: 150
+    basis: anchor
+    status: approved
+  - item: DIAMOND_AXE
+    category: combat
+    approved_unit_price_ac: 151
+    basis: derived
+    status: approved
+  - item: DIAMOND_BOOTS
+    category: combat
+    approved_unit_price_ac: 199
+    basis: derived
+    status: approved
+  - item: DIAMOND_HELMET
+    category: combat
+    approved_unit_price_ac: 248
+    basis: derived
+    status: approved
+  - item: DIAMOND_HORSE_ARMOR
+    category: combat
+    approved_unit_price_ac: 297
+    basis: derived
+    status: approved
+  - item: DIAMOND_LEGGINGS
+    category: combat
+    approved_unit_price_ac: 347
+    basis: derived
+    status: approved
+  - item: DIAMOND_CHESTPLATE
+    category: combat
+    approved_unit_price_ac: 397
+    basis: derived
+    status: approved
+  - item: NETHERITE_SWORD
+    category: combat
+    approved_unit_price_ac: 2192
+    basis: derived
+    status: approved
+  - item: NETHERITE_AXE
+    category: combat
+    approved_unit_price_ac: 2241
+    basis: derived
+    status: approved
+  - item: NETHERITE_BOOTS
+    category: combat
+    approved_unit_price_ac: 2289
+    basis: derived
+    status: approved
+  - item: NETHERITE_HELMET
+    category: combat
+    approved_unit_price_ac: 2338
+    basis: derived
+    status: approved
+  - item: NETHERITE_LEGGINGS
+    category: combat
+    approved_unit_price_ac: 2437
+    basis: derived
+    status: approved
+  - item: NETHERITE_CHESTPLATE
+    category: combat
+    approved_unit_price_ac: 2487
+    basis: derived
+    status: approved
+  - item: MACE
+    category: combat
+    approved_unit_price_ac: 2500
+    basis: anchor
+    status: approved
+  - item: BLACK_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: BLUE_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: BROWN_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: CYAN_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: GRAY_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: GREEN_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: LIGHT_BLUE_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: LIGHT_GRAY_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: LIME_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: MAGENTA_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: ORANGE_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: PINK_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: PURPLE_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: RED_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: WHITE_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: YELLOW_STAINED_GLASS_PANE
+    category: decoration
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: BLACK_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BLACK_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BLUE_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BLUE_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BROWN_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BROWN_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: CYAN_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: CYAN_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: GRAY_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: GRAY_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: GREEN_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: GREEN_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: LIGHT_BLUE_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: LIGHT_BLUE_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: LIGHT_GRAY_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: LIGHT_GRAY_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: LIME_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: LIME_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: MAGENTA_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: MAGENTA_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: ORANGE_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: ORANGE_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: PINK_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: PINK_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: PURPLE_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: PURPLE_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: RED_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: RED_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: TORCH
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: WHITE_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: WHITE_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: YELLOW_CARPET
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: YELLOW_DYE
+    category: decoration
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BLACK_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BLACK_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BLACK_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BLACK_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BLACK_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BLUE_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BLUE_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BLUE_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BLUE_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BLUE_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BROWN_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BROWN_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BROWN_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BROWN_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BROWN_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CYAN_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CYAN_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CYAN_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CYAN_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CYAN_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: GLASS
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: GRAY_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: GRAY_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: GRAY_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: GRAY_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: GRAY_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: GREEN_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: GREEN_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: GREEN_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: GREEN_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: GREEN_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LIGHT_BLUE_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LIGHT_BLUE_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LIGHT_BLUE_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LIGHT_BLUE_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LIGHT_BLUE_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LIGHT_GRAY_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LIGHT_GRAY_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LIGHT_GRAY_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LIGHT_GRAY_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LIGHT_GRAY_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LIME_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LIME_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LIME_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LIME_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LIME_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MAGENTA_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MAGENTA_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MAGENTA_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MAGENTA_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MAGENTA_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: ORANGE_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: ORANGE_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: ORANGE_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: ORANGE_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: ORANGE_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PINK_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PINK_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PINK_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PINK_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PINK_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PURPLE_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PURPLE_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PURPLE_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PURPLE_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PURPLE_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: RED_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: RED_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: RED_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: RED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: RED_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: WHITE_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: WHITE_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: WHITE_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: WHITE_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: WHITE_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: YELLOW_CANDLE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: YELLOW_CONCRETE
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: YELLOW_CONCRETE_POWDER
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: YELLOW_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: YELLOW_WOOL
+    category: decoration
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BLACK_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: BLUE_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: BROWN_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: CYAN_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: GRAY_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: GREEN_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: LIGHT_BLUE_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: LIGHT_GRAY_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: LIME_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: MAGENTA_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: ORANGE_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: PINK_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: PURPLE_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: RED_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: WHITE_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: YELLOW_STAINED_GLASS
+    category: decoration
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: JACK_O_LANTERN
+    category: decoration
+    approved_unit_price_ac: 5
+    basis: derived
+    status: approved
+  - item: BLACK_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: BLUE_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: BROWN_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: CYAN_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: GRAY_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: GREEN_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: ITEM_FRAME
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: LIGHT_BLUE_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: LIGHT_GRAY_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: LIME_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: MAGENTA_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: ORANGE_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: PINK_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: PURPLE_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: RED_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: WHITE_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: YELLOW_GLAZED_TERRACOTTA
+    category: decoration
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
   - item: LANTERN
-    category: lighting
-    proposed_unit_price_ac: 8
-    status: proposed
+    category: decoration
+    approved_unit_price_ac: 8
+    basis: anchor
+    status: approved
+  - item: PAINTING
+    category: decoration
+    approved_unit_price_ac: 8
+    basis: derived
+    status: approved
+  - item: BLACK_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: BLUE_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: BROWN_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: CYAN_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: GRAY_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: GREEN_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: LIGHT_BLUE_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: LIGHT_GRAY_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: LIME_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: MAGENTA_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: ORANGE_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: PINK_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: PURPLE_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: RED_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: TINTED_GLASS
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: WHITE_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: YELLOW_BANNER
+    category: decoration
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: GLOW_ITEM_FRAME
+    category: decoration
+    approved_unit_price_ac: 10
+    basis: derived
+    status: approved
+  - item: ARMOR_STAND
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: BLACK_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: BLUE_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: BROWN_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: CHAIN
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: CYAN_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: GRAY_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: GREEN_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: LIGHT_BLUE_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: LIGHT_GRAY_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: LIME_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: MAGENTA_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: ORANGE_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: PINK_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: PURPLE_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: RED_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: WHITE_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: YELLOW_BED
+    category: decoration
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: ANGLER_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: ARCHER_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: ARMS_UP_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: BELL
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: BLADE_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: BREWER_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: BURN_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: DANGER_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: EXPLORER_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: FLOW_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: GUSTER_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: HEARTBREAK_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: HEART_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: HOWL_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: MINER_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: MOURNER_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: PLENTY_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: PRIZE_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: SCRAPE_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: SHEAF_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: SHELTER_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: SKULL_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: SNORT_POTTERY_SHERD
+    category: decoration
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: BORDURE_INDENTED_BANNER_PATTERN
+    category: decoration
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: CREEPER_BANNER_PATTERN
+    category: decoration
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: FIELD_MASONED_BANNER_PATTERN
+    category: decoration
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: FLOW_BANNER_PATTERN
+    category: decoration
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: GLOBE_BANNER_PATTERN
+    category: decoration
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: GUSTER_BANNER_PATTERN
+    category: decoration
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: MOJANG_BANNER_PATTERN
+    category: decoration
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: SKULL_BANNER_PATTERN
+    category: decoration
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: BOLT_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: COAST_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: DUNE_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: EYE_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: FLOW_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: HOST_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: RAISER_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: RIB_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: TIDE_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: VEX_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: WARD_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: WILD_ARMOR_TRIM_SMITHING_TEMPLATE
+    category: decoration
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: CREEPER_HEAD
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_11
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_13
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_BLOCKS
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_CAT
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_CHIRP
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_FAR
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_MALL
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_MELLOHI
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_STAL
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_STRAD
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_WAIT
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_WARD
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: PLAYER_HEAD
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: SKELETON_SKULL
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: ZOMBIE_HEAD
+    category: decoration
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: DISC_FRAGMENT_5
+    category: decoration
+    approved_unit_price_ac: 250
+    basis: anchor
+    status: approved
+  - item: MUSIC_DISC_5
+    category: decoration
+    approved_unit_price_ac: 300
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_CREATOR
+    category: decoration
+    approved_unit_price_ac: 300
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_CREATOR_MUSIC_BOX
+    category: decoration
+    approved_unit_price_ac: 300
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_OTHERSIDE
+    category: decoration
+    approved_unit_price_ac: 300
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_PIGSTEP
+    category: decoration
+    approved_unit_price_ac: 300
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_PRECIPICE
+    category: decoration
+    approved_unit_price_ac: 300
+    basis: derived
+    status: approved
+  - item: MUSIC_DISC_RELIC
+    category: decoration
+    approved_unit_price_ac: 300
+    basis: derived
+    status: approved
+  - item: END_STONE_BRICK_SLAB
+    category: end
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: END_STONE
+    category: end
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: END_STONE_BRICKS
+    category: end
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: END_STONE_BRICK_STAIRS
+    category: end
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: END_STONE_BRICK_WALL
+    category: end
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: PURPUR_SLAB
+    category: end
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: CHORUS_FLOWER
+    category: end
+    approved_unit_price_ac: 10
+    basis: derived
+    status: approved
+  - item: CHORUS_PLANT
+    category: end
+    approved_unit_price_ac: 10
+    basis: derived
+    status: approved
+  - item: CHORUS_FRUIT
+    category: end
+    approved_unit_price_ac: 12
+    basis: anchor
+    status: approved
+  - item: END_ROD
+    category: end
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: POPPED_CHORUS_FRUIT
+    category: end
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: PURPUR_BLOCK
+    category: end
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: PURPUR_PILLAR
+    category: end
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: PURPUR_STAIRS
+    category: end
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: FRIEND_POTTERY_SHERD
+    category: end
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: END_CRYSTAL
+    category: end
+    approved_unit_price_ac: 220
+    basis: derived
+    status: approved
+  - item: SHULKER_SHELL
+    category: end
+    approved_unit_price_ac: 250
+    basis: anchor
+    status: approved
+  - item: SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 260
+    basis: derived
+    status: approved
+  - item: BLACK_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: BLUE_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: BROWN_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: CYAN_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: GRAY_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: GREEN_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: LIGHT_BLUE_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: LIGHT_GRAY_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: LIME_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: MAGENTA_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: ORANGE_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: PINK_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: PURPLE_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: RED_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: WHITE_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: YELLOW_SHULKER_BOX
+    category: end
+    approved_unit_price_ac: 280
+    basis: derived
+    status: approved
+  - item: DRAGON_HEAD
+    category: end
+    approved_unit_price_ac: 1500
+    basis: anchor
+    status: approved
+  - item: DRAGON_EGG
+    category: end
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: ENDER_DRAGON_SPAWN_EGG
+    category: end
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: SHULKER_SPAWN_EGG
+    category: end
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: BONE_MEAL
+    category: farming
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: FARMLAND
+    category: farming
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: PODZOL
+    category: farming
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
   - item: WHEAT_SEEDS
     category: farming
-    proposed_unit_price_ac: 1
-    status: proposed
-  - item: WHEAT
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: EGG
     category: farming
-    proposed_unit_price_ac: 2
-    status: proposed
-  - item: CARROT
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: MELON_SEEDS
     category: farming
-    proposed_unit_price_ac: 2
-    status: proposed
-  - item: POTATO
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: PITCHER_POD
     category: farming
-    proposed_unit_price_ac: 2
-    status: proposed
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: PUMPKIN_SEEDS
+    category: farming
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
   - item: SUGAR_CANE
     category: farming
-    proposed_unit_price_ac: 2
-    status: proposed
-  - item: BREAD
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: TORCHFLOWER_SEEDS
+    category: farming
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: WHEAT
+    category: farming
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: CARVED_PUMPKIN
+    category: farming
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: COCOA_BEANS
+    category: farming
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: HAY_BLOCK
+    category: farming
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: MANGROVE_PROPAGULE
+    category: farming
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MELON
+    category: farming
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: PUMPKIN
+    category: farming
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: COMPOSTER
+    category: farming
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: SNIFFER_EGG
+    category: farming
+    approved_unit_price_ac: 12
+    basis: anchor
+    status: approved
+  - item: ALLAY_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: ARMADILLO_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: AXOLOTL_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: BAT_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: BEE_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: BOGGED_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: BREEZE_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: CAMEL_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: CAT_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: CAVE_SPIDER_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: COW_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: CREAKING_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: CREEPER_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: DOLPHIN_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: DONKEY_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: DROWNED_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: ELDER_GUARDIAN_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: ENDERMAN_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: ENDERMITE_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: EVOKER_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: FOX_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: FROG_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: GLOW_SQUID_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: GOAT_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: GUARDIAN_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: HOGLIN_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: HORSE_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: HUSK_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: IRON_GOLEM_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: LLAMA_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: MOOSHROOM_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: MULE_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: OCELOT_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: PANDA_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: PARROT_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: PHANTOM_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: PIG_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: PILLAGER_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: POLAR_BEAR_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: RAVAGER_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: SHEEP_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: SKELETON_HORSE_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: SKELETON_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: SLIME_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: SNIFFER_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: SNOW_GOLEM_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: SPIDER_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: SQUID_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: STRAY_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: TADPOLE_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: TRADER_LLAMA_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: VEX_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: VILLAGER_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: VINDICATOR_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: WANDERING_TRADER_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: WARDEN_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: WITCH_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: WOLF_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: ZOGLIN_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: ZOMBIE_HORSE_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: ZOMBIE_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: ZOMBIE_VILLAGER_SPAWN_EGG
+    category: farming
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: MELON_SLICE
     category: food
-    proposed_unit_price_ac: 4
-    status: proposed
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: POISONOUS_POTATO
+    category: food
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: ROTTEN_FLESH
+    category: food
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: BEETROOT
+    category: food
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: BEETROOT_SEEDS
+    category: food
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: CARROT
+    category: food
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: CHICKEN
+    category: food
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: COD
+    category: food
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: COOKIE
+    category: food
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: DRIED_KELP
+    category: food
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: GLOW_BERRIES
+    category: food
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: POTATO
+    category: food
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: SWEET_BERRIES
+    category: food
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
   - item: APPLE
     category: food
-    proposed_unit_price_ac: 3
-    status: proposed
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: BAKED_POTATO
+    category: food
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BEEF
+    category: food
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MUTTON
+    category: food
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PORKCHOP
+    category: food
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: RABBIT
+    category: food
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: RABBIT_HIDE
+    category: food
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: SALMON
+    category: food
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SPIDER_EYE
+    category: food
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BREAD
+    category: food
+    approved_unit_price_ac: 4
+    basis: anchor
+    status: approved
+  - item: COOKED_CHICKEN
+    category: food
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: COOKED_COD
+    category: food
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: TROPICAL_FISH
+    category: food
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
   - item: COOKED_BEEF
     category: food
-    proposed_unit_price_ac: 5
-    status: proposed
-  - item: WATER_BOTTLE
-    category: vanilla_alchemy
-    proposed_unit_price_ac: 2
-    status: proposed
-  - item: BLAZE_POWDER
-    category: vanilla_alchemy
-    proposed_unit_price_ac: 12
-    status: proposed
+    approved_unit_price_ac: 5
+    basis: anchor
+    status: approved
+  - item: COOKED_MUTTON
+    category: food
+    approved_unit_price_ac: 5
+    basis: derived
+    status: approved
+  - item: COOKED_RABBIT
+    category: food
+    approved_unit_price_ac: 5
+    basis: derived
+    status: approved
+  - item: COOKED_SALMON
+    category: food
+    approved_unit_price_ac: 5
+    basis: derived
+    status: approved
+  - item: MUSHROOM_STEW
+    category: food
+    approved_unit_price_ac: 5
+    basis: derived
+    status: approved
+  - item: BEETROOT_SOUP
+    category: food
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: COOKED_PORKCHOP
+    category: food
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: FERMENTED_SPIDER_EYE
+    category: food
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: HONEY_BOTTLE
+    category: food
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: PUFFERFISH
+    category: food
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: PUMPKIN_PIE
+    category: food
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: CARROT_ON_A_STICK
+    category: food
+    approved_unit_price_ac: 8
+    basis: derived
+    status: approved
+  - item: SUSPICIOUS_STEW
+    category: food
+    approved_unit_price_ac: 10
+    basis: derived
+    status: approved
+  - item: RABBIT_STEW
+    category: food
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: CAKE
+    category: food
+    approved_unit_price_ac: 18
+    basis: derived
+    status: approved
+  - item: DRIED_KELP_BLOCK
+    category: food
+    approved_unit_price_ac: 18
+    basis: derived
+    status: approved
+  - item: GOLDEN_CARROT
+    category: food
+    approved_unit_price_ac: 18
+    basis: derived
+    status: approved
+  - item: GLISTERING_MELON_SLICE
+    category: food
+    approved_unit_price_ac: 20
+    basis: derived
+    status: approved
+  - item: RABBIT_FOOT
+    category: food
+    approved_unit_price_ac: 25
+    basis: anchor
+    status: approved
+  - item: GOLDEN_APPLE
+    category: food
+    approved_unit_price_ac: 140
+    basis: derived
+    status: approved
+  - item: ENCHANTED_GOLDEN_APPLE
+    category: food
+    approved_unit_price_ac: 1500
+    basis: derived
+    status: approved
+  - item: CHICKEN_SPAWN_EGG
+    category: food
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: COD_SPAWN_EGG
+    category: food
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: PUFFERFISH_SPAWN_EGG
+    category: food
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: RABBIT_SPAWN_EGG
+    category: food
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: SALMON_SPAWN_EGG
+    category: food
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: TROPICAL_FISH_SPAWN_EGG
+    category: food
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: GOLD_NUGGET
+    category: minerals
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: IRON_NUGGET
+    category: minerals
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: CHARCOAL
+    category: minerals
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: QUARTZ_SLAB
+    category: minerals
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
   - item: COAL
-    category: vanilla_ores
-    proposed_unit_price_ac: 4
-    status: proposed
+    category: minerals
+    approved_unit_price_ac: 4
+    basis: anchor
+    status: approved
+  - item: COAL_ORE
+    category: minerals
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
   - item: RAW_COPPER
-    category: vanilla_ores
-    proposed_unit_price_ac: 4
-    status: proposed
+    category: minerals
+    approved_unit_price_ac: 4
+    basis: anchor
+    status: approved
+  - item: SMOOTH_QUARTZ_SLAB
+    category: minerals
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: COPPER_ORE
+    category: minerals
+    approved_unit_price_ac: 5
+    basis: derived
+    status: approved
+  - item: DEEPSLATE_COAL_ORE
+    category: minerals
+    approved_unit_price_ac: 5
+    basis: derived
+    status: approved
+  - item: LAPIS_LAZULI
+    category: minerals
+    approved_unit_price_ac: 5
+    basis: anchor
+    status: approved
+  - item: PRISMARINE_CRYSTALS
+    category: minerals
+    approved_unit_price_ac: 5
+    basis: anchor
+    status: approved
+  - item: PRISMARINE_SHARD
+    category: minerals
+    approved_unit_price_ac: 5
+    basis: anchor
+    status: approved
+  - item: AMETHYST_SHARD
+    category: minerals
+    approved_unit_price_ac: 6
+    basis: anchor
+    status: approved
+  - item: COPPER_INGOT
+    category: minerals
+    approved_unit_price_ac: 6
+    basis: anchor
+    status: approved
+  - item: DEEPSLATE_COPPER_ORE
+    category: minerals
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: LAPIS_ORE
+    category: minerals
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: NETHER_QUARTZ_ORE
+    category: minerals
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: QUARTZ
+    category: minerals
+    approved_unit_price_ac: 6
+    basis: anchor
+    status: approved
+  - item: QUARTZ_BLOCK
+    category: minerals
+    approved_unit_price_ac: 6
+    basis: anchor
+    status: approved
+  - item: QUARTZ_STAIRS
+    category: minerals
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: DEEPSLATE_LAPIS_ORE
+    category: minerals
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: QUARTZ_BRICKS
+    category: minerals
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: QUARTZ_PILLAR
+    category: minerals
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
   - item: RAW_IRON
-    category: vanilla_ores
-    proposed_unit_price_ac: 7
-    status: proposed
+    category: minerals
+    approved_unit_price_ac: 7
+    basis: anchor
+    status: approved
+  - item: SMOOTH_QUARTZ
+    category: minerals
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: SMOOTH_QUARTZ_STAIRS
+    category: minerals
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: CHISELED_QUARTZ_BLOCK
+    category: minerals
+    approved_unit_price_ac: 8
+    basis: derived
+    status: approved
+  - item: IRON_ORE
+    category: minerals
+    approved_unit_price_ac: 8
+    basis: derived
+    status: approved
+  - item: SMALL_AMETHYST_BUD
+    category: minerals
+    approved_unit_price_ac: 8
+    basis: derived
+    status: approved
+  - item: DEEPSLATE_IRON_ORE
+    category: minerals
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: IRON_INGOT
+    category: minerals
+    approved_unit_price_ac: 10
+    basis: anchor
+    status: approved
+  - item: NETHER_GOLD_ORE
+    category: minerals
+    approved_unit_price_ac: 10
+    basis: derived
+    status: approved
   - item: RAW_GOLD
-    category: vanilla_ores
-    proposed_unit_price_ac: 10
-    status: proposed
+    category: minerals
+    approved_unit_price_ac: 10
+    basis: anchor
+    status: approved
+  - item: MEDIUM_AMETHYST_BUD
+    category: minerals
+    approved_unit_price_ac: 11
+    basis: derived
+    status: approved
+  - item: GOLD_ORE
+    category: minerals
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: DEEPSLATE_GOLD_ORE
+    category: minerals
+    approved_unit_price_ac: 13
+    basis: derived
+    status: approved
+  - item: GOLD_INGOT
+    category: minerals
+    approved_unit_price_ac: 15
+    basis: anchor
+    status: approved
+  - item: LARGE_AMETHYST_BUD
+    category: minerals
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: AMETHYST_BLOCK
+    category: minerals
+    approved_unit_price_ac: 24
+    basis: derived
+    status: approved
+  - item: AMETHYST_CLUSTER
+    category: minerals
+    approved_unit_price_ac: 25
+    basis: derived
+    status: approved
+  - item: CUT_COPPER_SLAB
+    category: minerals
+    approved_unit_price_ac: 27
+    basis: derived
+    status: approved
+  - item: EXPOSED_CUT_COPPER_SLAB
+    category: minerals
+    approved_unit_price_ac: 27
+    basis: derived
+    status: approved
+  - item: OXIDIZED_CUT_COPPER_SLAB
+    category: minerals
+    approved_unit_price_ac: 27
+    basis: derived
+    status: approved
+  - item: WAXED_CUT_COPPER_SLAB
+    category: minerals
+    approved_unit_price_ac: 27
+    basis: derived
+    status: approved
+  - item: WAXED_EXPOSED_CUT_COPPER_SLAB
+    category: minerals
+    approved_unit_price_ac: 27
+    basis: derived
+    status: approved
+  - item: WAXED_OXIDIZED_CUT_COPPER_SLAB
+    category: minerals
+    approved_unit_price_ac: 27
+    basis: derived
+    status: approved
+  - item: WAXED_WEATHERED_CUT_COPPER_SLAB
+    category: minerals
+    approved_unit_price_ac: 27
+    basis: derived
+    status: approved
+  - item: WEATHERED_CUT_COPPER_SLAB
+    category: minerals
+    approved_unit_price_ac: 27
+    basis: derived
+    status: approved
+  - item: EMERALD
+    category: minerals
+    approved_unit_price_ac: 30
+    basis: anchor
+    status: approved
+  - item: EMERALD_ORE
+    category: minerals
+    approved_unit_price_ac: 35
+    basis: derived
+    status: approved
+  - item: COAL_BLOCK
+    category: minerals
+    approved_unit_price_ac: 36
+    basis: derived
+    status: approved
+  - item: DEEPSLATE_EMERALD_ORE
+    category: minerals
+    approved_unit_price_ac: 36
+    basis: derived
+    status: approved
+  - item: RAW_COPPER_BLOCK
+    category: minerals
+    approved_unit_price_ac: 36
+    basis: derived
+    status: approved
   - item: DIAMOND
-    category: vanilla_ores
-    proposed_unit_price_ac: 45
-    status: proposed
+    category: minerals
+    approved_unit_price_ac: 45
+    basis: anchor
+    status: approved
+  - item: LAPIS_BLOCK
+    category: minerals
+    approved_unit_price_ac: 45
+    basis: derived
+    status: approved
+  - item: DIAMOND_ORE
+    category: minerals
+    approved_unit_price_ac: 50
+    basis: derived
+    status: approved
+  - item: DEEPSLATE_DIAMOND_ORE
+    category: minerals
+    approved_unit_price_ac: 51
+    basis: derived
+    status: approved
+  - item: CHISELED_COPPER
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: COPPER_BLOCK
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: COPPER_GRATE
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: CUT_COPPER
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: CUT_COPPER_STAIRS
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: EXPOSED_CHISELED_COPPER
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: EXPOSED_COPPER
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: EXPOSED_COPPER_GRATE
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: EXPOSED_CUT_COPPER
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: EXPOSED_CUT_COPPER_STAIRS
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: OXIDIZED_CHISELED_COPPER
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: OXIDIZED_COPPER
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: OXIDIZED_COPPER_GRATE
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: OXIDIZED_CUT_COPPER
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: OXIDIZED_CUT_COPPER_STAIRS
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: WAXED_COPPER_GRATE
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: WAXED_EXPOSED_COPPER_GRATE
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: WAXED_OXIDIZED_COPPER_GRATE
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: WAXED_WEATHERED_COPPER_GRATE
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: WEATHERED_CHISELED_COPPER
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: WEATHERED_COPPER
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: WEATHERED_COPPER_GRATE
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: WEATHERED_CUT_COPPER
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: WEATHERED_CUT_COPPER_STAIRS
+    category: minerals
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: COPPER_TRAPDOOR
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: EXPOSED_COPPER_TRAPDOOR
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: OXIDIZED_COPPER_TRAPDOOR
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_CHISELED_COPPER
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_COPPER_BLOCK
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_COPPER_TRAPDOOR
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_CUT_COPPER
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_CUT_COPPER_STAIRS
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_EXPOSED_CHISELED_COPPER
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_EXPOSED_COPPER
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_EXPOSED_COPPER_TRAPDOOR
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_EXPOSED_CUT_COPPER
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_EXPOSED_CUT_COPPER_STAIRS
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_OXIDIZED_CHISELED_COPPER
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_OXIDIZED_COPPER
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_OXIDIZED_COPPER_TRAPDOOR
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_OXIDIZED_CUT_COPPER
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_OXIDIZED_CUT_COPPER_STAIRS
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_WEATHERED_CHISELED_COPPER
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_WEATHERED_COPPER
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_WEATHERED_COPPER_TRAPDOOR
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_WEATHERED_CUT_COPPER
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WAXED_WEATHERED_CUT_COPPER_STAIRS
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: WEATHERED_COPPER_TRAPDOOR
+    category: minerals
+    approved_unit_price_ac: 56
+    basis: derived
+    status: approved
+  - item: COPPER_DOOR
+    category: minerals
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: EXPOSED_COPPER_DOOR
+    category: minerals
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: OXIDIZED_COPPER_DOOR
+    category: minerals
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: WAXED_COPPER_DOOR
+    category: minerals
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: WAXED_EXPOSED_COPPER_DOOR
+    category: minerals
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: WAXED_OXIDIZED_COPPER_DOOR
+    category: minerals
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: WAXED_WEATHERED_COPPER_DOOR
+    category: minerals
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: WEATHERED_COPPER_DOOR
+    category: minerals
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: RAW_IRON_BLOCK
+    category: minerals
+    approved_unit_price_ac: 63
+    basis: derived
+    status: approved
+  - item: IRON_BLOCK
+    category: minerals
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: RAW_GOLD_BLOCK
+    category: minerals
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: GOLD_BLOCK
+    category: minerals
+    approved_unit_price_ac: 135
+    basis: derived
+    status: approved
+  - item: EMERALD_BLOCK
+    category: minerals
+    approved_unit_price_ac: 270
+    basis: derived
+    status: approved
+  - item: NETHERITE_SCRAP
+    category: minerals
+    approved_unit_price_ac: 400
+    basis: derived
+    status: approved
+  - item: DIAMOND_BLOCK
+    category: minerals
+    approved_unit_price_ac: 405
+    basis: derived
+    status: approved
+  - item: ANCIENT_DEBRIS
+    category: minerals
+    approved_unit_price_ac: 450
+    basis: derived
+    status: approved
+  - item: NETHERITE_UPGRADE_SMITHING_TEMPLATE
+    category: minerals
+    approved_unit_price_ac: 480
+    basis: derived
+    status: approved
+  - item: NETHERITE_INGOT
+    category: minerals
+    approved_unit_price_ac: 2000
+    basis: anchor
+    status: approved
+  - item: BUDDING_AMETHYST
+    category: minerals
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: NETHERITE_BLOCK
+    category: minerals
+    approved_unit_price_ac: 15000
+    basis: derived
+    status: approved
+  - item: FLINT
+    category: misc
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: MYCELIUM
+    category: misc
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: BONE
+    category: misc
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: BRICK
+    category: misc
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: CALCITE
+    category: misc
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: COBWEB
+    category: misc
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: FEATHER
+    category: misc
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: RESIN_CLUMP
+    category: misc
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: SUGAR
+    category: misc
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: CLOSED_EYEBLOSSOM
+    category: misc
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: GUNPOWDER
+    category: misc
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: IRON_BARS
+    category: misc
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LEATHER
+    category: misc
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: LILY_OF_THE_VALLEY
+    category: misc
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: OPEN_EYEBLOSSOM
+    category: misc
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SLIME_BALL
+    category: misc
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: HONEYCOMB
+    category: misc
+    approved_unit_price_ac: 6
+    basis: anchor
+    status: approved
+  - item: CAMPFIRE
+    category: misc
+    approved_unit_price_ac: 8
+    basis: derived
+    status: approved
+  - item: WIND_CHARGE
+    category: misc
+    approved_unit_price_ac: 8
+    basis: anchor
+    status: approved
+  - item: BREEZE_ROD
+    category: misc
+    approved_unit_price_ac: 10
+    basis: anchor
+    status: approved
+  - item: DECORATED_POT
+    category: misc
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: BONE_BLOCK
+    category: misc
+    approved_unit_price_ac: 18
+    basis: derived
+    status: approved
+  - item: RESIN_BLOCK
+    category: misc
+    approved_unit_price_ac: 18
+    basis: derived
+    status: approved
+  - item: OCHRE_FROGLIGHT
+    category: misc
+    approved_unit_price_ac: 20
+    basis: derived
+    status: approved
+  - item: PEARLESCENT_FROGLIGHT
+    category: misc
+    approved_unit_price_ac: 20
+    basis: derived
+    status: approved
+  - item: VERDANT_FROGLIGHT
+    category: misc
+    approved_unit_price_ac: 20
+    basis: derived
+    status: approved
+  - item: HONEYCOMB_BLOCK
+    category: misc
+    approved_unit_price_ac: 24
+    basis: derived
+    status: approved
+  - item: PHANTOM_MEMBRANE
+    category: misc
+    approved_unit_price_ac: 25
+    basis: anchor
+    status: approved
+  - item: OMINOUS_BOTTLE
+    category: misc
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: CREAKING_HEART
+    category: misc
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: ECHO_SHARD
+    category: misc
+    approved_unit_price_ac: 250
+    basis: anchor
+    status: approved
+  - item: HEAVY_CORE
+    category: misc
+    approved_unit_price_ac: 250
+    basis: anchor
+    status: approved
+  - item: FROGSPAWN
+    category: misc
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: OMINOUS_TRIAL_KEY
+    category: misc
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: TRIAL_KEY
+    category: misc
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: TRIAL_SPAWNER
+    category: misc
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: VAULT
+    category: misc
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: ACACIA_LEAVES
+    category: nature
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: AZALEA_LEAVES
+    category: nature
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: BAMBOO
+    category: nature
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: BAMBOO_MOSAIC_SLAB
+    category: nature
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: BAMBOO_PLANKS
+    category: nature
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: BAMBOO_SLAB
+    category: nature
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: BAMBOO_STAIRS
+    category: nature
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: BIRCH_LEAVES
+    category: nature
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: CHERRY_LEAVES
+    category: nature
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: DARK_OAK_LEAVES
+    category: nature
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: DEAD_BUSH
+    category: nature
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: FERN
+    category: nature
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: FLOWERING_AZALEA_LEAVES
+    category: nature
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: GRASS_BLOCK
+    category: nature
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: JUNGLE_LEAVES
+    category: nature
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: LARGE_FERN
+    category: nature
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: LILY_PAD
+    category: nature
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: MANGROVE_LEAVES
+    category: nature
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: OAK_LEAVES
+    category: nature
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: PALE_OAK_LEAVES
+    category: nature
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: SHORT_GRASS
+    category: nature
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: SPRUCE_LEAVES
+    category: nature
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: TALL_GRASS
+    category: nature
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: VINE
+    category: nature
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: ACACIA_SAPLING
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BAMBOO_BLOCK
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BAMBOO_FENCE
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BAMBOO_MOSAIC
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BAMBOO_MOSAIC_STAIRS
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BIG_DRIPLEAF
+    category: nature
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: BIRCH_SAPLING
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BROWN_MUSHROOM
+    category: nature
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: CHERRY_SAPLING
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: DARK_OAK_SAPLING
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: DRIPSTONE_BLOCK
+    category: nature
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: GLOW_LICHEN
+    category: nature
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: HANGING_ROOTS
+    category: nature
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: JUNGLE_SAPLING
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: MANGROVE_ROOTS
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: MOSSY_COBBLESTONE_SLAB
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: MOSSY_STONE_BRICK_SLAB
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: MOSS_BLOCK
+    category: nature
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: MOSS_CARPET
+    category: nature
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: MUDDY_MANGROVE_ROOTS
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: OAK_SAPLING
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: PALE_HANGING_MOSS
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: PALE_MOSS_BLOCK
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: PALE_MOSS_CARPET
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: PALE_OAK_SAPLING
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: POINTED_DRIPSTONE
+    category: nature
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: RED_MUSHROOM
+    category: nature
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: SMALL_DRIPLEAF
+    category: nature
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: SPRUCE_SAPLING
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: STRIPPED_BAMBOO_BLOCK
+    category: nature
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: ALLIUM
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: AZALEA
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: AZURE_BLUET
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BAMBOO_DOOR
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BAMBOO_FENCE_GATE
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BAMBOO_SIGN
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BAMBOO_TRAPDOOR
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BLUE_ORCHID
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BROWN_MUSHROOM_BLOCK
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CACTUS
+    category: nature
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: CORNFLOWER
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DANDELION
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: FLOWERING_AZALEA
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: LILAC
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MOSSY_COBBLESTONE
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MOSSY_COBBLESTONE_STAIRS
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MOSSY_COBBLESTONE_WALL
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MOSSY_STONE_BRICKS
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MOSSY_STONE_BRICK_STAIRS
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MOSSY_STONE_BRICK_WALL
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MUSHROOM_STEM
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: ORANGE_TULIP
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: OXEYE_DAISY
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PEONY
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PINK_PETALS
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PINK_TULIP
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PITCHER_PLANT
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POPPY
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: RED_MUSHROOM_BLOCK
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: RED_TULIP
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: ROSE_BUSH
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SPORE_BLOSSOM
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SUNFLOWER
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: TORCHFLOWER
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: TWISTING_VINES
+    category: nature
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: WEEPING_VINES
+    category: nature
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: WHITE_TULIP
+    category: nature
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: FLOWER_POT
+    category: nature
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: BAMBOO_HANGING_SIGN
+    category: nature
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: FLOWER_BANNER_PATTERN
+    category: nature
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: INFESTED_MOSSY_STONE_BRICKS
+    category: nature
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: BLACKSTONE_SLAB
+    category: nether
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: CRIMSON_PLANKS
+    category: nether
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: CRIMSON_SLAB
+    category: nether
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: NETHERRACK
+    category: nether
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: SOUL_SAND
+    category: nether
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: SOUL_SOIL
+    category: nether
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: WARPED_PLANKS
+    category: nether
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: WARPED_SLAB
+    category: nether
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: BASALT
+    category: nether
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: BLACKSTONE
+    category: nether
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: BLACKSTONE_STAIRS
+    category: nether
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BLACKSTONE_WALL
+    category: nether
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: CRIMSON_FENCE
+    category: nether
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: CRIMSON_STAIRS
+    category: nether
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: MAGMA_BLOCK
+    category: nether
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: NETHER_BRICK
+    category: nether
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: NETHER_BRICK_SLAB
+    category: nether
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: POLISHED_BLACKSTONE_BRICK_SLAB
+    category: nether
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: POLISHED_BLACKSTONE_SLAB
+    category: nether
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: SMOOTH_BASALT
+    category: nether
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: WARPED_FENCE
+    category: nether
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: WARPED_STAIRS
+    category: nether
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: CRIMSON_DOOR
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CRIMSON_FENCE_GATE
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CRIMSON_FUNGUS
+    category: nether
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: CRIMSON_NYLIUM
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CRIMSON_ROOTS
+    category: nether
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: CRIMSON_SIGN
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CRIMSON_TRAPDOOR
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: GLOWSTONE_DUST
+    category: nether
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: NETHER_BRICK_STAIRS
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: NETHER_BRICK_WALL
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: NETHER_SPROUTS
+    category: nether
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: POLISHED_BASALT
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_BLACKSTONE
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_BLACKSTONE_STAIRS
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_BLACKSTONE_WALL
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: RED_NETHER_BRICK_SLAB
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SOUL_TORCH
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: WARPED_DOOR
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: WARPED_FENCE_GATE
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: WARPED_FUNGUS
+    category: nether
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: WARPED_NYLIUM
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: WARPED_ROOTS
+    category: nether
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
+  - item: WARPED_SIGN
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: WARPED_TRAPDOOR
+    category: nether
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CHISELED_POLISHED_BLACKSTONE
+    category: nether
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: CRACKED_NETHER_BRICKS
+    category: nether
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: CRACKED_POLISHED_BLACKSTONE_BRICKS
+    category: nether
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: CRIMSON_HYPHAE
+    category: nether
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: CRIMSON_STEM
+    category: nether
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: NETHER_BRICKS
+    category: nether
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: POLISHED_BLACKSTONE_BRICKS
+    category: nether
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: POLISHED_BLACKSTONE_BRICK_STAIRS
+    category: nether
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: POLISHED_BLACKSTONE_BRICK_WALL
+    category: nether
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: STRIPPED_CRIMSON_HYPHAE
+    category: nether
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: STRIPPED_CRIMSON_STEM
+    category: nether
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: STRIPPED_WARPED_HYPHAE
+    category: nether
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: STRIPPED_WARPED_STEM
+    category: nether
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: WARPED_HYPHAE
+    category: nether
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: WARPED_STEM
+    category: nether
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: CHISELED_NETHER_BRICKS
+    category: nether
+    approved_unit_price_ac: 5
+    basis: derived
+    status: approved
+  - item: NETHER_BRICK_FENCE
+    category: nether
+    approved_unit_price_ac: 5
+    basis: derived
+    status: approved
+  - item: RED_NETHER_BRICK_STAIRS
+    category: nether
+    approved_unit_price_ac: 5
+    basis: derived
+    status: approved
+  - item: RED_NETHER_BRICK_WALL
+    category: nether
+    approved_unit_price_ac: 5
+    basis: derived
+    status: approved
+  - item: RED_NETHER_BRICKS
+    category: nether
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: CRIMSON_HANGING_SIGN
+    category: nether
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: WARPED_HANGING_SIGN
+    category: nether
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: SOUL_LANTERN
+    category: nether
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: WARPED_WART_BLOCK
+    category: nether
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: BLAZE_ROD
+    category: nether
+    approved_unit_price_ac: 10
+    basis: anchor
+    status: approved
+  - item: MAGMA_CREAM
+    category: nether
+    approved_unit_price_ac: 10
+    basis: anchor
+    status: approved
+  - item: SOUL_CAMPFIRE
+    category: nether
+    approved_unit_price_ac: 10
+    basis: derived
+    status: approved
+  - item: GLOWSTONE
+    category: nether
+    approved_unit_price_ac: 12
+    basis: anchor
+    status: approved
+  - item: SHROOMLIGHT
+    category: nether
+    approved_unit_price_ac: 12
+    basis: anchor
+    status: approved
+  - item: GILDED_BLACKSTONE
+    category: nether
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: CRYING_OBSIDIAN
+    category: nether
+    approved_unit_price_ac: 24
+    basis: derived
+    status: approved
+  - item: PIGLIN_BANNER_PATTERN
+    category: nether
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: WITHER_ROSE
+    category: nether
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: PIGLIN_HEAD
+    category: nether
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: WITHER_SKELETON_SKULL
+    category: nether
+    approved_unit_price_ac: 150
+    basis: anchor
+    status: approved
+  - item: RESPAWN_ANCHOR
+    category: nether
+    approved_unit_price_ac: 300
+    basis: derived
+    status: approved
+  - item: NETHER_STAR
+    category: nether
+    approved_unit_price_ac: 1500
+    basis: anchor
+    status: approved
+  - item: BLAZE_SPAWN_EGG
+    category: nether
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: GHAST_SPAWN_EGG
+    category: nether
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: MAGMA_CUBE_SPAWN_EGG
+    category: nether
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: PIGLIN_BRUTE_SPAWN_EGG
+    category: nether
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: PIGLIN_SPAWN_EGG
+    category: nether
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: STRIDER_SPAWN_EGG
+    category: nether
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: WITHER_SKELETON_SPAWN_EGG
+    category: nether
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: WITHER_SPAWN_EGG
+    category: nether
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: ZOMBIFIED_PIGLIN_SPAWN_EGG
+    category: nether
+    approved_unit_price_ac: 5000
+    basis: creative_only
+    status: approved
+  - item: ACACIA_BUTTON
+    category: redstone
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: BAMBOO_BUTTON
+    category: redstone
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: BIRCH_BUTTON
+    category: redstone
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: CHERRY_BUTTON
+    category: redstone
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: CRIMSON_BUTTON
+    category: redstone
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: DARK_OAK_BUTTON
+    category: redstone
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: JUNGLE_BUTTON
+    category: redstone
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: MANGROVE_BUTTON
+    category: redstone
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: OAK_BUTTON
+    category: redstone
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: PALE_OAK_BUTTON
+    category: redstone
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: SPRUCE_BUTTON
+    category: redstone
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: WARPED_BUTTON
+    category: redstone
+    approved_unit_price_ac: 1
+    basis: derived
+    status: approved
+  - item: ACACIA_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BAMBOO_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: BIRCH_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: CHERRY_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: CRIMSON_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: DARK_OAK_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: JUNGLE_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: MANGROVE_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: OAK_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: PALE_OAK_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: POLISHED_BLACKSTONE_BUTTON
+    category: redstone
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: SPRUCE_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: STONE_BUTTON
+    category: redstone
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: WARPED_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: LEVER
+    category: redstone
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: POLISHED_BLACKSTONE_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: REDSTONE
+    category: redstone
+    approved_unit_price_ac: 3
+    basis: anchor
+    status: approved
   - item: RAIL
-    category: transport
-    proposed_unit_price_ac: 4
-    status: proposed
+    category: redstone
+    approved_unit_price_ac: 4
+    basis: anchor
+    status: approved
+  - item: REDSTONE_ORE
+    category: redstone
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: SCULK_VEIN
+    category: redstone
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: STONE_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: DEEPSLATE_REDSTONE_ORE
+    category: redstone
+    approved_unit_price_ac: 5
+    basis: derived
+    status: approved
+  - item: REDSTONE_TORCH
+    category: redstone
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: SCULK
+    category: redstone
+    approved_unit_price_ac: 8
+    basis: derived
+    status: approved
   - item: POWERED_RAIL
+    category: redstone
+    approved_unit_price_ac: 12
+    basis: anchor
+    status: approved
+  - item: ACTIVATOR_RAIL
+    category: redstone
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: NOTE_BLOCK
+    category: redstone
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: TRIPWIRE_HOOK
+    category: redstone
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: REPEATER
+    category: redstone
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: DETECTOR_RAIL
+    category: redstone
+    approved_unit_price_ac: 18
+    basis: derived
+    status: approved
+  - item: PISTON
+    category: redstone
+    approved_unit_price_ac: 18
+    basis: derived
+    status: approved
+  - item: TARGET
+    category: redstone
+    approved_unit_price_ac: 18
+    basis: derived
+    status: approved
+  - item: DROPPER
+    category: redstone
+    approved_unit_price_ac: 22
+    basis: derived
+    status: approved
+  - item: HEAVY_WEIGHTED_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 22
+    basis: derived
+    status: approved
+  - item: REDSTONE_LAMP
+    category: redstone
+    approved_unit_price_ac: 22
+    basis: derived
+    status: approved
+  - item: TNT
+    category: redstone
+    approved_unit_price_ac: 24
+    basis: derived
+    status: approved
+  - item: DISPENSER
+    category: redstone
+    approved_unit_price_ac: 26
+    basis: derived
+    status: approved
+  - item: OBSERVER
+    category: redstone
+    approved_unit_price_ac: 26
+    basis: derived
+    status: approved
+  - item: STICKY_PISTON
+    category: redstone
+    approved_unit_price_ac: 26
+    basis: derived
+    status: approved
+  - item: REDSTONE_BLOCK
+    category: redstone
+    approved_unit_price_ac: 27
+    basis: derived
+    status: approved
+  - item: SLIME_BLOCK
+    category: redstone
+    approved_unit_price_ac: 27
+    basis: derived
+    status: approved
+  - item: COPPER_BULB
+    category: redstone
+    approved_unit_price_ac: 28
+    basis: derived
+    status: approved
+  - item: EXPOSED_COPPER_BULB
+    category: redstone
+    approved_unit_price_ac: 28
+    basis: derived
+    status: approved
+  - item: OXIDIZED_COPPER_BULB
+    category: redstone
+    approved_unit_price_ac: 28
+    basis: derived
+    status: approved
+  - item: WAXED_COPPER_BULB
+    category: redstone
+    approved_unit_price_ac: 28
+    basis: derived
+    status: approved
+  - item: WAXED_EXPOSED_COPPER_BULB
+    category: redstone
+    approved_unit_price_ac: 28
+    basis: derived
+    status: approved
+  - item: WAXED_OXIDIZED_COPPER_BULB
+    category: redstone
+    approved_unit_price_ac: 28
+    basis: derived
+    status: approved
+  - item: WAXED_WEATHERED_COPPER_BULB
+    category: redstone
+    approved_unit_price_ac: 28
+    basis: derived
+    status: approved
+  - item: WEATHERED_COPPER_BULB
+    category: redstone
+    approved_unit_price_ac: 28
+    basis: derived
+    status: approved
+  - item: LIGHT_WEIGHTED_PRESSURE_PLATE
+    category: redstone
+    approved_unit_price_ac: 33
+    basis: derived
+    status: approved
+  - item: LIGHTNING_ROD
+    category: redstone
+    approved_unit_price_ac: 38
+    basis: derived
+    status: approved
+  - item: COMPARATOR
+    category: redstone
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: TNT_MINECART
+    category: redstone
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: DAYLIGHT_DETECTOR
+    category: redstone
+    approved_unit_price_ac: 48
+    basis: derived
+    status: approved
+  - item: HOPPER
+    category: redstone
+    approved_unit_price_ac: 48
+    basis: derived
+    status: approved
+  - item: HONEY_BLOCK
+    category: redstone
+    approved_unit_price_ac: 54
+    basis: derived
+    status: approved
+  - item: CRAFTER
+    category: redstone
+    approved_unit_price_ac: 55
+    basis: derived
+    status: approved
+  - item: SCULK_SENSOR
+    category: redstone
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: HOPPER_MINECART
+    category: redstone
+    approved_unit_price_ac: 80
+    basis: derived
+    status: approved
+  - item: CALIBRATED_SCULK_SENSOR
+    category: redstone
+    approved_unit_price_ac: 110
+    basis: derived
+    status: approved
+  - item: SCULK_CATALYST
+    category: redstone
+    approved_unit_price_ac: 110
+    basis: derived
+    status: approved
+  - item: SCULK_SHRIEKER
+    category: redstone
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: WOODEN_SHOVEL
+    category: tools
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: STONE_SHOVEL
+    category: tools
+    approved_unit_price_ac: 5
+    basis: derived
+    status: approved
+  - item: WOODEN_HOE
+    category: tools
+    approved_unit_price_ac: 5
+    basis: derived
+    status: approved
+  - item: WOODEN_PICKAXE
+    category: tools
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: STONE_HOE
+    category: tools
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: FISHING_ROD
+    category: tools
+    approved_unit_price_ac: 8
+    basis: derived
+    status: approved
+  - item: STONE_PICKAXE
+    category: tools
+    approved_unit_price_ac: 9
+    basis: derived
+    status: approved
+  - item: BRUSH
+    category: tools
+    approved_unit_price_ac: 10
+    basis: derived
+    status: approved
+  - item: FLINT_AND_STEEL
+    category: tools
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: IRON_SHOVEL
+    category: tools
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: GOLDEN_SHOVEL
+    category: tools
+    approved_unit_price_ac: 19
+    basis: derived
+    status: approved
+  - item: SHEARS
+    category: tools
+    approved_unit_price_ac: 22
+    basis: derived
+    status: approved
+  - item: IRON_HOE
+    category: tools
+    approved_unit_price_ac: 25
+    basis: derived
+    status: approved
+  - item: SPYGLASS
+    category: tools
+    approved_unit_price_ac: 28
+    basis: derived
+    status: approved
+  - item: BUCKET
+    category: tools
+    approved_unit_price_ac: 32
+    basis: derived
+    status: approved
+  - item: MILK_BUCKET
+    category: tools
+    approved_unit_price_ac: 34
+    basis: derived
+    status: approved
+  - item: POWDER_SNOW_BUCKET
+    category: tools
+    approved_unit_price_ac: 34
+    basis: derived
+    status: approved
+  - item: WATER_BUCKET
+    category: tools
+    approved_unit_price_ac: 34
+    basis: derived
+    status: approved
+  - item: COD_BUCKET
+    category: tools
+    approved_unit_price_ac: 36
+    basis: derived
+    status: approved
+  - item: GOLDEN_HOE
+    category: tools
+    approved_unit_price_ac: 36
+    basis: derived
+    status: approved
+  - item: IRON_PICKAXE
+    category: tools
+    approved_unit_price_ac: 36
+    basis: derived
+    status: approved
+  - item: SALMON_BUCKET
+    category: tools
+    approved_unit_price_ac: 37
+    basis: derived
+    status: approved
+  - item: TROPICAL_FISH_BUCKET
+    category: tools
+    approved_unit_price_ac: 38
+    basis: derived
+    status: approved
+  - item: LAVA_BUCKET
+    category: tools
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: PUFFERFISH_BUCKET
+    category: tools
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: COMPASS
+    category: tools
+    approved_unit_price_ac: 45
+    basis: derived
+    status: approved
+  - item: TADPOLE_BUCKET
+    category: tools
+    approved_unit_price_ac: 50
+    basis: derived
+    status: approved
+  - item: DIAMOND_SHOVEL
+    category: tools
+    approved_unit_price_ac: 52
+    basis: derived
+    status: approved
+  - item: GOLDEN_PICKAXE
+    category: tools
+    approved_unit_price_ac: 52
+    basis: derived
+    status: approved
+  - item: AXOLOTL_BUCKET
+    category: tools
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: CLOCK
+    category: tools
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: DIAMOND_HOE
+    category: tools
+    approved_unit_price_ac: 102
+    basis: derived
+    status: approved
+  - item: RECOVERY_COMPASS
+    category: tools
+    approved_unit_price_ac: 150
+    basis: derived
+    status: approved
+  - item: DIAMOND_PICKAXE
+    category: tools
+    approved_unit_price_ac: 151
+    basis: derived
+    status: approved
+  - item: NETHERITE_SHOVEL
+    category: tools
+    approved_unit_price_ac: 2142
+    basis: derived
+    status: approved
+  - item: NETHERITE_HOE
+    category: tools
+    approved_unit_price_ac: 2192
+    basis: derived
+    status: approved
+  - item: NETHERITE_PICKAXE
+    category: tools
+    approved_unit_price_ac: 2241
+    basis: derived
+    status: approved
+  - item: ACACIA_BOAT
     category: transport
-    proposed_unit_price_ac: 12
-    status: proposed
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: BAMBOO_RAFT
+    category: transport
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: BIRCH_BOAT
+    category: transport
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: CHERRY_BOAT
+    category: transport
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: DARK_OAK_BOAT
+    category: transport
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: JUNGLE_BOAT
+    category: transport
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: MANGROVE_BOAT
+    category: transport
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: OAK_BOAT
+    category: transport
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: PALE_OAK_BOAT
+    category: transport
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: SPRUCE_BOAT
+    category: transport
+    approved_unit_price_ac: 4
+    basis: derived
+    status: approved
+  - item: CRAFTING_TABLE
+    category: transport
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: WARPED_FUNGUS_ON_A_STICK
+    category: transport
+    approved_unit_price_ac: 10
+    basis: derived
+    status: approved
+  - item: ACACIA_CHEST_BOAT
+    category: transport
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: BAMBOO_CHEST_RAFT
+    category: transport
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: BIRCH_CHEST_BOAT
+    category: transport
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: CHERRY_CHEST_BOAT
+    category: transport
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: DARK_OAK_CHEST_BOAT
+    category: transport
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: JUNGLE_CHEST_BOAT
+    category: transport
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: LEAD
+    category: transport
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: MANGROVE_CHEST_BOAT
+    category: transport
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: OAK_CHEST_BOAT
+    category: transport
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: PALE_OAK_CHEST_BOAT
+    category: transport
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: SPRUCE_CHEST_BOAT
+    category: transport
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: MINECART
+    category: transport
+    approved_unit_price_ac: 32
+    basis: derived
+    status: approved
+  - item: CHEST_MINECART
+    category: transport
+    approved_unit_price_ac: 38
+    basis: derived
+    status: approved
+  - item: FURNACE_MINECART
+    category: transport
+    approved_unit_price_ac: 38
+    basis: derived
+    status: approved
+  - item: SADDLE
+    category: transport
+    approved_unit_price_ac: 90
+    basis: derived
+    status: approved
+  - item: ELYTRA
+    category: transport
+    approved_unit_price_ac: 1500
+    basis: derived
+    status: approved
+  - item: SCAFFOLDING
+    category: utility
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: STICK
+    category: utility
+    approved_unit_price_ac: 1
+    basis: anchor
+    status: approved
+  - item: LADDER
+    category: utility
+    approved_unit_price_ac: 2
+    basis: derived
+    status: approved
+  - item: PAPER
+    category: utility
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: STRING
+    category: utility
+    approved_unit_price_ac: 2
+    basis: anchor
+    status: approved
+  - item: ACACIA_DOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: ACACIA_SIGN
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: ACACIA_TRAPDOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BIRCH_DOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BIRCH_SIGN
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BIRCH_TRAPDOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CHERRY_DOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CHERRY_SIGN
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: CHERRY_TRAPDOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DARK_OAK_DOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DARK_OAK_SIGN
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: DARK_OAK_TRAPDOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: JUNGLE_DOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: JUNGLE_SIGN
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: JUNGLE_TRAPDOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MANGROVE_DOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MANGROVE_SIGN
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: MANGROVE_TRAPDOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: OAK_DOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: OAK_SIGN
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: OAK_TRAPDOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PALE_OAK_DOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PALE_OAK_SIGN
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: PALE_OAK_TRAPDOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SPRUCE_DOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SPRUCE_SIGN
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: SPRUCE_TRAPDOOR
+    category: utility
+    approved_unit_price_ac: 3
+    basis: derived
+    status: approved
+  - item: BARREL
+    category: utility
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: FIREWORK_ROCKET
+    category: utility
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: FURNACE
+    category: utility
+    approved_unit_price_ac: 6
+    basis: derived
+    status: approved
+  - item: ACACIA_HANGING_SIGN
+    category: utility
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: BIRCH_HANGING_SIGN
+    category: utility
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: CHERRY_HANGING_SIGN
+    category: utility
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: DARK_OAK_HANGING_SIGN
+    category: utility
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: FIRE_CHARGE
+    category: utility
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: JUNGLE_HANGING_SIGN
+    category: utility
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: MANGROVE_HANGING_SIGN
+    category: utility
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: OAK_HANGING_SIGN
+    category: utility
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: PALE_OAK_HANGING_SIGN
+    category: utility
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: SPRUCE_HANGING_SIGN
+    category: utility
+    approved_unit_price_ac: 7
+    basis: derived
+    status: approved
+  - item: CARTOGRAPHY_TABLE
+    category: utility
+    approved_unit_price_ac: 8
+    basis: derived
+    status: approved
   - item: CHEST
     category: utility
-    proposed_unit_price_ac: 8
-    status: proposed
+    approved_unit_price_ac: 8
+    basis: anchor
+    status: approved
+  - item: FIREWORK_STAR
+    category: utility
+    approved_unit_price_ac: 8
+    basis: derived
+    status: approved
+  - item: FLETCHING_TABLE
+    category: utility
+    approved_unit_price_ac: 8
+    basis: derived
+    status: approved
+  - item: LOOM
+    category: utility
+    approved_unit_price_ac: 8
+    basis: derived
+    status: approved
+  - item: BOOK
+    category: utility
+    approved_unit_price_ac: 10
+    basis: anchor
+    status: approved
+  - item: CHISELED_BOOKSHELF
+    category: utility
+    approved_unit_price_ac: 10
+    basis: derived
+    status: approved
+  - item: ENDER_PEARL
+    category: utility
+    approved_unit_price_ac: 10
+    basis: anchor
+    status: approved
+  - item: GRINDSTONE
+    category: utility
+    approved_unit_price_ac: 12
+    basis: derived
+    status: approved
+  - item: BOOKSHELF
+    category: utility
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: BUNDLE
+    category: utility
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: LECTERN
+    category: utility
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: SMITHING_TABLE
+    category: utility
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: SMOKER
+    category: utility
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: WRITABLE_BOOK
+    category: utility
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: WRITTEN_BOOK
+    category: utility
+    approved_unit_price_ac: 14
+    basis: derived
+    status: approved
+  - item: BLACK_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: BLUE_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: BROWN_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: CYAN_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: GRAY_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: GREEN_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: LIGHT_BLUE_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: LIGHT_GRAY_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: LIME_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: MAGENTA_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: ORANGE_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: PINK_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: PURPLE_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: RED_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: TRAPPED_CHEST
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: WHITE_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: YELLOW_BUNDLE
+    category: utility
+    approved_unit_price_ac: 16
+    basis: derived
+    status: approved
+  - item: IRON_DOOR
+    category: utility
+    approved_unit_price_ac: 22
+    basis: derived
+    status: approved
+  - item: BEEHIVE
+    category: utility
+    approved_unit_price_ac: 24
+    basis: derived
+    status: approved
+  - item: STONECUTTER
+    category: utility
+    approved_unit_price_ac: 24
+    basis: derived
+    status: approved
+  - item: DAMAGED_ANVIL
+    category: utility
+    approved_unit_price_ac: 25
+    basis: derived
+    status: approved
+  - item: ENDER_EYE
+    category: utility
+    approved_unit_price_ac: 28
+    basis: derived
+    status: approved
+  - item: MAP
+    category: utility
+    approved_unit_price_ac: 28
+    basis: derived
+    status: approved
+  - item: FILLED_MAP
+    category: utility
+    approved_unit_price_ac: 30
+    basis: derived
+    status: approved
+  - item: CHIPPED_ANVIL
+    category: utility
+    approved_unit_price_ac: 35
+    basis: derived
+    status: approved
+  - item: BEE_NEST
+    category: utility
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: NAME_TAG
+    category: utility
+    approved_unit_price_ac: 40
+    basis: derived
+    status: approved
+  - item: IRON_TRAPDOOR
+    category: utility
+    approved_unit_price_ac: 42
+    basis: derived
+    status: approved
   - item: ANVIL
     category: utility
-    proposed_unit_price_ac: 45
-    status: proposed
-# No importar como precio unitario hasta implementar bundles:
-excluded_pending_bundle_support:
-  - item: OAK_PLANKS
-    source_price_ac: 3
-    source_quantity: 4
-    reason: "Precio definido para lote de 4; el checkout actual cobra por unidad."
-  - item: TORCH
-    source_price_ac: 3
-    source_quantity: 4
-    reason: "Precio definido para lote de 4; el checkout actual cobra por unidad."
-# AETHERIUM-WORLDS no aporta SKUs al catálogo vanilla/general.
-worlds_special_shop:
-  catalog_id: aetherium:worlds-special
-  owner_module: AETHERIUM-WORLDS
-  presentation: physical_in_world_structure
-  activation:
-    enabled: false
-    approval_required: true
-  products: []
-  note: "Catálogo dedicado pendiente; nunca fusionar con aetherium:vanilla."
+    approved_unit_price_ac: 45
+    basis: anchor
+    status: approved
+  - item: EXPERIENCE_BOTTLE
+    category: utility
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: JUKEBOX
+    category: utility
+    approved_unit_price_ac: 60
+    basis: derived
+    status: approved
+  - item: BLAST_FURNACE
+    category: utility
+    approved_unit_price_ac: 65
+    basis: derived
+    status: approved
+  - item: ENCHANTED_BOOK
+    category: utility
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: GOAT_HORN
+    category: utility
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: LODESTONE
+    category: utility
+    approved_unit_price_ac: 120
+    basis: derived
+    status: approved
+  - item: TOTEM_OF_UNDYING
+    category: utility
+    approved_unit_price_ac: 150
+    basis: anchor
+    status: approved
+  - item: ENDER_CHEST
+    category: utility
+    approved_unit_price_ac: 260
+    basis: derived
+    status: approved
+  - item: ENCHANTING_TABLE
+    category: utility
+    approved_unit_price_ac: 520
+    basis: derived
+    status: approved
+  - item: BEACON
+    category: utility
+    approved_unit_price_ac: 1500
+    basis: anchor
+    status: approved

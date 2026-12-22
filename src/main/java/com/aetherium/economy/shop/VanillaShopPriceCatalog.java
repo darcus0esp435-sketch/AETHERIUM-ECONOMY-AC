@@ -21,6 +21,7 @@ public final class VanillaShopPriceCatalog {
     public Map<String, Long> loadAndApply() throws Exception {
         File file = new File(plugin.getDataFolder(), "vanilla-shop-prices.yml");
         if (!file.exists()) plugin.saveResource("vanilla-shop-prices.yml", false);
+        else upgradeInactiveDraft(file);
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
         if (!yaml.getBoolean("activation.enabled", false)) {
             market.replaceItemBasePrices(VanillaShopBridge.SHOP_ID, Map.of());
@@ -49,5 +50,34 @@ public final class VanillaShopPriceCatalog {
         market.replaceItemBasePrices(VanillaShopBridge.SHOP_ID, prices);
         plugin.getLogger().info("Precios aprobados cargados: " + prices.size() + " SKU(s).");
         return Map.copyOf(prices);
+    }
+
+    /**
+     * saveResource(..., false) never overwrites, so servers keep an old draft forever. If the on-disk file is an
+     * inactive draft with an older catalog_revision, back it up and replace it with the bundled one. Files that are
+     * active/approved (i.e. possibly edited by an admin) are never touched.
+     */
+    private void upgradeInactiveDraft(File file) {
+        try {
+            YamlConfiguration disk = YamlConfiguration.loadConfiguration(file);
+            if (disk.getBoolean("activation.enabled", false)) return;
+            int diskRev = disk.getInt("catalog_revision", 0);
+            int bundledRev;
+            try (var in = plugin.getResource("vanilla-shop-prices.yml")) {
+                if (in == null) return;
+                bundledRev = YamlConfiguration.loadConfiguration(
+                        new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))
+                        .getInt("catalog_revision", 0);
+            }
+            if (bundledRev <= diskRev) return;
+            File bak = new File(file.getParentFile(), "vanilla-shop-prices.yml.rev" + diskRev + ".bak");
+            java.nio.file.Files.copy(file.toPath(), bak.toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            plugin.saveResource("vanilla-shop-prices.yml", true);
+            plugin.getLogger().info("Catálogo de precios actualizado a revisión " + bundledRev
+                    + " (copia anterior: " + bak.getName() + ").");
+        } catch (Exception ex) {
+            plugin.getLogger().warning("No se pudo actualizar el borrador del catálogo: " + ex.getMessage());
+        }
     }
 }

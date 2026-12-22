@@ -89,3 +89,10 @@ Una oferta guarda el objeto serializado por Paper; si una actualización futura 
 - **Protecciones para ambos lados:** el empleador solo puede rechazar una entrega 2 veces; si no responde en 24 h la entrega se aprueba sola; si nadie acepta (7 días) o el trabajador no entrega en 48 h, la recompensa vuelve al empleador. Cada transición es un cambio atómico de estado: no se puede pagar ni reembolsar dos veces.
 - Las cuentas bloqueadas no operan; un reembolso o pago que no se puede hacer (cuenta bloqueada, saldo máximo) se pospone sin perder dinero. Se avisa a los jugadores conectados.
 - Esquema v6 (tabla `contracts`). Haz copia de `economy.db` antes de actualizar. Configuración en la sección `contracts` de `config.yml`.
+
+## 0.15.0 - Catálogo completo activo y empresas
+- Shop: el catálogo completo de 1.369 precios (Minecraft 1.21.4) viene activado en `vanilla-shop-prices.yml`. **Los precios no están revisados por el Arquitecto**; para volver a los precios base: `activation.enabled: false`.
+- Shop: los ítems solo-creativo (huevos de aparición, bloques infestados, huevo de dragón, llaves de prueba, etc.) ya no se venden.
+- Catálogo: `catalog_revision`. Si el archivo del servidor es un borrador inactivo y más viejo, se guarda como `.bak` y se reemplaza; un archivo activo o editado nunca se toca.
+- Nuevo módulo de empresas (`/empresa`), esquema v7: tesorería compartida, roles dueño/gerente/miembro, invitaciones con vencimiento, tope de pagos de gerentes por 24 h, auditoría, disolución que devuelve la tesorería. La tarifa de fundación se destruye (`COMPANY_FEE`) y la tesorería cuenta como dinero retenido en la comprobación de integridad.
+

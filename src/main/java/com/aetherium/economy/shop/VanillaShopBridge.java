@@ -100,7 +100,8 @@ public final class VanillaShopBridge implements PluginMessageListener {
             return;
         }
         Material material = Material.matchMaterial(item);
-        if (material == null || !material.isItem() || material.isAir() || material.isLegacy()) {
+        if (material == null || !material.isItem() || material.isAir() || material.isLegacy()
+                || isAdminOnly(material) || isCreativeOnly(material)) {
             sendResult(player, false, "Ese material no está disponible en el Shop.");
             return;
         }
@@ -157,11 +158,23 @@ public final class VanillaShopBridge implements PluginMessageListener {
         };
     }
 
+    /** Items obtainable only in creative mode; never sold by the Shop. Package-private for tests. */
+    static boolean isCreativeOnly(Material material) {
+        String n = material.name();
+        if (n.endsWith("_SPAWN_EGG") || n.startsWith("INFESTED_")) return true;
+        return switch (n) {
+            case "DRAGON_EGG", "BUDDING_AMETHYST", "TRIAL_SPAWNER", "VAULT", "TRIAL_KEY",
+                    "OMINOUS_TRIAL_KEY", "FROGSPAWN", "PETRIFIED_OAK_SLAB",
+                    "SUSPICIOUS_SAND", "SUSPICIOUS_GRAVEL" -> true;
+            default -> false;
+        };
+    }
+
     private static List<Material> materials() {
         List<Material> result = new ArrayList<>();
         for (Material material : Material.values()) {
             if (material.isItem() && !material.isAir() && !material.isLegacy()
-                    && !isAdminOnly(material)
+                    && !isAdminOnly(material) && !isCreativeOnly(material)
                     && !material.name().startsWith("DEBUG_")
                     && !material.name().startsWith("LEGACY_")) result.add(material);
         }

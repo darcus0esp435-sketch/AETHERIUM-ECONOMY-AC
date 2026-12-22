@@ -65,3 +65,9 @@ contracts:
   max-active-per-player: 5      # contratos activos como empleador
   delivery-hours: 48            # plazo del trabajador para entregar tras aceptar
   review-hours: 24              # si el empleador no responde, la entrega se aprueba sola
+
+companies:
+  founding-fee-ac: 10000        # tarifa de fundación (se destruye)
+  max-members: 20
+  manager-payout-limit-24h-ac: 100000   # tope de pagos de cada gerente por 24 h (el dueño no tiene tope)
+  invite-minutes: 10

@@ -33,7 +33,7 @@ public final class SqliteStorage {
     }
 
     /** Versión de esquema que esta versión del plugin sabe manejar. */
-    public static final int LATEST_SCHEMA_VERSION = 6;
+    public static final int LATEST_SCHEMA_VERSION = 7;
 
     /** Versión de esquema registrada en la base de datos. */
     public int schemaVersion() throws SQLException {
@@ -58,6 +58,7 @@ public final class SqliteStorage {
         if (version < 4) migrateToV4(connection);
         if (version < 5) migrateToV5(connection);
         if (version < 6) migrateToV6(connection);
+        if (version < 7) migrateToV7(connection);
     }
 
     /**
@@ -143,6 +144,27 @@ public final class SqliteStorage {
             statement.executeUpdate("CREATE TABLE IF NOT EXISTS contracts (id INTEGER PRIMARY KEY AUTOINCREMENT, employer_uuid TEXT NOT NULL, worker_uuid TEXT, description TEXT NOT NULL, reward_ac INTEGER NOT NULL CHECK(reward_ac > 0), status TEXT NOT NULL CHECK(status IN ('OPEN','ACCEPTED','SUBMITTED','COMPLETED','CANCELLED','EXPIRED')), created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, deadline_at INTEGER, submitted_at INTEGER, rejections INTEGER NOT NULL DEFAULT 0, closed_at INTEGER)");
             statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_contracts_status ON contracts(status)");
             statement.executeUpdate("UPDATE economy_schema_version SET version = 6");
+            connection.commit();
+        } catch (SQLException | RuntimeException exception) {
+            connection.rollback();
+            throw exception;
+        } finally {
+            connection.setAutoCommit(true);
+        }
+    }
+
+    /** v7: empresas de jugadores (tesorería compartida, miembros, invitaciones y auditoría). */
+    private void migrateToV7(Connection connection) throws SQLException {
+        connection.setAutoCommit(false);
+        try (Statement statement = connection.createStatement()) {
+            statement.executeUpdate("CREATE TABLE IF NOT EXISTS companies (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, name_key TEXT NOT NULL, owner_uuid TEXT NOT NULL, treasury_ac INTEGER NOT NULL DEFAULT 0 CHECK(treasury_ac >= 0), status TEXT NOT NULL CHECK(status IN ('ACTIVE','DISSOLVED')), created_at INTEGER NOT NULL)");
+            statement.executeUpdate("CREATE UNIQUE INDEX IF NOT EXISTS idx_companies_active_name ON companies(name_key) WHERE status = 'ACTIVE'");
+            statement.executeUpdate("CREATE TABLE IF NOT EXISTS company_members (company_id INTEGER NOT NULL, player_uuid TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('OWNER','MANAGER','MEMBER')), joined_at INTEGER NOT NULL, PRIMARY KEY(company_id, player_uuid))");
+            statement.executeUpdate("CREATE UNIQUE INDEX IF NOT EXISTS idx_company_members_player ON company_members(player_uuid)");
+            statement.executeUpdate("CREATE TABLE IF NOT EXISTS company_invites (company_id INTEGER NOT NULL, player_uuid TEXT NOT NULL, expires_at INTEGER NOT NULL, PRIMARY KEY(company_id, player_uuid))");
+            statement.executeUpdate("CREATE TABLE IF NOT EXISTS company_audit (id INTEGER PRIMARY KEY AUTOINCREMENT, company_id INTEGER NOT NULL, actor_uuid TEXT NOT NULL, kind TEXT NOT NULL, amount_ac INTEGER NOT NULL DEFAULT 0, target_uuid TEXT, created_at INTEGER NOT NULL)");
+            statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_company_audit_actor ON company_audit(company_id, actor_uuid, kind, created_at)");
+            statement.executeUpdate("UPDATE economy_schema_version SET version = 7");
             connection.commit();
         } catch (SQLException | RuntimeException exception) {
             connection.rollback();

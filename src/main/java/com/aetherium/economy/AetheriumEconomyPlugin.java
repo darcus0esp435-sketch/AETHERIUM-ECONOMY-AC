@@ -23,7 +23,9 @@ import com.aetherium.economy.paper.MarketCommands;
 import com.aetherium.economy.auction.AuctionService;
 import com.aetherium.economy.paper.AuctionCommands;
 import com.aetherium.economy.paper.AuctionNetworkBridge;
+import com.aetherium.economy.company.CompanyService;
 import com.aetherium.economy.contract.ContractService;
+import com.aetherium.economy.paper.CompanyCommands;
 import com.aetherium.economy.paper.ContractCommands;
 import com.aetherium.economy.paper.CoinItems;
 import com.aetherium.economy.service.EconomyApiImpl;
@@ -69,6 +71,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     private AuctionCommands auctionCommands;
     private AuctionNetworkBridge auctionNetworkBridge;
     private ContractCommands contractCommands;
+    private CompanyCommands companyCommands;
     private final CommandCompleter completer = new CommandCompleter();
     private File backupDir;
 
@@ -152,6 +155,11 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
                 getConfig().getInt("contracts.max-active-per-player", 5),
                 getConfig().getLong("contracts.delivery-hours", 48) * 3_600_000L,
                 getConfig().getLong("contracts.review-hours", 24) * 3_600_000L, System::currentTimeMillis));
+        companyCommands = new CompanyCommands(this, new CompanyService(storage, maxBalance,
+                getConfig().getLong("companies.founding-fee-ac", 10_000L),
+                getConfig().getInt("companies.max-members", 20),
+                getConfig().getLong("companies.manager-payout-limit-24h-ac", 100_000L),
+                getConfig().getLong("companies.invite-minutes", 10) * 60_000L, System::currentTimeMillis));
         extended = new ExtendedCommands(this, coinService, adminService, integrityService, items, backupDir);
         var report = integrityService.check();
         if (report.ok()) getLogger().info("Integridad económica correcta al iniciar (" + report.accounts() + " cuentas).");
@@ -212,6 +220,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         if (marketCommands != null && marketCommands.handle(sender, command, args)) return true;
         if (auctionCommands != null && auctionCommands.handle(sender, command, args)) return true;
         if (contractCommands != null && contractCommands.handle(sender, command, args)) return true;
+        if (companyCommands != null && companyCommands.handle(sender, command, args)) return true;
         if (command.getName().equalsIgnoreCase("saldo")) {
             if (!(sender instanceof Player player)) { sender.sendMessage("Este comando es solo para jugadores."); return true; }
             UUID id = player.getUniqueId();

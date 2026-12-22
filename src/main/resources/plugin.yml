@@ -39,6 +39,10 @@ commands:
     description: Contratos entre jugadores con recompensa en custodia.
     usage: /contrato crear <recompensa> <descripción> | ver | mis | aceptar|entregar|abandonar|aprobar|rechazar|cancelar <id>
     permission: aetherium.economy.contract
+  empresa:
+    description: Empresas de jugadores con tesorería compartida.
+    usage: /empresa crear|info|lista|invitar|aceptar|salir|expulsar|ascender|degradar|depositar|retirar|pagar|disolver
+    permission: aetherium.economy.company
   banco:
     description: Ahorros bancarios en Aether Coins.
     usage: /banco [saldo] | depositar <cantidad> | retirar <cantidad>
@@ -52,6 +56,9 @@ commands:
     usage: /depositar
     permission: aetherium.economy.coins
 permissions:
+  aetherium.economy.company:
+    description: Usar las empresas.
+    default: true
   aetherium.economy.contract:
     description: Usar los contratos.
     default: true
