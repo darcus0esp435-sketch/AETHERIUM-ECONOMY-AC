@@ -100,8 +100,7 @@ public final class VanillaShopBridge implements PluginMessageListener {
             return;
         }
         Material material = Material.matchMaterial(item);
-        if (material == null || !material.isItem() || material.isAir() || material.isLegacy()
-                || isAdminOnly(material) || isCreativeOnly(material)) {
+        if (!isShopEligible(material)) {
             sendResult(player, false, "Ese material no está disponible en el Shop.");
             return;
         }
@@ -170,13 +169,18 @@ public final class VanillaShopBridge implements PluginMessageListener {
         };
     }
 
+    /** Única regla de elegibilidad compartida por el catálogo, el listado y el checkout. */
+    static boolean isShopEligible(Material material) {
+        return material != null && material.isItem() && !material.isAir() && !material.isLegacy()
+                && !isAdminOnly(material) && !isCreativeOnly(material)
+                && !material.name().startsWith("DEBUG_")
+                && !material.name().startsWith("LEGACY_");
+    }
+
     private static List<Material> materials() {
         List<Material> result = new ArrayList<>();
         for (Material material : Material.values()) {
-            if (material.isItem() && !material.isAir() && !material.isLegacy()
-                    && !isAdminOnly(material) && !isCreativeOnly(material)
-                    && !material.name().startsWith("DEBUG_")
-                    && !material.name().startsWith("LEGACY_")) result.add(material);
+            if (isShopEligible(material)) result.add(material);
         }
         result.sort(Comparator.comparing(Material::name));
         return result;
