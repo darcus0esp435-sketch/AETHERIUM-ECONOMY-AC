@@ -1,23 +1,34 @@
 package com.aetherium.economy.shop;
 
-import org.bukkit.Material;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class VanillaShopBridgeTest {
+    private static boolean eligible(String name) {
+        return VanillaShopBridge.isShopEligibleName(name, true, false, false);
+    }
+
     @Test void shopEligibilityExcludesCreativeAndAdministrativeItems() {
-        assertFalse(VanillaShopBridge.isShopEligible(Material.DRAGON_EGG));
-        assertFalse(VanillaShopBridge.isShopEligible(Material.CREEPER_SPAWN_EGG));
-        assertFalse(VanillaShopBridge.isShopEligible(Material.INFESTED_STONE));
-        assertFalse(VanillaShopBridge.isShopEligible(Material.SPAWNER));
-        assertFalse(VanillaShopBridge.isShopEligible(Material.BEDROCK));
+        assertFalse(eligible("DRAGON_EGG"));
+        assertFalse(eligible("CREEPER_SPAWN_EGG"));
+        assertFalse(eligible("INFESTED_STONE"));
+        assertFalse(eligible("SPAWNER"));
+        assertFalse(eligible("BEDROCK"));
+        assertFalse(eligible("COMMAND_BLOCK"));
     }
 
     @Test void shopEligibilityKeepsSurvivalObtainableItems() {
-        assertTrue(VanillaShopBridge.isShopEligible(Material.DIAMOND));
-        assertTrue(VanillaShopBridge.isShopEligible(Material.NETHERITE_INGOT));
-        assertTrue(VanillaShopBridge.isShopEligible(Material.OAK_PLANKS));
+        assertTrue(eligible("DIAMOND"));
+        assertTrue(eligible("NETHERITE_INGOT"));
+        assertTrue(eligible("OAK_PLANKS"));
+    }
+
+    @Test void shopEligibilityRejectsNonItemsAndInvalidNames() {
+        assertFalse(VanillaShopBridge.isShopEligibleName("DIAMOND", false, false, false));
+        assertFalse(VanillaShopBridge.isShopEligibleName("AIR", true, true, false));
+        assertFalse(VanillaShopBridge.isShopEligibleName("LEGACY_STONE", true, false, true));
+        assertFalse(VanillaShopBridge.isShopEligibleName(null, true, false, false));
     }
 }
