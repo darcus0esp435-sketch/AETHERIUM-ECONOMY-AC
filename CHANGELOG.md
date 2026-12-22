@@ -96,3 +96,7 @@ Una oferta guarda el objeto serializado por Paper; si una actualización futura 
 - Catálogo: `catalog_revision`. Si el archivo del servidor es un borrador inactivo y más viejo, se guarda como `.bak` y se reemplaza; un archivo activo o editado nunca se toca.
 - Nuevo módulo de empresas (`/empresa`), esquema v7: tesorería compartida, roles dueño/gerente/miembro, invitaciones con vencimiento, tope de pagos de gerentes por 24 h, auditoría, disolución que devuelve la tesorería. La tarifa de fundación se destruye (`COMPANY_FEE`) y la tesorería cuenta como dinero retenido en la comprobación de integridad.
 
+## 0.16.0 - Préstamos entre jugadores
+- Nuevo módulo `/prestamo` (esquema v8): el prestamista ofrece y el capital queda retenido; al aceptar, el deudor recibe el capital y devuelve capital + interés fijo. Pagos directos al prestamista, cobro tras el vencimiento (solo lo adeudado y disponible), ofertas que vencen con reembolso. No crea dinero; el capital retenido cuenta en la integridad.
+- Configuración nueva: sección `loans`.
+

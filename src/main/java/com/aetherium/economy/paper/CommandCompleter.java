@@ -28,6 +28,8 @@ public final class CommandCompleter {
                     : args.length == 2 && args[0].equalsIgnoreCase("crear") ? AMOUNTS : List.of();
             case "empresa" -> args.length == 1 ? List.of("crear", "info", "lista", "invitar", "aceptar", "salir", "expulsar", "ascender", "degradar", "depositar", "retirar", "pagar", "disolver")
                     : List.of();
+            case "prestamo" -> args.length == 1 ? List.of("ofrecer", "mis", "aceptar", "rechazar", "cancelar", "pagar", "cobrar")
+                    : args.length == 2 && args[0].equalsIgnoreCase("ofrecer") ? players() : List.of();
             case "contrato" -> args.length == 1 ? List.of("crear", "ver", "mis", "aceptar", "entregar", "abandonar", "aprobar", "rechazar", "cancelar")
                     : args.length == 2 && args[0].equalsIgnoreCase("crear") ? AMOUNTS : List.of();
             case "economia" -> economiaOptions(sender, args);

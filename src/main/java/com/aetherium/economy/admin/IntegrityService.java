@@ -28,7 +28,8 @@ public final class IntegrityService {
             long banked = scalar(c, "SELECT COALESCE(SUM(balance_ac), 0) FROM bank_accounts");
             long held = scalar(c, "SELECT COALESCE(SUM(current_bid_ac), 0) FROM auctions WHERE status = 'ACTIVE'")
                     + scalar(c, "SELECT COALESCE(SUM(reward_ac), 0) FROM contracts WHERE status IN ('OPEN', 'ACCEPTED', 'SUBMITTED')")
-                    + scalar(c, "SELECT COALESCE(SUM(treasury_ac), 0) FROM companies");
+                    + scalar(c, "SELECT COALESCE(SUM(treasury_ac), 0) FROM companies")
+                    + scalar(c, "SELECT COALESCE(SUM(principal_ac), 0) FROM loans WHERE status = 'OFFERED'");
             long outstanding = scalar(c, "SELECT COALESCE(SUM(value_ac), 0) FROM economy_coins WHERE status = 'ISSUED'");
             long minted = scalar(c, "SELECT COALESCE(SUM(amount_ac), 0) FROM economy_transactions WHERE transaction_type IN ('MINT', 'STARTING_BALANCE', 'LEGACY_BASELINE', 'BANK_INTEREST')");
             long burned = scalar(c, "SELECT COALESCE(SUM(amount_ac), 0) FROM economy_transactions WHERE transaction_type IN ('BURN', 'MARKET_TAX', 'COMPANY_FEE')");

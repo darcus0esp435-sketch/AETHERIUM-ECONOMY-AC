@@ -33,7 +33,7 @@ public final class SqliteStorage {
     }
 
     /** Versión de esquema que esta versión del plugin sabe manejar. */
-    public static final int LATEST_SCHEMA_VERSION = 7;
+    public static final int LATEST_SCHEMA_VERSION = 8;
 
     /** Versión de esquema registrada en la base de datos. */
     public int schemaVersion() throws SQLException {
@@ -59,6 +59,7 @@ public final class SqliteStorage {
         if (version < 5) migrateToV5(connection);
         if (version < 6) migrateToV6(connection);
         if (version < 7) migrateToV7(connection);
+        if (version < 8) migrateToV8(connection);
     }
 
     /**
@@ -165,6 +166,22 @@ public final class SqliteStorage {
             statement.executeUpdate("CREATE TABLE IF NOT EXISTS company_audit (id INTEGER PRIMARY KEY AUTOINCREMENT, company_id INTEGER NOT NULL, actor_uuid TEXT NOT NULL, kind TEXT NOT NULL, amount_ac INTEGER NOT NULL DEFAULT 0, target_uuid TEXT, created_at INTEGER NOT NULL)");
             statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_company_audit_actor ON company_audit(company_id, actor_uuid, kind, created_at)");
             statement.executeUpdate("UPDATE economy_schema_version SET version = 7");
+            connection.commit();
+        } catch (SQLException | RuntimeException exception) {
+            connection.rollback();
+            throw exception;
+        } finally {
+            connection.setAutoCommit(true);
+        }
+    }
+
+    /** v8: préstamos entre jugadores (el capital ofrecido queda retenido dentro de la oferta). */
+    private void migrateToV8(Connection connection) throws SQLException {
+        connection.setAutoCommit(false);
+        try (Statement statement = connection.createStatement()) {
+            statement.executeUpdate("CREATE TABLE IF NOT EXISTS loans (id INTEGER PRIMARY KEY AUTOINCREMENT, lender_uuid TEXT NOT NULL, borrower_uuid TEXT NOT NULL, principal_ac INTEGER NOT NULL CHECK(principal_ac > 0), total_due_ac INTEGER NOT NULL CHECK(total_due_ac >= principal_ac), repaid_ac INTEGER NOT NULL DEFAULT 0 CHECK(repaid_ac >= 0), term_days INTEGER NOT NULL, status TEXT NOT NULL CHECK(status IN ('OFFERED','ACTIVE','REPAID','DEFAULTED','CANCELLED')), created_at INTEGER NOT NULL, offer_expires_at INTEGER NOT NULL, accepted_at INTEGER, due_at INTEGER, closed_at INTEGER)");
+            statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_loans_status ON loans(status)");
+            statement.executeUpdate("UPDATE economy_schema_version SET version = 8");
             connection.commit();
         } catch (SQLException | RuntimeException exception) {
             connection.rollback();

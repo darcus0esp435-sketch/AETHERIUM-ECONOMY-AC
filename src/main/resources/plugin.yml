@@ -43,6 +43,10 @@ commands:
     description: Empresas de jugadores con tesorería compartida.
     usage: /empresa crear|info|lista|invitar|aceptar|salir|expulsar|ascender|degradar|depositar|retirar|pagar|disolver
     permission: aetherium.economy.company
+  prestamo:
+    description: Préstamos entre jugadores con capital en custodia.
+    usage: /prestamo ofrecer <jugador> <monto> <interes%> <dias> | mis | aceptar|rechazar|cancelar <id> | pagar <id> <monto> | cobrar <id>
+    permission: aetherium.economy.loan
   banco:
     description: Ahorros bancarios en Aether Coins.
     usage: /banco [saldo] | depositar <cantidad> | retirar <cantidad>
@@ -56,6 +60,9 @@ commands:
     usage: /depositar
     permission: aetherium.economy.coins
 permissions:
+  aetherium.economy.loan:
+    description: Usar los préstamos.
+    default: true
   aetherium.economy.company:
     description: Usar las empresas.
     default: true

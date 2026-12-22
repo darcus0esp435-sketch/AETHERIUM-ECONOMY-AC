@@ -26,6 +26,8 @@ import com.aetherium.economy.paper.AuctionNetworkBridge;
 import com.aetherium.economy.company.CompanyService;
 import com.aetherium.economy.contract.ContractService;
 import com.aetherium.economy.paper.CompanyCommands;
+import com.aetherium.economy.loan.LoanService;
+import com.aetherium.economy.paper.LoanCommands;
 import com.aetherium.economy.paper.ContractCommands;
 import com.aetherium.economy.paper.CoinItems;
 import com.aetherium.economy.service.EconomyApiImpl;
@@ -72,6 +74,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     private AuctionNetworkBridge auctionNetworkBridge;
     private ContractCommands contractCommands;
     private CompanyCommands companyCommands;
+    private LoanCommands loanCommands;
     private final CommandCompleter completer = new CommandCompleter();
     private File backupDir;
 
@@ -110,6 +113,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         scheduleInterest();
         Bukkit.getScheduler().runTaskTimerAsynchronously(this, () -> auctionCommands.settleAndNotify(), 600L, 600L);
         Bukkit.getScheduler().runTaskTimerAsynchronously(this, () -> contractCommands.settleAndNotify(), 1200L, 1200L);
+        Bukkit.getScheduler().runTaskTimerAsynchronously(this, () -> loanCommands.settleAndNotify(), 1200L, 1200L);
         Bukkit.getScheduler().runTaskTimerAsynchronously(this, () -> {
             try { playerMarket.expireOverdue(); } catch (Exception ex) { getLogger().warning("No se pudieron vencer ofertas: " + ex.getMessage()); }
         }, 1200L, 6000L);
@@ -160,6 +164,11 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
                 getConfig().getInt("companies.max-members", 20),
                 getConfig().getLong("companies.manager-payout-limit-24h-ac", 100_000L),
                 getConfig().getLong("companies.invite-minutes", 10) * 60_000L, System::currentTimeMillis));
+        loanCommands = new LoanCommands(this, new LoanService(storage, maxBalance,
+                getConfig().getInt("loans.max-interest-bps", 3000),
+                getConfig().getInt("loans.max-days", 30),
+                getConfig().getInt("loans.max-active-as-borrower", 3),
+                getConfig().getLong("loans.offer-hours", 24) * 3_600_000L, System::currentTimeMillis));
         extended = new ExtendedCommands(this, coinService, adminService, integrityService, items, backupDir);
         var report = integrityService.check();
         if (report.ok()) getLogger().info("Integridad económica correcta al iniciar (" + report.accounts() + " cuentas).");
@@ -221,6 +230,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         if (auctionCommands != null && auctionCommands.handle(sender, command, args)) return true;
         if (contractCommands != null && contractCommands.handle(sender, command, args)) return true;
         if (companyCommands != null && companyCommands.handle(sender, command, args)) return true;
+        if (loanCommands != null && loanCommands.handle(sender, command, args)) return true;
         if (command.getName().equalsIgnoreCase("saldo")) {
             if (!(sender instanceof Player player)) { sender.sendMessage("Este comando es solo para jugadores."); return true; }
             UUID id = player.getUniqueId();

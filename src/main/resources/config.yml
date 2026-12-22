@@ -71,3 +71,9 @@ companies:
   max-members: 20
   manager-payout-limit-24h-ac: 100000   # tope de pagos de cada gerente por 24 h (el dueño no tiene tope)
   invite-minutes: 10
+
+loans:
+  max-interest-bps: 3000        # interés fijo máximo (3000 = 30 %)
+  max-days: 30
+  max-active-as-borrower: 3
+  offer-hours: 24               # si el deudor no responde, el capital vuelve al prestamista
