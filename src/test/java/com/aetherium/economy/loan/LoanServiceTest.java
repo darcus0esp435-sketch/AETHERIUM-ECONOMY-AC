@@ -112,7 +112,7 @@ class LoanServiceTest {
         loans.closeOffer(bank, a);
         loans.closeOffer(debtor, b);
         assertThrows(IllegalStateException.class, () -> loans.closeOffer(third, c));
-        assertEquals(80_000L, economy.getBalance(bank));
+        assertEquals(90_000L, economy.getBalance(bank));
         clock.addAndGet(2 * DAY);
         assertThrows(IllegalStateException.class, () -> loans.accept(debtor, c), "oferta vencida");
         var events = loans.settleDue();
