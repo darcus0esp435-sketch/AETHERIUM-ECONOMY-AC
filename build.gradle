@@ -15,6 +15,7 @@ dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'
     implementation 'org.xerial:sqlite-jdbc:3.46.1.0'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testImplementation 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
@@ -35,7 +36,9 @@ test { useJUnitPlatform() }
 
 shadowJar {
     archiveClassifier = ''
-    relocate 'org.sqlite', 'com.aetherium.economy.libs.sqlite'
+    // No se reubica org.sqlite: el driver llama a código nativo (JNI) cuyos símbolos están ligados al
+    // nombre de paquete original; reubicarlo provoca UnsatisfiedLinkError al abrir la base de datos.
+    // CI ejecuta .github/smoke/ShadedJarSmoke.java contra el JAR final para comprobarlo.
 }
 
 build { dependsOn shadowJar }

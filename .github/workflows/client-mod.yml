@@ -1,0 +1,35 @@
+name: Build AETHERIUM Economy Client
+
+on:
+  push:
+    branches: [ main, 'feature/**', 'develop' ]
+    paths: [ 'client-mod/**', 'art/**', 'tools/**', '.github/workflows/client-mod.yml' ]
+  pull_request:
+    branches: [ main ]
+    paths: [ 'client-mod/**', 'art/**', 'tools/**' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  client-mod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.12.1' }
+      - name: Las texturas del mod y del pack coinciden con art/
+        run: |
+          python3 tools/sync_coin_assets.py
+          git diff --exit-code -- client-mod/src/main/resources resourcepack/AETHERIUM-Monedas/assets
+      - name: Build client mod
+        working-directory: client-mod
+        run: gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AETHERIUM-ECONOMY-CLIENT-${{ github.sha }}
+          path: client-mod/build/libs/*.jar
+          if-no-files-found: error

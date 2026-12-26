@@ -27,12 +27,26 @@ public final class EconomyService {
         }
     }
 
+    /** Crea la cuenta si no existe. El saldo inicial, si lo hay, queda registrado en el libro como STARTING_BALANCE. */
     public void ensureAccount(UUID playerId, long startingBalance) throws SQLException {
         if (startingBalance < 0 || startingBalance > maxBalance) throw new IllegalArgumentException("Saldo inicial inválido");
-        try (Connection connection = storage.open(); PreparedStatement statement = connection.prepareStatement("INSERT OR IGNORE INTO economy_accounts(uuid, balance_ac) VALUES(?, ?)")) {
-            statement.setString(1, playerId.toString());
-            statement.setLong(2, startingBalance);
-            statement.executeUpdate();
+        try (Connection connection = storage.open()) {
+            connection.setAutoCommit(false);
+            try {
+                boolean created;
+                try (PreparedStatement statement = connection.prepareStatement("INSERT OR IGNORE INTO economy_accounts(uuid, balance_ac) VALUES(?, ?)")) {
+                    statement.setString(1, playerId.toString());
+                    statement.setLong(2, startingBalance);
+                    created = statement.executeUpdate() == 1;
+                }
+                if (created && startingBalance > 0) AccountGuard.ledger(connection, "STARTING_BALANCE", null, playerId, startingBalance, "starting-balance");
+                connection.commit();
+            } catch (Exception exception) {
+                connection.rollback();
+                if (exception instanceof SQLException sqlException) throw sqlException;
+                if (exception instanceof RuntimeException runtimeException) throw runtimeException;
+                throw new SQLException("Falló la creación de la cuenta", exception);
+            } finally { connection.setAutoCommit(true); }
         }
     }
 
@@ -45,6 +59,8 @@ public final class EconomyService {
             try {
                 ensureAccountInTransaction(connection, source);
                 ensureAccountInTransaction(connection, target);
+                AccountGuard.requireActive(connection, source);
+                AccountGuard.requireActive(connection, target);
                 try (PreparedStatement debit = connection.prepareStatement("UPDATE economy_accounts SET balance_ac = balance_ac - ?, updated_at = CURRENT_TIMESTAMP WHERE uuid = ? AND balance_ac >= ?")) {
                     debit.setLong(1, amount); debit.setString(2, source.toString()); debit.setLong(3, amount);
                     if (debit.executeUpdate() != 1) throw new IllegalStateException("Saldo insuficiente");
