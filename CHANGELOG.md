@@ -100,3 +100,10 @@ Una oferta guarda el objeto serializado por Paper; si una actualización futura 
 - Nuevo módulo `/prestamo` (esquema v8): el prestamista ofrece y el capital queda retenido; al aceptar, el deudor recibe el capital y devuelve capital + interés fijo. Pagos directos al prestamista, cobro tras el vencimiento (solo lo adeudado y disponible), ofertas que vencen con reembolso. No crea dinero; el capital retenido cuenta en la integridad.
 - Configuración nueva: sección `loans`.
 
+
+
+## 0.16.1 - Integración con Visual Comercio
+- El catálogo vanilla `aetherium:vanilla` se prepara al iniciar Economy, sin esperar a que alguien abra `/tienda`. Así AETHERIUM-CONTROL puede mostrar desde el menú Visual todos los materiales y sus precios.
+- Se conserva el stock infinito inicial, los precios aprobados por SKU y la exclusión de objetos solo creativos.
+- Compatibilidad de Casa de subastas con AETHERIUM-VISUAL 0.7.1 mediante el protocolo Paper/Fabric `aetherium:auction_*` v1. Paper mantiene la autoridad sobre pujas, custodia, cobros, impuestos y reclamos.
+- No se modifica la base de datos ni el esquema SQLite en esta actualización.
