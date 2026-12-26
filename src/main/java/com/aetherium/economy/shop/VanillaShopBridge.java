@@ -42,6 +42,9 @@ public final class VanillaShopBridge implements PluginMessageListener {
         try {
             market.registerShop(SHOP_ID, TREASURY, "aetherium-vanilla-shop", 3L, INFINITE_STOCK);
             approvedPrices = new VanillaShopPriceCatalog(plugin, market).loadAndApply();
+            // CONTROL's visual shop reads NpcMarketApi directly. Seed the vanilla catalog on startup,
+            // not only after someone has opened the Paper inventory GUI with /tienda.
+            Bukkit.getScheduler().runTaskAsynchronously(plugin, this::seedCatalog);
         } catch (Exception ex) {
             plugin.getLogger().severe("No se pudo registrar el Shop vanilla: " + ex.getMessage());
         }
@@ -53,21 +56,29 @@ public final class VanillaShopBridge implements PluginMessageListener {
         plugin.getServer().getMessenger().unregisterOutgoingPluginChannel(plugin, RESULT);
     }
 
+    private void seedCatalog() {
+        if (seeded) return;
+        synchronized (this) {
+            if (seeded) return;
+            try {
+                var existing = market.stockSnapshot(SHOP_ID);
+                for (Material material : materials()) {
+                    if (!existing.containsKey(material.name())) {
+                        plugin.shopStock().setStock(SHOP_ID, material.name(), INFINITE_STOCK);
+                    }
+                }
+                seeded = true;
+                plugin.getLogger().info("Catálogo vanilla disponible para CONTROL: " + materials().size() + " materiales.");
+            } catch (Exception ex) {
+                plugin.getLogger().warning("No se pudo preparar el catálogo vanilla: " + ex.getMessage());
+            }
+        }
+    }
+
     public void open(Player player) {
         Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
             try {
-                if (!seeded) {
-                    synchronized (this) {
-                        if (!seeded) {
-                            var existing = market.stockSnapshot(SHOP_ID);
-                            for (Material material : materials()) {
-                                if (!existing.containsKey(material.name()))
-                                    plugin.shopStock().setStock(SHOP_ID, material.name(), INFINITE_STOCK);
-                            }
-                            seeded = true;
-                        }
-                    }
-                }
+                seedCatalog();
                 List<Material> all = materials();
                 for (int start = 0; start < all.size(); start += BATCH) {
                     List<Material> batch = all.subList(start, Math.min(all.size(), start + BATCH));
