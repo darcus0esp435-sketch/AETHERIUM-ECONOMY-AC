@@ -1,6 +1,10 @@
 package com.aetherium.economy;
 
 import com.aetherium.economy.service.EconomyService;
+import com.aetherium.economy.vault.VaultEconomyProvider;
+import com.aetherium.economy.bridge.VisualsEconomyBridge;
+import net.milkbowl.vault.economy.Economy;
+import org.bukkit.plugin.ServicePriority;
 import com.aetherium.economy.storage.SqliteStorage;
 import com.aetherium.economy.shop.ShopPricingService;
 import com.aetherium.economy.shop.ShopStockService;
@@ -43,7 +47,6 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import java.lang.reflect.Method;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -54,6 +57,8 @@ import java.util.UUID;
 public final class AetheriumEconomyPlugin extends JavaPlugin {
     private SqliteStorage storage;
     private EconomyService economy;
+    private VaultEconomyProvider vaultEconomyProvider;
+    private VisualsEconomyBridge visualsEconomyBridge;
     private ShopStockService shopStock;
     private final ShopPricingService shopPricing = new ShopPricingService();
     private NpcShopQuoteService npcShopQuotes;
@@ -107,6 +112,15 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         vanillaShopGui = new VanillaShopGui(this, npcMarket);
         getServer().getPluginManager().registerEvents(vanillaShopGui, this);
         getServer().getServicesManager().register(NpcMarketApi.class,npcMarket,this,ServicePriority.Normal);
+        visualsEconomyBridge = new VisualsEconomyBridge(this, economy, npcMarket);
+        visualsEconomyBridge.register();
+        if (getServer().getPluginManager().getPlugin("Vault") != null) {
+            vaultEconomyProvider = new VaultEconomyProvider(this, economy, adminService, getConfig().getString("currency.code", "AC"));
+            getServer().getServicesManager().register(Economy.class, vaultEconomyProvider, this, ServicePriority.High);
+            getLogger().info("Proveedor Vault de AETHERIUM registrado.");
+        } else {
+            getLogger().info("Vault no está instalado; el puente Vault permanece inactivo.");
+        }
         economyApi = new EconomyApiImpl(getConfig().getString("currency.code", "AC"), economy, bankService);
         getServer().getServicesManager().register(EconomyApi.class, economyApi, this, ServicePriority.Normal);
         scheduleBackups();
@@ -121,6 +135,8 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     }
     @Override public void onDisable() {
         if(vanillaShopBridge!=null) vanillaShopBridge.unregister();
+        if(visualsEconomyBridge!=null) visualsEconomyBridge.unregister();
+        if(vaultEconomyProvider!=null) getServer().getServicesManager().unregister(Economy.class,vaultEconomyProvider);
         if(auctionNetworkBridge!=null) auctionNetworkBridge.unregister();
         if(npcMarket!=null)getServer().getServicesManager().unregister(NpcMarketApi.class,npcMarket);
         if(economyApi!=null)getServer().getServicesManager().unregister(EconomyApi.class,economyApi);

@@ -100,8 +100,7 @@ public final class VanillaShopBridge implements PluginMessageListener {
             return;
         }
         Material material = Material.matchMaterial(item);
-        if (material == null || !material.isItem() || material.isAir() || material.isLegacy()
-                || isAdminOnly(material) || isCreativeOnly(material)) {
+        if (!isShopEligible(material)) {
             sendResult(player, false, "Ese material no está disponible en el Shop.");
             return;
         }
@@ -148,19 +147,22 @@ public final class VanillaShopBridge implements PluginMessageListener {
         return bytes.toByteArray();
     }
 
-    private static boolean isAdminOnly(Material material) {
-        return switch (material) {
-            case BARRIER, COMMAND_BLOCK, CHAIN_COMMAND_BLOCK, REPEATING_COMMAND_BLOCK,
-                    STRUCTURE_BLOCK, JIGSAW, STRUCTURE_VOID, LIGHT, DEBUG_STICK,
-                    SPAWNER, END_PORTAL_FRAME, BEDROCK, REINFORCED_DEEPSLATE,
-                    KNOWLEDGE_BOOK, COMMAND_BLOCK_MINECART -> true;
+    private static boolean isAdminOnlyName(String name) {
+        return switch (name) {
+            case "BARRIER", "COMMAND_BLOCK", "CHAIN_COMMAND_BLOCK", "REPEATING_COMMAND_BLOCK",
+                    "STRUCTURE_BLOCK", "JIGSAW", "STRUCTURE_VOID", "LIGHT", "DEBUG_STICK",
+                    "SPAWNER", "END_PORTAL_FRAME", "BEDROCK", "REINFORCED_DEEPSLATE",
+                    "KNOWLEDGE_BOOK", "COMMAND_BLOCK_MINECART" -> true;
             default -> false;
         };
     }
 
     /** Items obtainable only in creative mode; never sold by the Shop. Package-private for tests. */
     static boolean isCreativeOnly(Material material) {
-        String n = material.name();
+        return material != null && isCreativeOnlyName(material.name());
+    }
+
+    static boolean isCreativeOnlyName(String n) {
         if (n.endsWith("_SPAWN_EGG") || n.startsWith("INFESTED_")) return true;
         return switch (n) {
             case "DRAGON_EGG", "BUDDING_AMETHYST", "TRIAL_SPAWNER", "VAULT", "TRIAL_KEY",
@@ -170,13 +172,23 @@ public final class VanillaShopBridge implements PluginMessageListener {
         };
     }
 
+    /** Única regla de elegibilidad compartida por el catálogo, el listado y el checkout. */
+    static boolean isShopEligible(Material material) {
+        return material != null && isShopEligibleName(material.name(), material.isItem(),
+                material.isAir(), material.isLegacy());
+    }
+
+    /** Pure name-based rule so eligibility can be tested without initializing Bukkit's Material registry. */
+    static boolean isShopEligibleName(String name, boolean item, boolean air, boolean legacy) {
+        return name != null && item && !air && !legacy
+                && !isAdminOnlyName(name) && !isCreativeOnlyName(name)
+                && !name.startsWith("DEBUG_") && !name.startsWith("LEGACY_");
+    }
+
     private static List<Material> materials() {
         List<Material> result = new ArrayList<>();
         for (Material material : Material.values()) {
-            if (material.isItem() && !material.isAir() && !material.isLegacy()
-                    && !isAdminOnly(material) && !isCreativeOnly(material)
-                    && !material.name().startsWith("DEBUG_")
-                    && !material.name().startsWith("LEGACY_")) result.add(material);
+            if (isShopEligible(material)) result.add(material);
         }
         result.sort(Comparator.comparing(Material::name));
         return result;
