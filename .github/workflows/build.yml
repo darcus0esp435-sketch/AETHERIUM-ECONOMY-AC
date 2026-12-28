@@ -2,7 +2,7 @@ name: Build AETHERIUM Economy
 
 on:
   push:
-    branches: [ main, 'feature/**', 'develop' ]
+    branches: [ main, 'feature/**', 'develop', 'integration/**' ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
