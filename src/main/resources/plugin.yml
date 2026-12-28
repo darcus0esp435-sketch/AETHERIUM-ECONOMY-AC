@@ -4,7 +4,7 @@ main: com.aetherium.economy.AetheriumEconomyPlugin
 api-version: '1.21'
 author: AETHERIUM Team
 description: Sistema económico modular de AETHERIUM.
-softdepend: [AETHERIUM-DIVINIDADES]
+softdepend: [Vault, AETHERIUM-DIVINIDADES]
 commands:
   saldo:
     description: Consulta tu saldo de Aether Coins.
