@@ -20,6 +20,22 @@ public final class EconomyService {
         this.maxBalance = maxBalance;
     }
 
+    /** True when the player already has an economy account. */
+    public boolean hasAccount(UUID playerId) throws SQLException {
+        try (Connection connection = storage.open(); PreparedStatement statement = connection.prepareStatement("SELECT 1 FROM economy_accounts WHERE uuid = ?")) {
+            statement.setString(1, playerId.toString());
+            try (ResultSet result = statement.executeQuery()) { return result.next(); }
+        }
+    }
+
+    /** Frozen accounts cannot be changed through external economy bridges such as Vault. */
+    public boolean isAccountFrozen(UUID playerId) throws SQLException {
+        try (Connection connection = storage.open(); PreparedStatement statement = connection.prepareStatement("SELECT frozen FROM economy_accounts WHERE uuid = ?")) {
+            statement.setString(1, playerId.toString());
+            try (ResultSet result = statement.executeQuery()) { return result.next() && result.getInt(1) != 0; }
+        }
+    }
+
     public long getBalance(UUID playerId) throws SQLException {
         try (Connection connection = storage.open(); PreparedStatement statement = connection.prepareStatement("SELECT balance_ac FROM economy_accounts WHERE uuid = ?")) {
             statement.setString(1, playerId.toString());
