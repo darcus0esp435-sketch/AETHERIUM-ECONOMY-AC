@@ -23,8 +23,10 @@ public final class VanillaShopPriceCatalog {
         if (!file.exists()) plugin.saveResource("vanilla-shop-prices.yml", false);
         else upgradeInactiveDraft(file);
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
+        // Limpia primero los precios persistidos: si el catálogo está desactivado o falla la validación,
+        // nunca deben sobrevivir precios antiguos que el cliente ya no muestra.
+        market.replaceItemBasePrices(VanillaShopBridge.SHOP_ID, Map.of());
         if (!yaml.getBoolean("activation.enabled", false)) {
-            market.replaceItemBasePrices(VanillaShopBridge.SHOP_ID, Map.of());
             plugin.getLogger().info("Catálogo de precios por SKU desactivado; se mantienen los precios base actuales.");
             return Map.of();
         }
@@ -40,9 +42,10 @@ public final class VanillaShopPriceCatalog {
                 throw new IllegalStateException("Cada producto aprobado requiere item y approved_unit_price_ac.");
             Material material = Material.matchMaterial(item);
             long price = number.longValue();
-            if (material == null || !material.isItem() || material.isAir() || material.isLegacy()
-                    || price <= 0 || price != number.doubleValue())
+            if (material == null || price <= 0 || price != number.doubleValue())
                 throw new IllegalStateException("SKU o precio inválido en catálogo: " + item);
+            // Los artículos creativos/administrativos se ignoran aunque aparezcan en un catálogo importado.
+            if (!VanillaShopBridge.isShopEligible(material)) continue;
             if (prices.putIfAbsent(material.name(), price) != null)
                 throw new IllegalStateException("SKU duplicado en catálogo: " + material.name());
         }
