@@ -149,10 +149,10 @@ public final class VanillaShopBridge implements PluginMessageListener {
 
     private static boolean isAdminOnlyName(String name) {
         return switch (name) {
-            case BARRIER, COMMAND_BLOCK, CHAIN_COMMAND_BLOCK, REPEATING_COMMAND_BLOCK,
-                    STRUCTURE_BLOCK, JIGSAW, STRUCTURE_VOID, LIGHT, DEBUG_STICK,
-                    SPAWNER, END_PORTAL_FRAME, BEDROCK, REINFORCED_DEEPSLATE,
-                    KNOWLEDGE_BOOK, COMMAND_BLOCK_MINECART -> true;
+            case "BARRIER", "COMMAND_BLOCK", "CHAIN_COMMAND_BLOCK", "REPEATING_COMMAND_BLOCK",
+                    "STRUCTURE_BLOCK", "JIGSAW", "STRUCTURE_VOID", "LIGHT", "DEBUG_STICK",
+                    "SPAWNER", "END_PORTAL_FRAME", "BEDROCK", "REINFORCED_DEEPSLATE",
+                    "KNOWLEDGE_BOOK", "COMMAND_BLOCK_MINECART" -> true;
             default -> false;
         };
     }
