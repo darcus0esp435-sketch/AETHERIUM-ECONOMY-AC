@@ -2,7 +2,7 @@
 
 Sistema económico modular para AETHERIUM MMORPG.
 
-- Minecraft: Paper 1.21.4
+- Minecraft: Paper 26.4.1
 - Java: 21
 - Moneda única: Aether Coins (AC)
 - Persistencia inicial: SQLite (diseñada para futura migración a MySQL)
@@ -16,7 +16,7 @@ Incluye estructura Gradle, plugin Paper, configuración, siete denominaciones AC
 
 ## Compilar
 
-Requiere JDK 21.
+Requiere JDK 25.
 
 ```bash
 ./gradlew clean test shadowJar
