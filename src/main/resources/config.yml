@@ -5,14 +5,14 @@ storage:
 currency:
   code: AC
   name: Aether Coins
+  # Escala oficial fija: cada moneda vale 1.000 de la anterior.
   physical-denominations:
     copper: 1
-    iron: 100
-    silver: 10000
-    gold: 1000000
-    platinum: 100000000
-    mithril: 10000000000
-    aetherium: 1000000000000
+    iron: 1000
+    silver: 1000000
+    gold: 1000000000
+    platinum: 1000000000000
+    aetherium: 1000000000000000
 limits:
   starting-balance: 0
   max-balance: 9000000000000000000
