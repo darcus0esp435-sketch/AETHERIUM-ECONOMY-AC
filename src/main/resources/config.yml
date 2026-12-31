@@ -12,7 +12,8 @@ currency:
     silver: 1000000
     gold: 1000000000
     platinum: 1000000000000
-    aetherium: 1000000000000000
+    mithril: 1000000000000000
+    aetherium: 1000000000000000000
 limits:
   starting-balance: 0
   max-balance: 9000000000000000000
