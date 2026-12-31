@@ -1,41 +1,71 @@
 # AETHERIUM ECONOMY AC
 
-Sistema económico modular para AETHERIUM MMORPG.
+Sistema económico de AETHERIUM MMORPG e integración de los tres apartados del Centro de Comercio de AETHERIUM Visual.
 
-- Minecraft: Paper 1.21.4
-- Java: 21
+- Minecraft: Paper 26.4.1
+- Java: 25
 - Moneda única: Aether Coins (AC)
-- Persistencia inicial: SQLite (diseñada para futura migración a MySQL)
-- Versión: 0.3.0
+- Persistencia: SQLite
+- Versión de integración: 0.5.0
 
-## Estado de esta base
+## Integración de Comercio
 
-Incluye estructura Gradle, plugin Paper, configuración, siete denominaciones AC, almacenamiento SQLite, cuentas, transferencias transaccionales, pagos entre jugadores e historial auditado, con workflow CI.
+### Tienda general
+- Catálogo automático de materiales e ítems vanilla disponibles en Paper.
+- Categorías, grupos y paginación servidos por AETHERIUM CONTROL.
+- Precio base individual por material, con ajuste dinámico por stock, demanda y oferta.
+- Stock inicial configurable, conservado entre reinicios y administrable por material.
+- El servidor valida el saldo, descuenta AC, registra la transacción, reserva stock y crea una entrega pendiente en una única transacción SQLite.
+- El jugador reclama la entrega desde el botón **Reclamar** de la interfaz o con `/tienda reclamar`.
 
-**No representa todavía el sistema económico completo.** Bancos, tiendas, subastas, empresas, NPC, reinos, préstamos, rutas, simulación y GUI se incorporarán por etapas.
+### Casa de subastas
+- Publicación del objeto de la mano, precio inicial y duración de 1 a 168 horas.
+- Pujas con saldo AC reservado; una puja superada se devuelve automáticamente.
+- Cancelación permitida solo al vendedor y antes de recibir pujas.
+- Al vencer, el vendedor recibe el importe y el ganador una entrega; sin pujas, el objeto vuelve al vendedor.
+- Entregas persistentes y reclamación desde la interfaz.
 
-## Compilar
-
-Requiere JDK 21.
-
-```bash
-./gradlew clean test shadowJar
-```
-
-El JAR final se genera en `build/libs/`.
+### Mercado de jugadores
+- Cada jugador puede crear un mercado personal.
+- Los artículos se depositan físicamente desde el inventario del vendedor; no se puede publicar stock ficticio.
+- Las compras acreditan AC al vendedor y generan entregas pendientes para el comprador.
+- Los mercados personales se enumeran dinámicamente en la tercera sección del Centro de Comercio.
 
 ## Comandos
 
-- `/saldo`: crea la cuenta si no existe y consulta el saldo.
-- `/pagar <jugador> <cantidad_AC>`: transfiere AC a un jugador conectado con débito/crédito atómicos.
-- `/historial`: consulta los últimos diez movimientos auditados.
-- `/economia info`: muestra información del plugin (permiso admin).
-- `/economia reload`: recarga config.yml (permiso admin).
+- `/saldo`: consulta el saldo.
+- `/pagar <jugador> <cantidad_AC>`: transferencia entre jugadores conectados.
+- `/historial`: últimos movimientos auditados.
+- `/tienda comprar <tienda> <MATERIAL> <cantidad>`: compra en un mercado.
+- `/tienda reclamar`: reclama entregas pendientes de la tienda general.
+- `/tienda crear <precio_base_AC> <stock_objetivo>`: crea el mercado personal del jugador.
+- `/tienda publicar <MATERIAL> <cantidad>`: deposita materiales del inventario en el mercado personal.
+- `/tienda stock <tienda> <MATERIAL> <cantidad>`: administración de stock (permiso admin).
+- `/tienda ver <tienda> <MATERIAL>`: consulta stock.
+- `/economia reload`: recarga configuración (permiso admin).
 
-## Seguridad inicial
+## Configuración de tienda vanilla
 
-Los importes se guardan como enteros AC. Las transferencias usan transacción SQLite y débito condicionado por saldo, crédito limitado por el máximo configurado y registro de auditoría. Las operaciones de base de datos deben ejecutarse fuera del hilo principal.
+En `plugins/AetheriumEconomy/config.yml`:
 
-## Integración con AETHERIUM-CORE
+- `shops.vanilla.enabled`: activa o desactiva la tienda general.
+- `shops.vanilla.id`: identificador que usa AETHERIUM CONTROL.
+- `shops.vanilla.initial-stock`: stock inicial para materiales que aún no están registrados.
+- `shops.vanilla.target-stock`: objetivo usado por el cálculo dinámico.
+- `shops.vanilla.item-prices`: precios base opcionales por nombre de material, por ejemplo `DIAMOND: 150`.
 
-La integración queda deliberadamente desacoplada hasta inspeccionar y documentar los contratos públicos concretos de AETHERIUM-CORE. No se añaden dependencias ficticias ni obligatorias.
+El catálogo se crea en lote al iniciar. El stock ya existente no se reinicia ni se rellena automáticamente al reiniciar el servidor.
+
+## Seguridad y persistencia
+
+Paper/Economy es la autoridad de saldos, precios, stock, pujas y entregas. Fabric solo presenta datos y envía solicitudes tipadas. Las operaciones de compra y puja se validan en servidor y quedan auditadas en SQLite. Las entregas usan identificadores persistentes para evitar duplicados al reclamar.
+
+## Compilar
+
+Requiere JDK 25 y Gradle 9.2.1 o superior compatible con el proyecto:
+
+```bash
+gradle clean test shadowJar --no-daemon
+```
+
+El JAR final se genera en `build/libs/`.
