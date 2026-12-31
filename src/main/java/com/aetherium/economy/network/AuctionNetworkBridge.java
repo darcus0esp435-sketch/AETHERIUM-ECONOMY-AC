@@ -48,10 +48,12 @@ public final class AuctionNetworkBridge implements PluginMessageListener, Listen
 
     public void register() throws SQLException {
         try (Connection c = storage.open(); Statement s = c.createStatement()) {
-            s.executeUpdate("CREATE TABLE IF NOT EXISTS auction_listings (id INTEGER PRIMARY KEY AUTOINCREMENT, seller_uuid TEXT NOT NULL, item_material TEXT NOT NULL, quantity INTEGER NOT NULL CHECK(quantity>0), start_price INTEGER NOT NULL CHECK(start_price>0), current_bid INTEGER NOT NULL DEFAULT 0 CHECK(current_bid>=0), high_bidder_uuid TEXT, ends_at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'OPEN', created_at INTEGER NOT NULL)");
+            s.executeUpdate("CREATE TABLE IF NOT EXISTS auction_listings (id INTEGER PRIMARY KEY AUTOINCREMENT, seller_uuid TEXT NOT NULL, item_material TEXT NOT NULL, item_data BLOB, quantity INTEGER NOT NULL CHECK(quantity>0), start_price INTEGER NOT NULL CHECK(start_price>0), current_bid INTEGER NOT NULL DEFAULT 0 CHECK(current_bid>=0), high_bidder_uuid TEXT, ends_at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'OPEN', created_at INTEGER NOT NULL)");
+            try { s.executeUpdate("ALTER TABLE auction_listings ADD COLUMN item_data BLOB"); } catch (SQLException ignored) { /* columna ya existente */ }
+            try { s.executeUpdate("ALTER TABLE auction_deliveries ADD COLUMN item_data BLOB"); } catch (SQLException ignored) { /* columna ya existente */ }
             s.executeUpdate("CREATE INDEX IF NOT EXISTS idx_auction_open ON auction_listings(status,ends_at)");
             s.executeUpdate("CREATE INDEX IF NOT EXISTS idx_auction_seller ON auction_listings(seller_uuid,status)");
-            s.executeUpdate("CREATE TABLE IF NOT EXISTS auction_deliveries (id INTEGER PRIMARY KEY AUTOINCREMENT, owner_uuid TEXT NOT NULL, auction_id INTEGER NOT NULL, item_material TEXT NOT NULL, quantity INTEGER NOT NULL CHECK(quantity>0), delivered INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL)");
+            s.executeUpdate("CREATE TABLE IF NOT EXISTS auction_deliveries (id INTEGER PRIMARY KEY AUTOINCREMENT, owner_uuid TEXT NOT NULL, auction_id INTEGER NOT NULL, item_material TEXT NOT NULL, item_data BLOB, quantity INTEGER NOT NULL CHECK(quantity>0), delivered INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL)");
             s.executeUpdate("CREATE INDEX IF NOT EXISTS idx_auction_delivery_owner ON auction_deliveries(owner_uuid,delivered,id)");
         }
         String[] incoming = {"browse_request", "mine_request", "detail_request", "create_request",
@@ -121,15 +123,16 @@ public final class AuctionNetworkBridge implements PluginMessageListener, Listen
         player.getInventory().setItem(slot, null);
         long id = 0;
         try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
-                "INSERT INTO auction_listings(seller_uuid,item_material,quantity,start_price,current_bid,high_bidder_uuid,ends_at,status,created_at) VALUES(?,?,?,?,0,NULL,?,'OPEN',?)",
+                "INSERT INTO auction_listings(seller_uuid,item_material,item_data,quantity,start_price,current_bid,high_bidder_uuid,ends_at,status,created_at) VALUES(?,?,?,?,?,0,NULL,?,'OPEN',?)",
                 Statement.RETURN_GENERATED_KEYS)) {
             long now = System.currentTimeMillis();
             p.setString(1, player.getUniqueId().toString());
             p.setString(2, escrow.getType().name());
-            p.setInt(3, escrow.getAmount());
-            p.setLong(4, price);
-            p.setLong(5, now + hours * 3_600_000L);
-            p.setLong(6, now);
+            p.setBytes(3, escrow.serializeAsBytes());
+            p.setInt(4, escrow.getAmount());
+            p.setLong(5, price);
+            p.setLong(6, now + hours * 3_600_000L);
+            p.setLong(7, now);
             p.executeUpdate();
             try (ResultSet keys = p.getGeneratedKeys()) { if (keys.next()) id = keys.getLong(1); }
             if (id <= 0) throw new SQLException("No se pudo obtener el ID de la subasta.");
@@ -202,7 +205,7 @@ public final class AuctionNetworkBridge implements PluginMessageListener, Listen
                 if (!listing.seller().equals(player.getUniqueId())) throw new IllegalStateException("Solo el vendedor puede cancelar esta subasta.");
                 if (!"OPEN".equals(listing.status()) || listing.currentBid() > 0)
                     throw new IllegalStateException("No se puede cancelar una subasta con pujas o ya finalizada.");
-                delivery(c, listing.seller(), auctionId, listing.material(), listing.quantity());
+                delivery(c, listing.seller(), auctionId, listing.material(), listing.itemData(), listing.quantity());
                 try (PreparedStatement p = c.prepareStatement("UPDATE auction_listings SET status='CANCELLED' WHERE id=? AND status='OPEN'")) {
                     p.setLong(1, auctionId);
                     if (p.executeUpdate() != 1) throw new IllegalStateException("La subasta ya cambió.");
@@ -223,7 +226,7 @@ public final class AuctionNetworkBridge implements PluginMessageListener, Listen
     private void claim(Player player, long deliveryId) {
         if (deliveryId <= 0) return;
         try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
-                "SELECT item_material,quantity,delivered FROM auction_deliveries WHERE id=? AND owner_uuid=?")) {
+                "SELECT item_material,item_data,quantity,delivered FROM auction_deliveries WHERE id=? AND owner_uuid=?")) {
             p.setLong(1, deliveryId); p.setString(2, player.getUniqueId().toString());
             try (ResultSet r = p.executeQuery()) {
                 if (!r.next() || r.getInt("delivered") != 0) {
@@ -252,7 +255,12 @@ public final class AuctionNetworkBridge implements PluginMessageListener, Listen
                     sendResult(player, "claim", false, "Libera un espacio en tu inventario para reclamar.", deliveryId, 0);
                     return;
                 }
-                ItemStack stack = new ItemStack(material, quantity);
+                byte[] serialized = r.getBytes("item_data");
+                ItemStack stack = serialized == null ? new ItemStack(material, quantity) : ItemStack.deserializeBytes(serialized);
+                if (stack.getType() != material || stack.getAmount() != quantity) {
+                    sendResult(player, "claim", false, "La entrega necesita revisión administrativa.", deliveryId, 0);
+                    return;
+                }
                 var meta = stack.getItemMeta();
                 meta.getPersistentDataContainer().set(deliveryKey, PersistentDataType.STRING, key);
                 stack.setItemMeta(meta);
@@ -274,7 +282,7 @@ public final class AuctionNetworkBridge implements PluginMessageListener, Listen
     }
 
     private void sendSnapshot(Player player, boolean mine, int page) {
-        String sql = "SELECT id,seller_uuid,item_material,quantity,start_price,current_bid,high_bidder_uuid,ends_at FROM auction_listings WHERE status='OPEN' AND ends_at>?"
+        String sql = "SELECT id,seller_uuid,item_material,item_data,quantity,start_price,current_bid,high_bidder_uuid,ends_at FROM auction_listings WHERE status='OPEN' AND ends_at>?"
                 + (mine ? " AND seller_uuid=?" : "") + " ORDER BY ends_at ASC,id ASC LIMIT ? OFFSET ?";
         try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(sql)) {
             int index = 1;
@@ -285,7 +293,7 @@ public final class AuctionNetworkBridge implements PluginMessageListener, Listen
             List<Listing> rows = new ArrayList<>();
             try (ResultSet r = p.executeQuery()) {
                 while (r.next()) rows.add(new Listing(r.getLong("id"), UUID.fromString(r.getString("seller_uuid")),
-                        r.getString("item_material"), r.getInt("quantity"), r.getLong("start_price"),
+                        r.getString("item_material"), r.getBytes("item_data"), r.getInt("quantity"), r.getLong("start_price"),
                         r.getLong("current_bid"), uuid(r.getString("high_bidder_uuid")), r.getLong("ends_at"), "OPEN"));
             }
             sendSnapshotPayload(player, mine, page, rows);
@@ -385,13 +393,13 @@ public final class AuctionNetworkBridge implements PluginMessageListener, Listen
                     }
                     transaction(c, "AUCTION_SETTLEMENT", listing.highBidder(), listing.seller(),
                             listing.currentBid(), "auction-sale-settlement");
-                    delivery(c, listing.highBidder(), id, listing.material(), listing.quantity());
+                    delivery(c, listing.highBidder(), id, listing.material(), listing.itemData(), listing.quantity());
                     notifyBuyer = listing.highBidder();
                     try (PreparedStatement p = c.prepareStatement("UPDATE auction_listings SET status='SOLD' WHERE id=? AND status='OPEN'")) {
                         p.setLong(1, id); if (p.executeUpdate() != 1) throw new IllegalStateException("La subasta cambió durante el cierre.");
                     }
                 } else {
-                    delivery(c, listing.seller(), id, listing.material(), listing.quantity());
+                    delivery(c, listing.seller(), id, listing.material(), listing.itemData(), listing.quantity());
                     notifySeller = listing.seller();
                     try (PreparedStatement p = c.prepareStatement("UPDATE auction_listings SET status='EXPIRED' WHERE id=? AND status='OPEN'")) {
                         p.setLong(1, id); if (p.executeUpdate() != 1) throw new IllegalStateException("La subasta cambió durante el cierre.");
@@ -418,7 +426,7 @@ public final class AuctionNetworkBridge implements PluginMessageListener, Listen
 
     private Listing listing(Connection c, long id) throws SQLException {
         try (PreparedStatement p = c.prepareStatement(
-                "SELECT id,seller_uuid,item_material,quantity,start_price,current_bid,high_bidder_uuid,ends_at,status FROM auction_listings WHERE id=?")) {
+                "SELECT id,seller_uuid,item_material,item_data,quantity,start_price,current_bid,high_bidder_uuid,ends_at,status FROM auction_listings WHERE id=?")) {
             p.setLong(1, id);
             try (ResultSet r = p.executeQuery()) {
                 if (!r.next()) throw new IllegalArgumentException("Subasta inexistente.");
@@ -430,11 +438,11 @@ public final class AuctionNetworkBridge implements PluginMessageListener, Listen
         }
     }
 
-    private void delivery(Connection c, UUID owner, long auctionId, String material, int quantity) throws SQLException {
+    private void delivery(Connection c, UUID owner, long auctionId, String material, byte[] itemData, int quantity) throws SQLException {
         try (PreparedStatement p = c.prepareStatement(
-                "INSERT INTO auction_deliveries(owner_uuid,auction_id,item_material,quantity,delivered,created_at) VALUES(?,?,?,?,0,?)")) {
+                "INSERT INTO auction_deliveries(owner_uuid,auction_id,item_material,item_data,quantity,delivered,created_at) VALUES(?,?,?,?,?,0,?)")) {
             p.setString(1, owner.toString()); p.setLong(2, auctionId); p.setString(3, material);
-            p.setInt(4, quantity); p.setLong(5, System.currentTimeMillis()); p.executeUpdate();
+            p.setBytes(4, itemData); p.setInt(5, quantity); p.setLong(6, System.currentTimeMillis()); p.executeUpdate();
         }
     }
 
@@ -483,7 +491,7 @@ public final class AuctionNetworkBridge implements PluginMessageListener, Listen
         return value == null || value.isBlank() ? "La operación no se pudo completar." : value;
     }
 
-    private record Listing(long id, UUID seller, String material, int quantity, long startPrice,
+    private record Listing(long id, UUID seller, String material, byte[] itemData, int quantity, long startPrice,
                            long currentBid, UUID highBidder, long endsAt, String status) {}
     private record Claim(long id, String material, int quantity) {}
     @FunctionalInterface private interface Writer { void write(DataOutputStream out) throws IOException; }
