@@ -11,14 +11,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class CoinDenominationsTest {
     @Test void defaultsMatchTheOfficialTable() {
         var d = CoinDenominations.defaults();
-        assertEquals(7, d.descending().size());
-        assertEquals(1_000_000_000_000L, d.descending().get(0).value());
+        assertEquals(6, d.descending().size());
+        assertEquals(1_000_000_000_000_000L, d.descending().get(0).value());
         assertEquals(1L, d.smallest().value());
-        assertEquals(10_000L, d.byKey("silver").orElseThrow().value());
+        assertEquals(1_000_000L, d.byKey("silver").orElseThrow().value());
     }
 
     @Test void breakdownUsesTheFewestCoins() {
-        var b = CoinDenominations.defaults().breakdown(1_000_000_000_000L + 3 * 10_000_000_000L + 205L);
+        var b = CoinDenominations.defaults().breakdown(1_000_000_000_000_000L + 3 * 1_000_000_000_000L + 2 * 1_000_000_000L + 5 * 1_000_000L);
         assertEquals(1 + 3 + 2 + 5, b.coinCount());
         assertEquals(0L, b.remainder());
     }
