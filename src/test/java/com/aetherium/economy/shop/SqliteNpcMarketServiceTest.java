@@ -69,6 +69,15 @@ class SqliteNpcMarketServiceTest {
         assertEquals(150, purchase.totalPriceAc());
     }
 
+    @Test void vanillaCatalogSeedsMissingStockAndPreservesExistingStock() throws Exception {
+        market.initializeCatalog("constellation:merchant", java.util.Map.of("STONE", 3L, "DIAMOND", 20L), 100);
+        assertEquals(100L, market.stockSnapshot("constellation:merchant").get("STONE"));
+        market.setStock("constellation:merchant", "STONE", 0);
+        market.initializeCatalog("constellation:merchant", java.util.Map.of("STONE", 5L, "DIAMOND", 25L), 500);
+        assertEquals(0L, market.stockSnapshot("constellation:merchant").get("STONE"));
+        assertEquals(25L, market.quote("constellation:merchant", "DIAMOND", 1).unitPriceAc());
+    }
+
     @Test void playerMarketRestockAndShopDirectoryArePersisted() throws Exception {
         UUID playerSeller = UUID.randomUUID();
         market.registerShop("player:" + playerSeller, playerSeller, "", 5, 100);
