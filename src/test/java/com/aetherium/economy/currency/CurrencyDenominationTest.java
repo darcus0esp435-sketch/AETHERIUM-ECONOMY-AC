@@ -10,8 +10,9 @@ class CurrencyDenominationTest {
         assertEquals(1_000_000L, CurrencyDenomination.SILVER.value());
         assertEquals(1_000_000_000L, CurrencyDenomination.GOLD.value());
         assertEquals(1_000_000_000_000L, CurrencyDenomination.PLATINUM.value());
-        assertEquals(1_000_000_000_000_000L, CurrencyDenomination.AETHERIUM.value());
-        assertEquals(6, CurrencyDenomination.values().length);
+        assertEquals(1_000_000_000_000_000L, CurrencyDenomination.MITHRIL.value());
+        assertEquals(1_000_000_000_000_000_000L, CurrencyDenomination.AETHERIUM.value());
+        assertEquals(7, CurrencyDenomination.values().length);
     }
 
     @Test void denominationCanBeResolvedByKey() {
