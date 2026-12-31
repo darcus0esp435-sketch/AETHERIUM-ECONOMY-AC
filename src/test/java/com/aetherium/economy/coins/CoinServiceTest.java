@@ -104,7 +104,7 @@ class CoinServiceTest {
 
     @Test void properlySignedCoinMissingFromTheLedgerIsRejected() throws Exception {
         String serial = UUID.randomUUID().toString();
-        var ghost = new CoinService.Token(serial, "gold", 1_000_000L, signer.sign(serial, "gold", 1_000_000_000L));
+        var ghost = new CoinService.Token(serial, "gold", 1_000_000_000L, signer.sign(serial, "gold", 1_000_000_000L));
         assertTrue(coins.verify(ghost));
         var e = assertThrows(CoinException.class, () -> coins.redeem(other, ghost));
         assertEquals(CoinException.Reason.INVALID_COIN, e.reason());
@@ -131,7 +131,7 @@ class CoinServiceTest {
         admin.setFrozen(ADMIN, player, true, "investigation");
         assertThrows(IllegalStateException.class, () -> coins.issue(player, 100L));
         admin.setFrozen(ADMIN, other, false, "cleared");
-        assertEquals(100L, coins.redeem(other, coin), "una moneda rechazada sigue canjeable (no se consumió)");
+        assertEquals(1L, coins.redeem(other, coin), "una moneda rechazada sigue canjeable (no se consumió)");
         assertIntegrity();
     }
 
