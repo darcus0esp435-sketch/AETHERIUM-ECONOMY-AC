@@ -11,8 +11,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class CoinDenominationsTest {
     @Test void defaultsMatchTheOfficialTable() {
         var d = CoinDenominations.defaults();
-        assertEquals(6, d.descending().size());
-        assertEquals(1_000_000_000_000_000L, d.descending().get(0).value());
+        assertEquals(7, d.descending().size());
+        assertEquals(1_000_000_000_000_000_000L, d.descending().get(0).value());
+        assertEquals(1_000_000_000_000_000L, d.byKey("mithril").orElseThrow().value());
         assertEquals(1L, d.smallest().value());
         assertEquals(1_000_000L, d.byKey("silver").orElseThrow().value());
     }
