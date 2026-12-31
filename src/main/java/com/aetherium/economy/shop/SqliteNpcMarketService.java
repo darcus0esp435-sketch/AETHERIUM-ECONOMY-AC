@@ -103,6 +103,43 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         return java.util.Map.copyOf(items);
     }
 
+    @Override public List<ShopInfo> shops() throws SQLException {
+        List<ShopInfo> out = new ArrayList<>();
+        try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
+                "SELECT shop_id,seller_uuid,owner_entity_id,base_price_ac,target_stock FROM npc_market_shops ORDER BY shop_id");
+             ResultSet r = p.executeQuery()) {
+            while (r.next()) out.add(new ShopInfo(r.getString(1), UUID.fromString(r.getString(2)),
+                    r.getString(3), r.getLong(4), r.getLong(5)));
+        }
+        return List.copyOf(out);
+    }
+
+    @Override public void restock(String shopId, String itemKey, long quantity) throws SQLException {
+        validateShop(shopId); validateItem(itemKey);
+        if (quantity <= 0) throw new IllegalArgumentException("La reposición debe ser positiva.");
+        try (Connection c = storage.open()) {
+            c.setAutoCommit(false);
+            try {
+                shop(c, shopId);
+                try (PreparedStatement p = c.prepareStatement(
+                        "INSERT INTO shop_stock(shop_id,item_key,quantity,updated_at) VALUES(?,?,?,?) ON CONFLICT(shop_id,item_key) DO UPDATE SET quantity=quantity+excluded.quantity,updated_at=excluded.updated_at")) {
+                    p.setString(1, shopId); p.setString(2, itemKey); p.setLong(3, quantity);
+                    p.setLong(4, System.currentTimeMillis()); p.executeUpdate();
+                }
+                try (PreparedStatement p = c.prepareStatement(
+                        "INSERT INTO npc_market_metrics(shop_id,item_key,demand_count,supply_count) VALUES(?,?,0,?) ON CONFLICT(shop_id,item_key) DO UPDATE SET supply_count=supply_count+excluded.supply_count")) {
+                    p.setString(1, shopId); p.setString(2, itemKey); p.setLong(3, quantity); p.executeUpdate();
+                }
+                c.commit();
+            } catch (Exception ex) {
+                c.rollback();
+                if (ex instanceof SQLException sql) throw sql;
+                if (ex instanceof RuntimeException runtime) throw runtime;
+                throw new SQLException("No se pudo reponer el mercado.", ex);
+            } finally { c.setAutoCommit(true); }
+        }
+    }
+
     @Override public Quote quote(String shopId, String itemKey, long quantity) throws SQLException {
         if (quantity <= 0) throw new IllegalArgumentException("La cantidad debe ser positiva.");
         ShopData shop = shop(shopId);
