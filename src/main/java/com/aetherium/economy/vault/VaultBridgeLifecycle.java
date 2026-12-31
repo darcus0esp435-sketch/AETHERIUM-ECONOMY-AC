@@ -13,18 +13,17 @@ import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
- * Lifecycle-safe Vault/VaultUnlocked provider registration.
- *
- * Compatibility is discovered from Bukkit's plugin/service registries. No Vault version
- * string is pinned: VaultUnlocked exposes the legacy Vault Economy API used by consumers
- * compiled against VaultAPI 1.x.
+ * Lifecycle-safe Vault bridge. The classic API is always exposed when available;
+ * the VaultUnlocked 2.x provider is loaded only when its API is present at runtime.
  */
 public final class VaultBridgeLifecycle implements Listener {
     private final JavaPlugin owner;
     private final EconomyService economy;
     private final AdminEconomyService admin;
     private final String currencyCode;
-    private VaultEconomyProvider provider;
+    private VaultEconomyProvider legacyProvider;
+    private Object vault2Provider;
+    private Class<?> vault2EconomyType;
 
     public VaultBridgeLifecycle(JavaPlugin owner, EconomyService economy,
                                 AdminEconomyService admin, String currencyCode) {
@@ -41,42 +40,69 @@ public final class VaultBridgeLifecycle implements Listener {
 
     @EventHandler
     public void onPluginEnable(PluginEnableEvent event) {
-        if (isVault(event.getPlugin())) {
-            tryRegister();
-        }
+        if (isVault(event.getPlugin())) tryRegister();
     }
 
     @EventHandler
     public void onPluginDisable(PluginDisableEvent event) {
         if (isVault(event.getPlugin())) {
-            unregisterProvider();
-            owner.getLogger().warning("Vault/VaultUnlocked se deshabilitó; el proveedor AC quedó desconectado sin detener Economy.");
+            unregisterProviders();
+            owner.getLogger().warning("Vault/VaultUnlocked se deshabilitó; los puentes económicos quedaron desconectados sin detener Economy.");
         }
     }
 
     public void unregister() {
-        unregisterProvider();
+        unregisterProviders();
         org.bukkit.event.HandlerList.unregisterAll(this);
     }
 
+    @SuppressWarnings({"unchecked", "rawtypes"})
     private void tryRegister() {
         Plugin vault = Bukkit.getPluginManager().getPlugin("Vault");
-        if (vault == null || !vault.isEnabled() || provider != null || !owner.isEnabled()) {
-            return;
+        if (vault == null) vault = Bukkit.getPluginManager().getPlugin("VaultUnlocked");
+        if (vault == null || !vault.isEnabled() || !owner.isEnabled()) return;
+
+        if (legacyProvider == null) {
+            legacyProvider = new VaultEconomyProvider(owner, economy, admin, currencyCode);
+            Bukkit.getServicesManager().register(Economy.class, legacyProvider, owner, ServicePriority.High);
+            owner.getLogger().info("Vault bridge conectado: API clásica Vault 1.x disponible.");
         }
 
-        provider = new VaultEconomyProvider(owner, economy, admin, currencyCode);
-        Bukkit.getServicesManager().register(Economy.class, provider, owner, ServicePriority.High);
-        owner.getLogger().info("Vault bridge conectado: proveedor AETHERIUM AC registrado (API clásica compatible con VaultUnlocked).");
+        if (vault2Provider == null) {
+            try {
+                Class<?> apiType = Class.forName("net.milkbowl.vault2.economy.Economy", true,
+                        vault.getClass().getClassLoader());
+                Vault2EconomyProvider modernProvider =
+                        new Vault2EconomyProvider(owner, economy, admin, currencyCode);
+                if (!apiType.isInstance(modernProvider)) {
+                    throw new LinkageError("VaultUnlocked API fue cargada desde un classloader incompatible.");
+                }
+                Bukkit.getServicesManager().register((Class) apiType, modernProvider, owner, ServicePriority.High);
+                vault2EconomyType = apiType;
+                vault2Provider = modernProvider;
+                owner.getLogger().info("VaultUnlocked bridge conectado: API nativa 2.x (moneda AC).");
+            } catch (ClassNotFoundException | LinkageError ex) {
+                owner.getLogger().info("API VaultUnlocked 2.x no disponible; se mantiene compatibilidad Vault clásica: " + ex.getMessage());
+            }
+        }
     }
 
-    private void unregisterProvider() {
-        if (provider == null) return;
-        Bukkit.getServicesManager().unregister(Economy.class, provider);
-        provider = null;
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private void unregisterProviders() {
+        if (legacyProvider != null) {
+            Bukkit.getServicesManager().unregister(Economy.class, legacyProvider);
+            legacyProvider = null;
+        }
+        if (vault2Provider != null && vault2EconomyType != null) {
+            Bukkit.getServicesManager().unregister((Class) vault2EconomyType, vault2Provider);
+            vault2Provider = null;
+            vault2EconomyType = null;
+        }
     }
 
     private static boolean isVault(Plugin plugin) {
-        return plugin != null && "Vault".equalsIgnoreCase(plugin.getName());
+        if (plugin == null) return false;
+        String name = plugin.getName();
+        return "Vault".equalsIgnoreCase(name) || "VaultUnlocked".equalsIgnoreCase(name);
     }
 }
