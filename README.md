@@ -27,7 +27,7 @@ Sistema económico de AETHERIUM MMORPG e integración de los tres apartados del 
 
 ### Mercado de jugadores
 - Cada jugador puede crear un mercado personal.
-- Los artículos se depositan físicamente desde el inventario del vendedor; no se puede publicar stock ficticio.
+- Solo se aceptan artículos vanilla sin metadatos personalizados; se depositan físicamente desde el inventario del vendedor y no se puede publicar stock ficticio.
 - Las compras acreditan AC al vendedor y generan entregas pendientes para el comprador.
 - Los mercados personales se enumeran dinámicamente en la tercera sección del Centro de Comercio.
 
