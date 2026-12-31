@@ -12,7 +12,8 @@ public enum CurrencyDenomination {
     SILVER("silver", 1_000_000L),
     GOLD("gold", 1_000_000_000L),
     PLATINUM("platinum", 1_000_000_000_000L),
-    AETHERIUM("aetherium", 1_000_000_000_000_000L);
+    MITHRIL("mithril", 1_000_000_000_000_000L),
+    AETHERIUM("aetherium", 1_000_000_000_000_000_000L);
 
     private final String key;
     private final long value;
