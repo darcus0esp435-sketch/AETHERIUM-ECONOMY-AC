@@ -2,7 +2,6 @@ package com.aetherium.economy.vault;
 
 import com.aetherium.economy.admin.AdminEconomyService;
 import com.aetherium.economy.service.EconomyService;
-import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -13,15 +12,18 @@ import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
- * Lifecycle-safe Vault bridge. The classic API is always exposed when available;
- * the VaultUnlocked 2.x provider is loaded only when its API is present at runtime.
+ * Optional, lifecycle-safe Vault bridge. No Vault API type is linked from this class:
+ * provider implementations are loaded reflectively only after the corresponding
+ * Vault API is discovered from the enabled Vault plugin classloader.
  */
 public final class VaultBridgeLifecycle implements Listener {
     private final JavaPlugin owner;
     private final EconomyService economy;
     private final AdminEconomyService admin;
     private final String currencyCode;
-    private VaultEconomyProvider legacyProvider;
+
+    private Object legacyProvider;
+    private Class<?> legacyEconomyType;
     private Object vault2Provider;
     private Class<?> vault2EconomyType;
 
@@ -63,35 +65,55 @@ public final class VaultBridgeLifecycle implements Listener {
         if (vault == null || !vault.isEnabled() || !owner.isEnabled()) return;
 
         if (legacyProvider == null) {
-            legacyProvider = new VaultEconomyProvider(owner, economy, admin, currencyCode);
-            Bukkit.getServicesManager().register(Economy.class, legacyProvider, owner, ServicePriority.High);
-            owner.getLogger().info("Vault bridge conectado: API clásica Vault 1.x disponible.");
+            try {
+                Class<?> apiType = Class.forName("net.milkbowl.vault.economy.Economy", true,
+                        vault.getClass().getClassLoader());
+                Object provider = instantiateProvider(
+                        "com.aetherium.economy.vault.VaultEconomyProvider", apiType);
+                Bukkit.getServicesManager().register((Class) apiType, provider, owner, ServicePriority.High);
+                legacyEconomyType = apiType;
+                legacyProvider = provider;
+                owner.getLogger().info("Vault bridge conectado: API clásica Vault 1.x disponible.");
+            } catch (ReflectiveOperationException | LinkageError ex) {
+                owner.getLogger().info("API clásica Vault no disponible; Economy sigue operativa: " + ex.getMessage());
+            }
         }
 
         if (vault2Provider == null) {
             try {
                 Class<?> apiType = Class.forName("net.milkbowl.vault2.economy.Economy", true,
                         vault.getClass().getClassLoader());
-                Vault2EconomyProvider modernProvider =
-                        new Vault2EconomyProvider(owner, economy, admin, currencyCode);
-                if (!apiType.isInstance(modernProvider)) {
-                    throw new LinkageError("VaultUnlocked API fue cargada desde un classloader incompatible.");
-                }
-                Bukkit.getServicesManager().register((Class) apiType, modernProvider, owner, ServicePriority.High);
+                Object provider = instantiateProvider(
+                        "com.aetherium.economy.vault.Vault2EconomyProvider", apiType);
+                Bukkit.getServicesManager().register((Class) apiType, provider, owner, ServicePriority.High);
                 vault2EconomyType = apiType;
-                vault2Provider = modernProvider;
+                vault2Provider = provider;
                 owner.getLogger().info("VaultUnlocked bridge conectado: API nativa 2.x (moneda AC).");
-            } catch (ClassNotFoundException | LinkageError ex) {
-                owner.getLogger().info("API VaultUnlocked 2.x no disponible; se mantiene compatibilidad Vault clásica: " + ex.getMessage());
+            } catch (ReflectiveOperationException | LinkageError ex) {
+                owner.getLogger().info("API VaultUnlocked 2.x no disponible; se mantiene cualquier puente clásico compatible: " + ex.getMessage());
             }
         }
     }
 
+    private Object instantiateProvider(String providerClassName, Class<?> apiType)
+            throws ReflectiveOperationException {
+        Class<?> providerType = Class.forName(providerClassName, true, owner.getClass().getClassLoader());
+        Object provider = providerType.getConstructor(JavaPlugin.class, EconomyService.class,
+                AdminEconomyService.class, String.class)
+                .newInstance(owner, economy, admin, currencyCode);
+        if (!apiType.isInstance(provider)) {
+            throw new LinkageError("La API Vault y el proveedor AETHERIUM usan classloaders incompatibles: "
+                    + apiType.getName());
+        }
+        return provider;
+    }
+
     @SuppressWarnings({"unchecked", "rawtypes"})
     private void unregisterProviders() {
-        if (legacyProvider != null) {
-            Bukkit.getServicesManager().unregister(Economy.class, legacyProvider);
+        if (legacyProvider != null && legacyEconomyType != null) {
+            Bukkit.getServicesManager().unregister((Class) legacyEconomyType, legacyProvider);
             legacyProvider = null;
+            legacyEconomyType = null;
         }
         if (vault2Provider != null && vault2EconomyType != null) {
             Bukkit.getServicesManager().unregister((Class) vault2EconomyType, vault2Provider);
