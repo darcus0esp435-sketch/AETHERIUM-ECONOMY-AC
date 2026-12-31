@@ -407,8 +407,8 @@ public final class AuctionNetworkBridge implements PluginMessageListener, Listen
         }
         if (notifySeller != null) notify(notifySeller, "Tu subasta #" + id + " terminó sin pujas. Puedes reclamar el objeto.");
         if (notifyBuyer != null) notify(notifyBuyer, "Ganaste la subasta #" + id + ". Reclama tu objeto desde Comercio.");
-        if (notifySeller != null) Bukkit.getPlayer(notifySeller) .ifPresent(this::sendClaimables);
-        if (notifyBuyer != null) Bukkit.getPlayer(notifyBuyer) .ifPresent(this::sendClaimables);
+        if (notifySeller != null) { Player player = Bukkit.getPlayer(notifySeller); if (player != null) sendClaimables(player); }
+        if (notifyBuyer != null) { Player player = Bukkit.getPlayer(notifyBuyer); if (player != null) sendClaimables(player); }
     }
 
     private void notify(UUID id, String message) {
