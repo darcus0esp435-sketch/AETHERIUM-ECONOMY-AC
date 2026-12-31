@@ -1,9 +1,8 @@
 package com.aetherium.economy;
 
 import com.aetherium.economy.service.EconomyService;
-import com.aetherium.economy.vault.VaultEconomyProvider;
+import com.aetherium.economy.vault.VaultBridgeLifecycle;
 import com.aetherium.economy.bridge.VisualsEconomyBridge;
-import net.milkbowl.vault.economy.Economy;
 import org.bukkit.plugin.ServicePriority;
 import com.aetherium.economy.storage.SqliteStorage;
 import com.aetherium.economy.shop.ShopPricingService;
@@ -57,7 +56,7 @@ import java.util.UUID;
 public final class AetheriumEconomyPlugin extends JavaPlugin {
     private SqliteStorage storage;
     private EconomyService economy;
-    private VaultEconomyProvider vaultEconomyProvider;
+    private VaultBridgeLifecycle vaultBridgeLifecycle;
     private VisualsEconomyBridge visualsEconomyBridge;
     private ShopStockService shopStock;
     private final ShopPricingService shopPricing = new ShopPricingService();
@@ -114,13 +113,10 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         getServer().getServicesManager().register(NpcMarketApi.class,npcMarket,this,ServicePriority.Normal);
         visualsEconomyBridge = new VisualsEconomyBridge(this, economy, npcMarket);
         visualsEconomyBridge.register();
-        if (getServer().getPluginManager().getPlugin("Vault") != null) {
-            vaultEconomyProvider = new VaultEconomyProvider(this, economy, adminService, getConfig().getString("currency.code", "AC"));
-            getServer().getServicesManager().register(Economy.class, vaultEconomyProvider, this, ServicePriority.High);
-            getLogger().info("Proveedor Vault de AETHERIUM registrado.");
-        } else {
-            getLogger().info("Vault no está instalado; el puente Vault permanece inactivo.");
-        }
+        vaultBridgeLifecycle = new VaultBridgeLifecycle(this, economy, adminService,
+                getConfig().getString("currency.code", "AC"));
+        vaultBridgeLifecycle.register();
+
         economyApi = new EconomyApiImpl(getConfig().getString("currency.code", "AC"), economy, bankService);
         getServer().getServicesManager().register(EconomyApi.class, economyApi, this, ServicePriority.Normal);
         scheduleBackups();
@@ -136,7 +132,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     @Override public void onDisable() {
         if(vanillaShopBridge!=null) vanillaShopBridge.unregister();
         if(visualsEconomyBridge!=null) visualsEconomyBridge.unregister();
-        if(vaultEconomyProvider!=null) getServer().getServicesManager().unregister(Economy.class,vaultEconomyProvider);
+        if(vaultBridgeLifecycle!=null) vaultBridgeLifecycle.unregister();
         if(auctionNetworkBridge!=null) auctionNetworkBridge.unregister();
         if(npcMarket!=null)getServer().getServicesManager().unregister(NpcMarketApi.class,npcMarket);
         if(economyApi!=null)getServer().getServicesManager().unregister(EconomyApi.class,economyApi);
@@ -281,7 +277,13 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
             if (args.length == 0 || (args.length == 1 && args[0].equalsIgnoreCase("abrir"))) {
                 if (!(sender instanceof Player player)) { sender.sendMessage("Solo jugadores."); return true; }
                 if (vanillaShopBridge == null) { player.sendMessage("§cEl Shop vanilla no está disponible."); return true; }
-                vanillaShopGui.open(player);
+                // Route to the Fabric catalogue when the client has registered its receiver.
+                // Keep the native Paper inventory as a fallback for players without AETHERIUM-VISUAL.
+                if (player.getListeningPluginChannels().contains(VanillaShopBridge.CATALOG)) {
+                    vanillaShopBridge.open(player);
+                } else {
+                    vanillaShopGui.open(player);
+                }
                 return true;
             }
             if (args.length == 1 && args[0].equalsIgnoreCase("carrito")) {

@@ -9,20 +9,19 @@ version = project.findProperty('pluginVersion') ?: '0.1.0'
 repositories {
     mavenCentral()
     maven { url = 'https://repo.papermc.io/repository/maven-public/' }
-    maven { url = 'https://jitpack.io' }
+    maven { url = 'https://repo.codemc.io/repository/creatorfromhell/' }
     maven { url = 'https://jitpack.io' }
 }
 
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:26.4.1.build.+'
-    // VaultAPI 1.7 trae transitivamente un Bukkit obsoleto; Paper aporta la API runtime.
+    // API clásica Vault 1.x para compatibilidad con plugins existentes.
     compileOnly('com.github.MilkBowl:VaultAPI:1.7') {
         exclude group: 'org.bukkit', module: 'bukkit'
     }
-    // VaultAPI 1.7 trae Bukkit antiguo transitivamente; Paper aporta la API runtime.
-    compileOnly('com.github.MilkBowl:VaultAPI:1.7') {
-        exclude group: 'org.bukkit', module: 'bukkit'
-    }
+    // API nativa VaultUnlocked 2.21; compileOnly para no empaquetarla en el plugin.
+    compileOnly 'net.milkbowl.vault:VaultUnlockedAPI:2.21'
+
     implementation 'org.xerial:sqlite-jdbc:3.46.1.0'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testImplementation 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'
