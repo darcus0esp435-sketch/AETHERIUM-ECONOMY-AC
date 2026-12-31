@@ -23,7 +23,7 @@ import java.util.Optional;
  */
 public final class CoinItems {
     private static final java.util.Set<String> KNOWN_MODELS =
-            java.util.Set.of("copper", "iron", "silver", "gold", "platinum", "aetherium");
+            java.util.Set.of("copper", "iron", "silver", "gold", "platinum", "mithril", "aetherium");
     private final NamespacedKey serialKey, denominationKey, valueKey, signatureKey;
 
     public CoinItems(Plugin plugin) {
