@@ -277,7 +277,13 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
             if (args.length == 0 || (args.length == 1 && args[0].equalsIgnoreCase("abrir"))) {
                 if (!(sender instanceof Player player)) { sender.sendMessage("Solo jugadores."); return true; }
                 if (vanillaShopBridge == null) { player.sendMessage("§cEl Shop vanilla no está disponible."); return true; }
-                vanillaShopGui.open(player);
+                // Route to the Fabric catalogue when the client has registered its receiver.
+                // Keep the native Paper inventory as a fallback for players without AETHERIUM-VISUAL.
+                if (player.getListeningPluginChannels().contains(VanillaShopBridge.CATALOG)) {
+                    vanillaShopBridge.open(player);
+                } else {
+                    vanillaShopGui.open(player);
+                }
                 return true;
             }
             if (args.length == 1 && args[0].equalsIgnoreCase("carrito")) {
