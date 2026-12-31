@@ -1,59 +1,56 @@
-# Integración estable con Vault / VaultUnlocked
+# Integración estable con Vault y VaultUnlocked
 
-## Objetivo
+## Fuente de verdad
 
-AETHERIUM Economy AC es la única autoridad del saldo AC. Vault o VaultUnlocked es una capa de compatibilidad para plugins externos que ya hablan la API Vault; no es una segunda economía ni una base de datos.
+AETHERIUM Economy AC 0.16.1 es la única autoridad del saldo AC y del libro de movimientos. Vault/VaultUnlocked solo publica contratos de compatibilidad para plugins externos; no crea una segunda economía ni una base de datos paralela.
 
-La integración no fija una versión concreta de Vault. Descubre el plugin por su nombre Bukkit y publica/retira el proveedor usando Bukkit ServicesManager. Esto permite que actualizaciones compatibles de Vault/VaultUnlocked mantengan la conexión sin recompilar AETHERIUM por el mero cambio de versión del plugin.
+## Proveedores publicados
 
-## Qué hace este puente
+- **Vault clásico 1.x:** `net.milkbowl.vault.economy.Economy`.
+- **VaultUnlocked 2.x nativo:** `net.milkbowl.vault2.economy.Economy`, compilado contra `VaultUnlockedAPI:2.21`.
+- Ambos proveedores delegan las operaciones en EconomyService/AdminEconomyService. Los depósitos y retiros externos quedan auditados como emisión/destrucción; no se redondean fracciones porque AC es una moneda entera.
+- VaultUnlocked 2.x anuncia una sola moneda (AC), sin cuentas compartidas ni saldos por mundo. No anuncia soporte async: el contrato 2.x síncrono es nativo y no se simula async.
+- La API VaultUnlocked se declara `compileOnly`; nunca se empaqueta dentro del JAR AETHERIUM.
 
-- Publica `net.milkbowl.vault.economy.Economy` desde AETHERIUM Economy.
-- Usa la API clásica que VaultUnlocked 2.21.1 conserva para compatibilidad.
-- Registra el proveedor cuando Vault está habilitado, incluso si se habilita después de Economy.
-- Lo retira si Vault se deshabilita; Economy continúa funcionando.
-- No descarga, copia, sombrea ni instala Vault dentro del JAR de AETHERIUM.
-- Mantiene SQLite/EconomyService como fuente única de saldo.
-- Rechaza cantidades fraccionarias: AC es una moneda entera.
-- Las llamadas de depósito/retiro pasan por la auditoría de emisión/destrucción de AETHERIUM.
+## Ciclo de vida y compatibilidad
 
-## Lo que NO debe depender de Vault
+El puente descubre Vault por identidad Bukkit (`Vault`/`VaultUnlocked`) y por la presencia de las interfaces públicas, no por una cadena de versión del plugin. Registra ambos servicios cuando Vault ya está habilitado o cuando se habilita más tarde; los retira cuando Vault se deshabilita y vuelve a registrarlos si se reactiva.
 
-| Módulo | Integración correcta |
+La API clásica se compila por separado con VaultAPI 1.7. La API moderna se compila con VaultUnlockedAPI 2.21. Una actualización de VaultUnlocked que conserve compatibilidad binaria con esos contratos no requiere recompilar solo por cambiar el número de versión del plugin. Si una versión futura elimina o rompe un contrato, debe añadirse un adaptador nuevo y validarse; ningún mecanismo puede garantizar compatibilidad automática con APIs incompatibles.
+
+## Qué módulos deben usar cada contrato
+
+| Módulo | Contrato |
 |---|---|
-| AETHERIUM-VISUAL Fabric 0.9.11 | Payloads/acciones del cliente hacia Paper; nunca enlaza Vault directamente. |
-| AETHERIUM-CONTROL Paper 0.9.1 | Manifiestos, configuración y recursos por `aetherium:control`; no necesita Vault. |
-| AETHERIUM-PAPER-VISUAL 0.3.0 | Se comunica con CONTROL y los servicios de dominio; no debe mantener saldos. |
-| AETHERIUM-ECONOMY-AC 0.16.1 | Proveedor oficial de AC para Vault y API de dominio para módulos AETHERIUM. |
-| Cualquier otro plugin | Solo usa Vault si realmente necesita compatibilidad económica con plugins externos. Para operaciones propias de AETHERIUM, preferir la API de dominio publicada por Economy. |
+| AETHERIUM-VISUAL Fabric 0.9.11 | Envía solicitudes versionadas a Paper; nunca enlaza Vault ni modifica saldos. |
+| AETHERIUM-CONTROL Paper 0.9.1 | Distribuye manifiestos/recursos por `aetherium:control`; no depende de Vault. |
+| AETHERIUM-PAPER-VISUAL 0.3.0 | Conecta la interfaz del servidor con servicios de dominio; no mantiene saldos. |
+| AETHERIUM-ECONOMY-AC 0.16.1 | Publica EconomyApi de AETHERIUM y los proveedores Vault clásico/VaultUnlocked 2.x. |
+| Otros plugins AETHERIUM | Para compras, mercado, subastas y operaciones internas, consumen la API de dominio de Economy AC. Solo usan Vault si necesitan interoperabilidad con plugins externos. |
 
-## Contrato para futuros plugins consumidores
+## Contrato para futuros plugins consumidores de Vault
 
-Un plugin que necesite compatibilidad Vault debe:
+1. Declarar Vault como dependencia opcional (`softdepend: [Vault]`), nunca obligatoria.
+2. Compilar contra la API pública con `compileOnly`/`provided`; no incluir VaultAPI ni VaultUnlocked en el JAR.
+3. Resolver el proveedor mediante `Bukkit.getServicesManager()` al habilitarse y volver a resolverlo ante `PluginEnableEvent`/`PluginDisableEvent`.
+4. Si el servicio no existe, desactivar solo esa integración; no detener el servidor ni bloquear el plugin.
+5. No cachear saldos como fuente de verdad.
+6. Para operaciones propias de AETHERIUM, preferir `EconomyApi` y sus transacciones de dominio. No encadenar `has + withdraw + deposit` para simular operaciones atómicas.
 
-1. Declarar Vault como dependencia opcional (`softdepend: [Vault]`), nunca como requisito obligatorio.
-2. Compilar contra la API pública Vault (compileOnly/provided); no incluir VaultAPI ni VaultUnlocked dentro de su JAR.
-3. Resolver el servicio dinámicamente con `Bukkit.getServicesManager().getRegistration(Economy.class)`.
-4. Volver a resolverlo cuando reciba `PluginEnableEvent` o `PluginDisableEvent` para Vault.
-5. Manejar ausencia del proveedor con una función desactivada/alternativa segura; nunca detener el servidor ni bloquear el arranque.
-6. No guardar ni cachear saldos como fuente de verdad.
-7. Para compras, ventas, subastas, mercado y entregas de AETHERIUM, invocar la API de Economy correspondiente; no hacer una secuencia manual de `has + withdraw + deposit` que rompa atomicidad.
-
-Ejemplo de descubrimiento sin fijar versión:
+Ejemplo de descubrimiento de API clásica:
 
 ```java
 RegisteredServiceProvider<Economy> registration =
     Bukkit.getServicesManager().getRegistration(Economy.class);
-
 Economy economy = registration == null ? null : registration.getProvider();
 if (economy == null) {
-    // Vault/provider opcional ausente: desactivar solo la integración económica externa.
+    // Integración externa opcional ausente: mantener el resto del plugin operativo.
     return;
 }
 ```
 
-## Versionado y actualizaciones
+Para VaultUnlocked 2.x, el consumidor obtiene de forma equivalente el servicio `net.milkbowl.vault2.economy.Economy`.
 
-El puente depende del contrato binario público `net.milkbowl.vault.economy.Economy` y del registro de servicios Bukkit, no de una cadena de versión como `2.21.1`. Si una futura versión elimina esa API clásica, la compatibilidad debe añadirse como adaptador nuevo y validarse en CI; no se debe asumir compatibilidad solo porque el número de versión sea superior.
+## Límites de validación
 
-Este mecanismo mantiene conectados los plugins compatibles. No puede convertir automáticamente un plugin incompatible ni añadir nuevas funciones de cliente sin actualizar el código del módulo correspondiente.
+La compilación de CI comprueba la compatibilidad de fuentes y el empaquetado. La prueba final de descubrimiento, depósitos, retiros, reinicio y ciclo de deshabilitar/habilitar requiere un servidor Paper 26.4.1 con VaultUnlocked 2.21.1 y Economy AC 0.16.1 instalados. No se debe declarar esa prueba como superada hasta ejecutarla en servidor.
