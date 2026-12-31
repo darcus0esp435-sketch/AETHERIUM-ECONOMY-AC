@@ -35,6 +35,17 @@ class SqliteNpcMarketServiceTest {
         }
     }
 
+    @Test void registeredShopsExposeStableMetadataForControlDiscovery() throws Exception {
+        var shops = market.shops();
+        assertEquals(1, shops.size());
+        var shop = shops.get(0);
+        assertEquals("constellation:merchant", shop.shopId());
+        assertEquals(seller, shop.sellerAccount());
+        assertEquals("constellation-entity-1", shop.ownerEntityId());
+        assertEquals(10, shop.basePriceAc());
+        assertEquals(64, shop.targetStock());
+    }
+
     @Test void purchaseDebitsBuyerCreditsMerchantAndReservesStockAtomically() throws Exception {
         var purchase = market.purchase(buyer, "constellation:merchant", "DIAMOND", 3);
         EconomyService economy = new EconomyService(storage, 9_000_000_000_000_000_000L);
