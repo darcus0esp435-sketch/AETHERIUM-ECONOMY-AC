@@ -1,7 +1,7 @@
 name: AetheriumEconomy
 version: '${version}'
 main: com.aetherium.economy.AetheriumEconomyPlugin
-api-version: '1.21'
+api-version: '26.4.1'
 author: AETHERIUM Team
 description: Sistema económico modular de AETHERIUM.
 softdepend: [AETHERIUM-DIVINIDADES]
@@ -18,7 +18,7 @@ commands:
     usage: /historial
   tienda:
     description: Compra en mercados NPC y reclama entregas.
-    usage: /tienda comprar|reclamar|precio|stock|ver
+    usage: /tienda comprar|reclamar|crear|publicar|precio|stock|ver
   economia:
     description: Administración del sistema económico.
     usage: /economia reload|info

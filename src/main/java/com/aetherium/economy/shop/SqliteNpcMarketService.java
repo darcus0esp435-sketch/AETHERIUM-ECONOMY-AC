@@ -36,6 +36,7 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         try (Connection c = storage.open(); var s = c.createStatement()) {
             s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_shops (shop_id TEXT PRIMARY KEY, seller_uuid TEXT NOT NULL, owner_entity_id TEXT NOT NULL DEFAULT '', base_price_ac INTEGER NOT NULL CHECK(base_price_ac>0), target_stock INTEGER NOT NULL CHECK(target_stock>0))");
             try { s.executeUpdate("ALTER TABLE npc_market_shops ADD COLUMN owner_entity_id TEXT NOT NULL DEFAULT ''"); } catch (SQLException ignored) { /* column already exists on new schema */ }
+            s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_item_prices (shop_id TEXT NOT NULL, item_key TEXT NOT NULL, base_price_ac INTEGER NOT NULL CHECK(base_price_ac>0), PRIMARY KEY(shop_id,item_key))");
             s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_metrics (shop_id TEXT NOT NULL, item_key TEXT NOT NULL, demand_count INTEGER NOT NULL DEFAULT 0, supply_count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(shop_id,item_key))");
             s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_deliveries (delivery_uuid TEXT PRIMARY KEY, buyer_uuid TEXT NOT NULL, shop_id TEXT NOT NULL, item_key TEXT NOT NULL, quantity INTEGER NOT NULL CHECK(quantity>0), total_price_ac INTEGER NOT NULL CHECK(total_price_ac>0), created_at INTEGER NOT NULL, delivered INTEGER NOT NULL DEFAULT 0)");
             s.executeUpdate("CREATE INDEX IF NOT EXISTS idx_npc_market_deliveries_buyer ON npc_market_deliveries(buyer_uuid,delivered,created_at)");
@@ -52,6 +53,51 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
             p.setString(1, shopId); p.setString(2, sellerAccount.toString()); p.setString(3, ownerEntityId == null ? "" : ownerEntityId); p.setLong(4, basePriceAc); p.setLong(5, targetStock); p.executeUpdate();
         }
         ensureAccount(sellerAccount);
+    }
+
+    @Override public void initializeCatalog(String shopId, java.util.Map<String, Long> basePrices, long initialStock) throws SQLException {
+        validateShop(shopId);
+        Objects.requireNonNull(basePrices);
+        if (initialStock < 0) throw new IllegalArgumentException("El stock inicial no puede ser negativo.");
+        try (Connection c = storage.open()) {
+            c.setAutoCommit(false);
+            try {
+                shop(c, shopId);
+                try (PreparedStatement stock = c.prepareStatement(
+                            "INSERT OR IGNORE INTO shop_stock(shop_id,item_key,quantity,updated_at) VALUES(?,?,?,?)");
+                     PreparedStatement price = c.prepareStatement(
+                            "INSERT INTO npc_market_item_prices(shop_id,item_key,base_price_ac) VALUES(?,?,?) ON CONFLICT(shop_id,item_key) DO UPDATE SET base_price_ac=excluded.base_price_ac");
+                     PreparedStatement metrics = c.prepareStatement(
+                            "INSERT OR IGNORE INTO npc_market_metrics(shop_id,item_key,demand_count,supply_count) VALUES(?,?,0,0)")) {
+                    long now = System.currentTimeMillis();
+                    for (var entry : basePrices.entrySet()) {
+                        String item = entry.getKey();
+                        Long base = entry.getValue();
+                        validateItem(item);
+                        if (base == null || base <= 0) throw new IllegalArgumentException("Precio base inválido para " + item + ".");
+                        stock.setString(1, shopId); stock.setString(2, item); stock.setLong(3, initialStock); stock.setLong(4, now); stock.addBatch();
+                        price.setString(1, shopId); price.setString(2, item); price.setLong(3, base); price.addBatch();
+                        metrics.setString(1, shopId); metrics.setString(2, item); metrics.addBatch();
+                    }
+                    stock.executeBatch(); price.executeBatch(); metrics.executeBatch();
+                }
+                c.commit();
+            } catch (Exception ex) {
+                c.rollback();
+                if (ex instanceof SQLException sql) throw sql;
+                if (ex instanceof RuntimeException runtime) throw runtime;
+                throw new SQLException("No se pudo inicializar el catálogo.", ex);
+            } finally { c.setAutoCommit(true); }
+        }
+    }
+
+    @Override public void setItemBasePrice(String shopId, String itemKey, long basePriceAc) throws SQLException {
+        validateShop(shopId); validateItem(itemKey);
+        if (basePriceAc <= 0) throw new IllegalArgumentException("El precio base debe ser positivo.");
+        try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
+                "INSERT INTO npc_market_item_prices(shop_id,item_key,base_price_ac) VALUES(?,?,?) ON CONFLICT(shop_id,item_key) DO UPDATE SET base_price_ac=excluded.base_price_ac")) {
+            p.setString(1, shopId); p.setString(2, itemKey); p.setLong(3, basePriceAc); p.executeUpdate();
+        }
     }
 
     @Override public void setStock(String shopId, String itemKey, long quantity) throws SQLException {
@@ -93,6 +139,43 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         return java.util.Map.copyOf(items);
     }
 
+    @Override public List<ShopInfo> shops() throws SQLException {
+        List<ShopInfo> out = new ArrayList<>();
+        try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
+                "SELECT shop_id,seller_uuid,owner_entity_id,base_price_ac,target_stock FROM npc_market_shops ORDER BY shop_id");
+             ResultSet r = p.executeQuery()) {
+            while (r.next()) out.add(new ShopInfo(r.getString(1), UUID.fromString(r.getString(2)),
+                    r.getString(3), r.getLong(4), r.getLong(5)));
+        }
+        return List.copyOf(out);
+    }
+
+    @Override public void restock(String shopId, String itemKey, long quantity) throws SQLException {
+        validateShop(shopId); validateItem(itemKey);
+        if (quantity <= 0) throw new IllegalArgumentException("La reposición debe ser positiva.");
+        try (Connection c = storage.open()) {
+            c.setAutoCommit(false);
+            try {
+                shop(c, shopId);
+                try (PreparedStatement p = c.prepareStatement(
+                        "INSERT INTO shop_stock(shop_id,item_key,quantity,updated_at) VALUES(?,?,?,?) ON CONFLICT(shop_id,item_key) DO UPDATE SET quantity=quantity+excluded.quantity,updated_at=excluded.updated_at")) {
+                    p.setString(1, shopId); p.setString(2, itemKey); p.setLong(3, quantity);
+                    p.setLong(4, System.currentTimeMillis()); p.executeUpdate();
+                }
+                try (PreparedStatement p = c.prepareStatement(
+                        "INSERT INTO npc_market_metrics(shop_id,item_key,demand_count,supply_count) VALUES(?,?,0,?) ON CONFLICT(shop_id,item_key) DO UPDATE SET supply_count=supply_count+excluded.supply_count")) {
+                    p.setString(1, shopId); p.setString(2, itemKey); p.setLong(3, quantity); p.executeUpdate();
+                }
+                c.commit();
+            } catch (Exception ex) {
+                c.rollback();
+                if (ex instanceof SQLException sql) throw sql;
+                if (ex instanceof RuntimeException runtime) throw runtime;
+                throw new SQLException("No se pudo reponer el mercado.", ex);
+            } finally { c.setAutoCommit(true); }
+        }
+    }
+
     @Override public Quote quote(String shopId, String itemKey, long quantity) throws SQLException {
         if (quantity <= 0) throw new IllegalArgumentException("La cantidad debe ser positiva.");
         ShopData shop = shop(shopId);
@@ -100,7 +183,7 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         if (stock < quantity) throw new IllegalStateException("Stock insuficiente.");
         Metrics metrics;
         try (Connection c = storage.open()) { metrics = metrics(c, shopId, itemKey); }
-        long unit = pricing.calculatePrice(new ShopPricingService.MarketSnapshot(shop.basePrice(), stock,
+        long unit = pricing.calculatePrice(new ShopPricingService.MarketSnapshot(itemBasePrice(shopId, itemKey, shop.basePrice()), stock,
                 shop.targetStock(), metrics.demand(), metrics.supply(), minMultiplier, maxMultiplier));
         return new Quote(shopId, itemKey, unit, stock, quantity, Math.multiplyExact(unit, quantity), System.currentTimeMillis());
     }
@@ -117,7 +200,7 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
                 long currentStock = stock(c, shopId, itemKey);
                 if (currentStock < quantity) throw new IllegalStateException("Stock insuficiente.");
                 Metrics marketMetrics = metrics(c, shopId, itemKey);
-                long unit = pricing.calculatePrice(new ShopPricingService.MarketSnapshot(shop.basePrice(), currentStock,
+                long unit = pricing.calculatePrice(new ShopPricingService.MarketSnapshot(itemBasePrice(c, shopId, itemKey, shop.basePrice()), currentStock,
                         shop.targetStock(), marketMetrics.demand(), marketMetrics.supply(), minMultiplier, maxMultiplier));
                 long total = Math.multiplyExact(unit, quantity);
                 ensureAccount(c, buyer);
@@ -168,6 +251,16 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         try(Connection c=storage.open();PreparedStatement p=c.prepareStatement("UPDATE npc_market_deliveries SET delivered=1 WHERE delivery_uuid=? AND buyer_uuid=? AND delivered=0")){
             p.setString(1,deliveryId.toString());p.setString(2,buyer.toString());
             if(p.executeUpdate()!=1)throw new IllegalStateException("Entrega inexistente o ya reclamada.");
+        }
+    }
+
+    private long itemBasePrice(String shopId, String itemKey, long fallback) throws SQLException {
+        try (Connection c = storage.open()) { return itemBasePrice(c, shopId, itemKey, fallback); }
+    }
+    private long itemBasePrice(Connection c, String shopId, String itemKey, long fallback) throws SQLException {
+        try (PreparedStatement p = c.prepareStatement("SELECT base_price_ac FROM npc_market_item_prices WHERE shop_id=? AND item_key=?")) {
+            p.setString(1, shopId); p.setString(2, itemKey);
+            try (ResultSet r = p.executeQuery()) { return r.next() ? r.getLong(1) : fallback; }
         }
     }
 

@@ -60,6 +60,33 @@ class SqliteNpcMarketServiceTest {
         assertTrue(market.pendingDeliveries(buyer).isEmpty());
     }
 
+    @Test void itemSpecificBasePriceOverridesTheShopDefault() throws Exception {
+        market.setItemBasePrice("constellation:merchant", "DIAMOND", 75);
+        var quote = market.quote("constellation:merchant", "DIAMOND", 2);
+        assertEquals(75, quote.unitPriceAc());
+        assertEquals(150, quote.totalPriceAc());
+        var purchase = market.purchase(buyer, "constellation:merchant", "DIAMOND", 2);
+        assertEquals(150, purchase.totalPriceAc());
+    }
+
+    @Test void vanillaCatalogSeedsMissingStockAndPreservesExistingStock() throws Exception {
+        market.initializeCatalog("constellation:merchant", java.util.Map.of("STONE", 3L, "DIAMOND", 20L), 100);
+        assertEquals(100L, market.stockSnapshot("constellation:merchant").get("STONE"));
+        market.setStock("constellation:merchant", "STONE", 0);
+        market.initializeCatalog("constellation:merchant", java.util.Map.of("STONE", 5L, "DIAMOND", 25L), 500);
+        assertEquals(0L, market.stockSnapshot("constellation:merchant").get("STONE"));
+        assertEquals(25L, market.quote("constellation:merchant", "DIAMOND", 1).unitPriceAc());
+    }
+
+    @Test void playerMarketRestockAndShopDirectoryArePersisted() throws Exception {
+        UUID playerSeller = UUID.randomUUID();
+        market.registerShop("player:" + playerSeller, playerSeller, "", 5, 100);
+        market.restock("player:" + playerSeller, "STONE", 24);
+        assertEquals(24L, market.stockSnapshot("player:" + playerSeller).get("STONE"));
+        assertTrue(market.shops().stream().anyMatch(s -> s.shopId().equals("player:" + playerSeller)
+                && s.sellerAccount().equals(playerSeller)));
+    }
+
     @Test void deliveryCanOnlyBeMarkedByItsOwnerAndOnce() throws Exception {
         var purchase = market.purchase(buyer, "constellation:merchant", "DIAMOND", 1);
         assertThrows(IllegalStateException.class, () -> market.markDelivered(seller, purchase.deliveryId()));

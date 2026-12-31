@@ -23,3 +23,12 @@ security:
 shops:
   min-price-multiplier: 0.50
   max-price-multiplier: 2.50
+  vanilla:
+    enabled: true
+    id: "aetherium:vanilla"
+    seller-account: "00000000-0000-0000-0000-000000000001"
+    base-price-ac: 1
+    target-stock: 1000000000000
+    initial-stock: 1000000000000
+    # Precios base individuales opcionales (el cálculo dinámico del mercado se aplica encima).
+    item-prices: {}

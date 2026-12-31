@@ -7,6 +7,7 @@ import com.aetherium.economy.shop.ShopStockService;
 import com.aetherium.economy.shop.NpcShopQuoteService;
 import com.aetherium.economy.shop.NpcMarketApi;
 import com.aetherium.economy.shop.SqliteNpcMarketService;
+import com.aetherium.economy.network.AuctionNetworkBridge;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -31,6 +32,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
     private NpcShopQuoteService npcShopQuotes;
     private SqliteNpcMarketService npcMarket;
     private NamespacedKey deliveryKey;
+    private AuctionNetworkBridge auctionNetwork;
 
     @Override public void onEnable() {
         saveDefaultConfig();
@@ -49,6 +51,9 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
                     getConfig().getDouble("shops.min-price-multiplier",0.50),
                     getConfig().getDouble("shops.max-price-multiplier",2.50));
             npcMarket.initialize();
+            setupVanillaShop();
+            auctionNetwork = new AuctionNetworkBridge(this, storage, maxBalance);
+            auctionNetwork.register();
         } catch (SQLException exception) {
             getLogger().severe("No se pudo inicializar SQLite/mercados: " + exception.getMessage());
             getServer().getPluginManager().disablePlugin(this); return;
@@ -56,10 +61,60 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         deliveryKey = new NamespacedKey(this,"market_delivery");
         npcMarket.setPurchaseListener(purchase -> Bukkit.getScheduler().runTask(this, () -> recordDivinityMarketPurchase(purchase)));
         getServer().getServicesManager().register(NpcMarketApi.class,npcMarket,this,ServicePriority.Normal);
-        getLogger().info("AETHERIUM Economy 0.4.3 habilitado. Checkout NPC transaccional y API de mercados.");
+        getLogger().info("AETHERIUM Economy 0.5.0 habilitado. Catálogo vanilla, mercados de jugadores y subastas.");
     }
+    private void setupVanillaShop() throws SQLException {
+        if (!getConfig().getBoolean("shops.vanilla.enabled", true)) return;
+        String shopId = getConfig().getString("shops.vanilla.id", "aetherium:vanilla");
+        UUID treasury;
+        try {
+            treasury = UUID.fromString(getConfig().getString("shops.vanilla.seller-account",
+                    "00000000-0000-0000-0000-000000000001"));
+        } catch (IllegalArgumentException ex) {
+            throw new SQLException("shops.vanilla.seller-account no contiene un UUID válido.", ex);
+        }
+        long targetStock = Math.max(1L, getConfig().getLong("shops.vanilla.target-stock", 1_000_000_000_000L));
+        long basePrice = Math.max(1L, getConfig().getLong("shops.vanilla.base-price-ac", 1L));
+        long initialStock = Math.max(0L, getConfig().getLong("shops.vanilla.initial-stock", targetStock));
+        npcMarket.registerShop(shopId, treasury, "", basePrice, targetStock);
+        var configuredPrices = getConfig().getConfigurationSection("shops.vanilla.item-prices");
+        java.util.Map<String, Long> prices = new java.util.LinkedHashMap<>();
+        for (Material material : Material.values()) {
+            if (!material.isItem() || material.isAir()) continue;
+            String key = material.name();
+            long price = configuredPrices != null && configuredPrices.contains(key)
+                    ? configuredPrices.getLong(key, defaultVanillaPrice(material))
+                    : defaultVanillaPrice(material);
+            prices.put(key, Math.max(1L, price));
+        }
+        npcMarket.initializeCatalog(shopId, prices, initialStock);
+        int registered = prices.size();
+        getLogger().info("Catálogo vanilla preparado: " + registered + " artículos en " + shopId + ".");
+    }
+
+    private long defaultVanillaPrice(Material material) {
+        String name = material.name();
+        if (name.contains("NETHERITE") || name.equals("ELYTRA") || name.equals("TOTEM_OF_UNDYING")) return 500;
+        if (name.contains("DIAMOND")) return 150;
+        if (name.contains("EMERALD")) return 100;
+        if (name.contains("ANCIENT_DEBRIS") || name.contains("NETHER_STAR")) return 750;
+        if (name.contains("GOLDEN") || name.contains("GOLD_")) return 35;
+        if (name.contains("IRON") || name.contains("COPPER")) return 12;
+        if (name.contains("REDSTONE") || name.contains("LAPIS") || name.contains("QUARTZ")) return 8;
+        if (material.isEdible()) return name.contains("GOLDEN") ? 40 : 4;
+        if (name.contains("WOOD") || name.contains("LOG") || name.contains("PLANK")
+                || name.contains("STONE") || name.contains("COBBLE") || name.contains("DIRT")
+                || name.contains("SAND") || name.contains("GRAVEL")) return 2;
+        if (material.isBlock()) return 3;
+        if (name.contains("SWORD") || name.contains("PICKAXE") || name.contains("AXE")
+                || name.contains("SHOVEL") || name.contains("HOE") || name.contains("HELMET")
+                || name.contains("CHESTPLATE") || name.contains("LEGGINGS") || name.contains("BOOTS")) return 20;
+        return 5;
+    }
+
     @Override public void onDisable() {
         if(npcMarket!=null)getServer().getServicesManager().unregister(NpcMarketApi.class,npcMarket);
+        if(auctionNetwork!=null)auctionNetwork.unregister();
         getLogger().info("AETHERIUM Economy detenido.");
     }
     public EconomyService economy() { return economy; }
@@ -100,6 +155,78 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
             } catch (Exception ex) { Bukkit.getScheduler().runTask(this, () -> player.sendMessage("§cNo se pudo consultar el historial.")); } }); return true;
         }
         if (command.getName().equalsIgnoreCase("tienda")) {
+            if (args.length >= 1 && args[0].equalsIgnoreCase("crear")) {
+                if (!(sender instanceof Player player)) { sender.sendMessage("Solo jugadores pueden crear mercados."); return true; }
+                if (args.length != 3) { player.sendMessage("§eUso: /tienda crear <precio_base_AC> <stock_objetivo>"); return true; }
+                try {
+                    long base = Long.parseLong(args[1]);
+                    long target = Long.parseLong(args[2]);
+                    if (base <= 0 || target <= 0) throw new NumberFormatException();
+                    String shopId = "player:" + player.getUniqueId();
+                    Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
+                        try {
+                            npcMarket.registerShop(shopId, player.getUniqueId(), "", base, target);
+                            Bukkit.getScheduler().runTask(this, () -> player.sendMessage("§aMercado creado. Publica artículos con §e/tienda publicar <MATERIAL> <cantidad>§a."));
+                        } catch (Exception ex) {
+                            Bukkit.getScheduler().runTask(this, () -> player.sendMessage("§cNo se pudo crear el mercado: " + ex.getMessage()));
+                        }
+                    });
+                } catch (NumberFormatException ex) { player.sendMessage("§cEl precio y el stock objetivo deben ser números positivos."); }
+                return true;
+            }
+            if (args.length >= 1 && args[0].equalsIgnoreCase("publicar")) {
+                if (!(sender instanceof Player player)) { sender.sendMessage("Solo jugadores pueden publicar artículos."); return true; }
+                if (args.length != 3) { player.sendMessage("§eUso: /tienda publicar <MATERIAL> <cantidad>"); return true; }
+                Material material = Material.matchMaterial(args[1]);
+                long quantity;
+                try { quantity = Long.parseLong(args[2]); } catch (NumberFormatException ex) { quantity = -1; }
+                if (material == null || !material.isItem() || material.isAir() || quantity < 1 || quantity > 2304) {
+                    player.sendMessage("§cArtículo o cantidad inválidos (máximo 2304 unidades)."); return true;
+                }
+                final long amount = quantity;
+                final String shopId = "player:" + player.getUniqueId();
+                Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
+                    try {
+                        boolean owns = npcMarket.shops().stream().anyMatch(info -> info.shopId().equals(shopId)
+                                && info.sellerAccount().equals(player.getUniqueId()));
+                        Bukkit.getScheduler().runTask(this, () -> {
+                            if (!player.isOnline()) return;
+                            if (!owns) { player.sendMessage("§cPrimero crea tu mercado con §e/tienda crear <precio_base_AC> <stock_objetivo>§c."); return; }
+                            long available = java.util.Arrays.stream(player.getInventory().getStorageContents())
+                                    .filter(java.util.Objects::nonNull).filter(stack -> stack.getType() == material && !stack.hasItemMeta())
+                                    .mapToLong(ItemStack::getAmount).sum();
+                            if (available < amount) { player.sendMessage("§cNo tienes suficientes unidades de " + material.name() + "."); return; }
+                            long remaining = amount;
+                            for (int slot = 0; slot < player.getInventory().getStorageContents().length && remaining > 0; slot++) {
+                                ItemStack stack = player.getInventory().getItem(slot);
+                                if (stack == null || stack.getType() != material || stack.hasItemMeta()) continue;
+                                int take = (int) Math.min(remaining, stack.getAmount());
+                                stack.setAmount(stack.getAmount() - take);
+                                remaining -= take;
+                                if (stack.getAmount() <= 0) player.getInventory().setItem(slot, null);
+                            }
+                            Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
+                                try {
+                                    npcMarket.setItemBasePrice(shopId, material.name(), defaultVanillaPrice(material));
+                                    npcMarket.restock(shopId, material.name(), amount);
+                                    Bukkit.getScheduler().runTask(this, () -> player.sendMessage("§aPublicaste §e" + amount + "x " + material.name() + "§a en tu mercado."));
+                                } catch (Exception ex) {
+                                    Bukkit.getScheduler().runTask(this, () -> {
+                                        if (!player.isOnline()) return;
+                                        ItemStack refund = new ItemStack(material, (int) amount);
+                                        var leftovers = player.getInventory().addItem(refund);
+                                        leftovers.values().forEach(item -> player.getWorld().dropItemNaturally(player.getLocation(), item));
+                                        player.sendMessage("§cNo se pudo publicar el artículo; se devolvió tu inventario: " + ex.getMessage());
+                                    });
+                                }
+                            });
+                        });
+                    } catch (Exception ex) {
+                        Bukkit.getScheduler().runTask(this, () -> player.sendMessage("§cNo se pudo verificar tu mercado."));
+                    }
+                });
+                return true;
+            }
             if(args.length>=1 && args[0].equalsIgnoreCase("comprar")) {
                 if(!(sender instanceof Player player)){sender.sendMessage("Solo jugadores pueden comprar.");return true;}
                 if(args.length!=4){player.sendMessage("§eUso: /tienda comprar <tienda> <MATERIAL> <cantidad>");return true;}
