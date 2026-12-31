@@ -36,6 +36,7 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         try (Connection c = storage.open(); var s = c.createStatement()) {
             s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_shops (shop_id TEXT PRIMARY KEY, seller_uuid TEXT NOT NULL, owner_entity_id TEXT NOT NULL DEFAULT '', base_price_ac INTEGER NOT NULL CHECK(base_price_ac>0), target_stock INTEGER NOT NULL CHECK(target_stock>0))");
             try { s.executeUpdate("ALTER TABLE npc_market_shops ADD COLUMN owner_entity_id TEXT NOT NULL DEFAULT ''"); } catch (SQLException ignored) { /* column already exists on new schema */ }
+            s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_item_prices (shop_id TEXT NOT NULL, item_key TEXT NOT NULL, base_price_ac INTEGER NOT NULL CHECK(base_price_ac>0), PRIMARY KEY(shop_id,item_key))");
             s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_metrics (shop_id TEXT NOT NULL, item_key TEXT NOT NULL, demand_count INTEGER NOT NULL DEFAULT 0, supply_count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(shop_id,item_key))");
             s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_deliveries (delivery_uuid TEXT PRIMARY KEY, buyer_uuid TEXT NOT NULL, shop_id TEXT NOT NULL, item_key TEXT NOT NULL, quantity INTEGER NOT NULL CHECK(quantity>0), total_price_ac INTEGER NOT NULL CHECK(total_price_ac>0), created_at INTEGER NOT NULL, delivered INTEGER NOT NULL DEFAULT 0)");
             s.executeUpdate("CREATE INDEX IF NOT EXISTS idx_npc_market_deliveries_buyer ON npc_market_deliveries(buyer_uuid,delivered,created_at)");
@@ -52,6 +53,15 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
             p.setString(1, shopId); p.setString(2, sellerAccount.toString()); p.setString(3, ownerEntityId == null ? "" : ownerEntityId); p.setLong(4, basePriceAc); p.setLong(5, targetStock); p.executeUpdate();
         }
         ensureAccount(sellerAccount);
+    }
+
+    @Override public void setItemBasePrice(String shopId, String itemKey, long basePriceAc) throws SQLException {
+        validateShop(shopId); validateItem(itemKey);
+        if (basePriceAc <= 0) throw new IllegalArgumentException("El precio base debe ser positivo.");
+        try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
+                "INSERT INTO npc_market_item_prices(shop_id,item_key,base_price_ac) VALUES(?,?,?) ON CONFLICT(shop_id,item_key) DO UPDATE SET base_price_ac=excluded.base_price_ac")) {
+            p.setString(1, shopId); p.setString(2, itemKey); p.setLong(3, basePriceAc); p.executeUpdate();
+        }
     }
 
     @Override public void setStock(String shopId, String itemKey, long quantity) throws SQLException {
@@ -100,7 +110,7 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         if (stock < quantity) throw new IllegalStateException("Stock insuficiente.");
         Metrics metrics;
         try (Connection c = storage.open()) { metrics = metrics(c, shopId, itemKey); }
-        long unit = pricing.calculatePrice(new ShopPricingService.MarketSnapshot(shop.basePrice(), stock,
+        long unit = pricing.calculatePrice(new ShopPricingService.MarketSnapshot(itemBasePrice(shopId, itemKey, shop.basePrice()), stock,
                 shop.targetStock(), metrics.demand(), metrics.supply(), minMultiplier, maxMultiplier));
         return new Quote(shopId, itemKey, unit, stock, quantity, Math.multiplyExact(unit, quantity), System.currentTimeMillis());
     }
@@ -117,7 +127,7 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
                 long currentStock = stock(c, shopId, itemKey);
                 if (currentStock < quantity) throw new IllegalStateException("Stock insuficiente.");
                 Metrics marketMetrics = metrics(c, shopId, itemKey);
-                long unit = pricing.calculatePrice(new ShopPricingService.MarketSnapshot(shop.basePrice(), currentStock,
+                long unit = pricing.calculatePrice(new ShopPricingService.MarketSnapshot(itemBasePrice(c, shopId, itemKey, shop.basePrice()), currentStock,
                         shop.targetStock(), marketMetrics.demand(), marketMetrics.supply(), minMultiplier, maxMultiplier));
                 long total = Math.multiplyExact(unit, quantity);
                 ensureAccount(c, buyer);
@@ -168,6 +178,16 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         try(Connection c=storage.open();PreparedStatement p=c.prepareStatement("UPDATE npc_market_deliveries SET delivered=1 WHERE delivery_uuid=? AND buyer_uuid=? AND delivered=0")){
             p.setString(1,deliveryId.toString());p.setString(2,buyer.toString());
             if(p.executeUpdate()!=1)throw new IllegalStateException("Entrega inexistente o ya reclamada.");
+        }
+    }
+
+    private long itemBasePrice(String shopId, String itemKey, long fallback) throws SQLException {
+        try (Connection c = storage.open()) { return itemBasePrice(c, shopId, itemKey, fallback); }
+    }
+    private long itemBasePrice(Connection c, String shopId, String itemKey, long fallback) throws SQLException {
+        try (PreparedStatement p = c.prepareStatement("SELECT base_price_ac FROM npc_market_item_prices WHERE shop_id=? AND item_key=?")) {
+            p.setString(1, shopId); p.setString(2, itemKey);
+            try (ResultSet r = p.executeQuery()) { return r.next() ? r.getLong(1) : fallback; }
         }
     }
 
