@@ -12,8 +12,13 @@ public final class VanillaShopCatalogPolicy {
 
     public static long priceFor(Material material, Map<String, Long> approvedPrices) {
         if (material == null) throw new IllegalArgumentException("material");
-        Long approved = approvedPrices == null ? null : approvedPrices.get(material.name());
-        return approved != null && approved > 0 ? approved : defaultPriceForName(material.name());
+        return priceForName(material.name(), approvedPrices);
+    }
+
+    /** Name-based variant is safe in unit tests and tooling without a running Bukkit server. */
+    public static long priceForName(String materialName, Map<String, Long> approvedPrices) {
+        Long approved = approvedPrices == null ? null : approvedPrices.get(materialName);
+        return approved != null && approved > 0 ? approved : defaultPriceForName(materialName);
     }
 
     public static long defaultPriceForName(String name) {
