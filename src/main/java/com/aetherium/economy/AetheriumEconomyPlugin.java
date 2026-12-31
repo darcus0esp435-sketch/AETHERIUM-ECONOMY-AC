@@ -3,7 +3,6 @@ package com.aetherium.economy;
 import com.aetherium.economy.service.EconomyService;
 import com.aetherium.economy.vault.VaultBridgeLifecycle;
 import com.aetherium.economy.bridge.VisualsEconomyBridge;
-import net.milkbowl.vault.economy.Economy;
 import org.bukkit.plugin.ServicePriority;
 import com.aetherium.economy.storage.SqliteStorage;
 import com.aetherium.economy.shop.ShopPricingService;
