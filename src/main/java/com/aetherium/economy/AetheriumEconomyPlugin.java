@@ -49,6 +49,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
                     getConfig().getDouble("shops.min-price-multiplier",0.50),
                     getConfig().getDouble("shops.max-price-multiplier",2.50));
             npcMarket.initialize();
+            setupVanillaShop();
         } catch (SQLException exception) {
             getLogger().severe("No se pudo inicializar SQLite/mercados: " + exception.getMessage());
             getServer().getPluginManager().disablePlugin(this); return;
@@ -58,6 +59,56 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         getServer().getServicesManager().register(NpcMarketApi.class,npcMarket,this,ServicePriority.Normal);
         getLogger().info("AETHERIUM Economy 0.4.3 habilitado. Checkout NPC transaccional y API de mercados.");
     }
+    private void setupVanillaShop() throws SQLException {
+        if (!getConfig().getBoolean("shops.vanilla.enabled", true)) return;
+        String shopId = getConfig().getString("shops.vanilla.id", "aetherium:vanilla");
+        UUID treasury;
+        try {
+            treasury = UUID.fromString(getConfig().getString("shops.vanilla.seller-account",
+                    "00000000-0000-0000-0000-000000000001"));
+        } catch (IllegalArgumentException ex) {
+            throw new SQLException("shops.vanilla.seller-account no contiene un UUID válido.", ex);
+        }
+        long targetStock = Math.max(1L, getConfig().getLong("shops.vanilla.target-stock", 1_000_000_000_000L));
+        long basePrice = Math.max(1L, getConfig().getLong("shops.vanilla.base-price-ac", 1L));
+        long initialStock = Math.max(0L, getConfig().getLong("shops.vanilla.initial-stock", targetStock));
+        npcMarket.registerShop(shopId, treasury, "", basePrice, targetStock);
+        java.util.Map<String, Long> existing = npcMarket.stockSnapshot(shopId);
+        var configuredPrices = getConfig().getConfigurationSection("shops.vanilla.item-prices");
+        int registered = 0;
+        for (Material material : Material.values()) {
+            if (!material.isItem() || material.isAir()) continue;
+            String key = material.name();
+            if (!existing.containsKey(key)) npcMarket.setStock(shopId, key, initialStock);
+            long price = configuredPrices != null && configuredPrices.contains(key)
+                    ? configuredPrices.getLong(key, defaultVanillaPrice(material))
+                    : defaultVanillaPrice(material);
+            npcMarket.setItemBasePrice(shopId, key, Math.max(1L, price));
+            registered++;
+        }
+        getLogger().info("Catálogo vanilla preparado: " + registered + " artículos en " + shopId + ".");
+    }
+
+    private long defaultVanillaPrice(Material material) {
+        String name = material.name();
+        if (name.contains("NETHERITE") || name.equals("ELYTRA") || name.equals("TOTEM_OF_UNDYING")) return 500;
+        if (name.contains("DIAMOND")) return 150;
+        if (name.contains("EMERALD")) return 100;
+        if (name.contains("ANCIENT_DEBRIS") || name.contains("NETHER_STAR")) return 750;
+        if (name.contains("GOLDEN") || name.contains("GOLD_")) return 35;
+        if (name.contains("IRON") || name.contains("COPPER")) return 12;
+        if (name.contains("REDSTONE") || name.contains("LAPIS") || name.contains("QUARTZ")) return 8;
+        if (material.isEdible()) return name.contains("GOLDEN") ? 40 : 4;
+        if (name.contains("WOOD") || name.contains("LOG") || name.contains("PLANK")
+                || name.contains("STONE") || name.contains("COBBLE") || name.contains("DIRT")
+                || name.contains("SAND") || name.contains("GRAVEL")) return 2;
+        if (material.isBlock()) return 3;
+        if (name.contains("SWORD") || name.contains("PICKAXE") || name.contains("AXE")
+                || name.contains("SHOVEL") || name.contains("HOE") || name.contains("HELMET")
+                || name.contains("CHESTPLATE") || name.contains("LEGGINGS") || name.contains("BOOTS")) return 20;
+        return 5;
+    }
+
     @Override public void onDisable() {
         if(npcMarket!=null)getServer().getServicesManager().unregister(NpcMarketApi.class,npcMarket);
         getLogger().info("AETHERIUM Economy detenido.");
