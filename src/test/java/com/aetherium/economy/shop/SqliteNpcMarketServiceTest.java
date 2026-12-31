@@ -60,6 +60,15 @@ class SqliteNpcMarketServiceTest {
         assertTrue(market.pendingDeliveries(buyer).isEmpty());
     }
 
+    @Test void itemSpecificBasePriceOverridesTheShopDefault() throws Exception {
+        market.setItemBasePrice("constellation:merchant", "DIAMOND", 75);
+        var quote = market.quote("constellation:merchant", "DIAMOND", 2);
+        assertEquals(75, quote.unitPriceAc());
+        assertEquals(150, quote.totalPriceAc());
+        var purchase = market.purchase(buyer, "constellation:merchant", "DIAMOND", 2);
+        assertEquals(150, purchase.totalPriceAc());
+    }
+
     @Test void deliveryCanOnlyBeMarkedByItsOwnerAndOnce() throws Exception {
         var purchase = market.purchase(buyer, "constellation:merchant", "DIAMOND", 1);
         assertThrows(IllegalStateException.class, () -> market.markDelivered(seller, purchase.deliveryId()));
