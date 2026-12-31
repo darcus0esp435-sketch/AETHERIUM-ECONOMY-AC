@@ -63,6 +63,9 @@ public final class VanillaShopBridge implements PluginMessageListener {
                             for (Material material : materials()) {
                                 if (!existing.containsKey(material.name()))
                                     plugin.shopStock().setStock(SHOP_ID, material.name(), INFINITE_STOCK);
+                                if (market.itemBasePrice(SHOP_ID, material.name()) == null)
+                                    market.setItemBasePrice(SHOP_ID, material.name(),
+                                            VanillaShopCatalogPolicy.priceFor(material, approvedPrices));
                             }
                             seeded = true;
                         }
@@ -141,7 +144,7 @@ public final class VanillaShopBridge implements PluginMessageListener {
         for (Material material : materials) {
             out.writeUTF(material.name());
             out.writeLong(INFINITE_STOCK);
-            out.writeLong(approvedPrices.getOrDefault(material.name(), 3L));
+            out.writeLong(VanillaShopCatalogPolicy.priceFor(material, approvedPrices));
         }
         out.flush();
         return bytes.toByteArray();
