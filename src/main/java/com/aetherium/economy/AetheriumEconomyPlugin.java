@@ -142,7 +142,14 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         java.util.Map<String, Long> configured = new java.util.LinkedHashMap<>();
         var section = getConfig().getConfigurationSection("currency.physical-denominations");
         if (section != null) for (String key : section.getKeys(false)) configured.put(key, section.getLong(key));
-        CoinDenominations denominations = configured.isEmpty() ? CoinDenominations.defaults() : CoinDenominations.of(configured);
+        CoinDenominations denominations = CoinDenominations.defaults();
+        java.util.Map<String, Long> official = new java.util.LinkedHashMap<>();
+        for (var denomination : denominations.descending()) official.put(denomination.key(), denomination.value());
+        if (!configured.equals(official)) {
+            getConfig().set("currency.physical-denominations", official);
+            saveConfig();
+            getLogger().info("Escala monetaria AC migrada a las siete denominaciones oficiales (x1.000).");
+        }
         byte[] secret = CoinSecretStore.loadOrCreate(new File(getDataFolder(), "coin-secret.key").toPath());
         coinService = new CoinService(storage, denominations, new CoinSigner(secret), maxBalance,
                 getConfig().getInt("coins.max-per-withdraw", 36));

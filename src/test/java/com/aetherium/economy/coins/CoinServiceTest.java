@@ -44,7 +44,7 @@ class CoinServiceTest {
         economy = new EconomyService(storage, MAX);
         admin = new AdminEconomyService(storage, MAX, 1_000_000_000_000L, 10_000_000_000_000L);
         signer = new CoinSigner(new byte[32]);
-        coins = new CoinService(storage, CoinDenominations.defaults(), signer, MAX, 36);
+        coins = new CoinService(storage, CoinDenominations.defaults(), signer, MAX, 5_000);
         economy.ensureAccount(player, 0);
         economy.ensureAccount(other, 0);
         admin.mint(ADMIN, player, 2_000_000L, "test funding");
@@ -57,7 +57,9 @@ class CoinServiceTest {
 
     @Test void withdrawIssuesMinimalCoinsAndDebits() throws Exception {
         List<CoinService.Token> tokens = coins.issue(player, 1_010_100L);
-        assertEquals(List.of("gold", "silver", "iron"), tokens.stream().map(CoinService.Token::denomination).toList());
+        assertEquals(1L, tokens.stream().filter(t -> t.denomination().equals("silver")).count());
+        assertEquals(10L, tokens.stream().filter(t -> t.denomination().equals("iron")).count());
+        assertEquals(100L, tokens.stream().filter(t -> t.denomination().equals("copper")).count());
         assertEquals(2_000_000L - 1_010_100L, economy.getBalance(player));
         assertEquals(tokens.size(), tokens.stream().map(CoinService.Token::serial).distinct().count());
         assertTrue(tokens.stream().allMatch(coins::verify));
@@ -76,10 +78,10 @@ class CoinServiceTest {
 
     @Test void aCoinCanOnlyBeRedeemedOnce() throws Exception {
         var coin = coins.issue(player, 100L).get(0);
-        assertEquals(100L, coins.redeem(other, coin));
+        assertEquals(1L, coins.redeem(other, coin));
         var second = assertThrows(CoinException.class, () -> coins.redeem(player, coin));
         assertEquals(CoinException.Reason.ALREADY_REDEEMED, second.reason());
-        assertEquals(100L, economy.getBalance(other));
+        assertEquals(1L, economy.getBalance(other));
         assertIntegrity();
     }
 
@@ -96,13 +98,13 @@ class CoinServiceTest {
             assertEquals(CoinException.Reason.INVALID_COIN, e.reason());
         }
         assertEquals(0L, economy.getBalance(other));
-        assertEquals(100L, coins.redeem(other, real), "la moneda legítima sigue siendo canjeable");
+        assertEquals(1L, coins.redeem(other, real), "la moneda legítima sigue siendo canjeable");
         assertIntegrity();
     }
 
     @Test void properlySignedCoinMissingFromTheLedgerIsRejected() throws Exception {
         String serial = UUID.randomUUID().toString();
-        var ghost = new CoinService.Token(serial, "gold", 1_000_000L, signer.sign(serial, "gold", 1_000_000L));
+        var ghost = new CoinService.Token(serial, "gold", 1_000_000_000L, signer.sign(serial, "gold", 1_000_000_000L));
         assertTrue(coins.verify(ghost));
         var e = assertThrows(CoinException.class, () -> coins.redeem(other, ghost));
         assertEquals(CoinException.Reason.INVALID_COIN, e.reason());
@@ -129,24 +131,24 @@ class CoinServiceTest {
         admin.setFrozen(ADMIN, player, true, "investigation");
         assertThrows(IllegalStateException.class, () -> coins.issue(player, 100L));
         admin.setFrozen(ADMIN, other, false, "cleared");
-        assertEquals(100L, coins.redeem(other, coin), "una moneda rechazada sigue canjeable (no se consumió)");
+        assertEquals(1L, coins.redeem(other, coin), "una moneda rechazada sigue canjeable (no se consumió)");
         assertIntegrity();
     }
 
     @Test void depositExceedingMaxBalanceRollsBackAndKeepsTheCoinRedeemable() throws Exception {
         var tiny = new CoinService(storage, CoinDenominations.defaults(), signer, 150L, 36);
-        var coin = coins.issue(player, 100L).get(0);
+        var coin = coins.issue(player, 1_000L).get(0);
         UUID rich = UUID.randomUUID();
         economy.ensureAccount(rich, 0);
         admin.mint(ADMIN, rich, 100L, "test");
         assertThrows(IllegalStateException.class, () -> tiny.redeem(rich, coin));
         assertEquals(100L, economy.getBalance(rich));
-        assertEquals(100L, coins.redeem(other, coin));
+        assertEquals(1_000L, coins.redeem(other, coin));
         assertIntegrity();
     }
 
     @Test void concurrentRedeemOfTheSameCoinCreditsExactlyOnce() throws Exception {
-        var coin = coins.issue(player, 10_000L).get(0);
+        var coin = coins.issue(player, 1_000L).get(0);
         int threads = 8;
         List<UUID> receivers = new ArrayList<>();
         for (int i = 0; i < threads; i++) { UUID id = UUID.randomUUID(); receivers.add(id); economy.ensureAccount(id, 0); }
@@ -171,7 +173,7 @@ class CoinServiceTest {
         assertEquals(0, unexpected.get());
         long total = 0;
         for (UUID id : receivers) total += economy.getBalance(id);
-        assertEquals(10_000L, total);
+        assertEquals(1_000L, total);
         assertIntegrity();
     }
 
@@ -181,7 +183,7 @@ class CoinServiceTest {
         changed.put("iron", 250L);
         changed.put("copper", 1L);
         var reconfigured = new CoinService(storage, CoinDenominations.of(changed), signer, MAX, 36);
-        assertEquals(100L, reconfigured.redeem(other, coin), "se acredita el valor con el que se emitió");
+        assertEquals(1L, reconfigured.redeem(other, coin), "se acredita el valor con el que se emitió");
         assertFalse(reconfigured.denominations().byKey("silver").isPresent());
     }
 }
