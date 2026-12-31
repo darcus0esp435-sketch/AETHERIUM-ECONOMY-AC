@@ -13,9 +13,10 @@ La economía utiliza una sola unidad contable: AC. Las monedas físicas son deno
 | Plata | 1.000.000 AC |
 | Oro | 1.000.000.000 AC |
 | Platino | 1.000.000.000.000 AC |
-| Aetherium | 1.000.000.000.000.000 AC |
+| Mithril | 1.000.000.000.000.000 AC |
+| Aetherium | 1.000.000.000.000.000.000 AC |
 
-Cada moneda superior equivale a exactamente 1.000 monedas de la denominación inmediatamente inferior. No existe una denominación Mithril en la escala oficial.
+Cada moneda superior equivale a exactamente 1.000 monedas de la denominación inmediatamente inferior. Mithril ocupa el escalón entre Platino y Aetherium; Aetherium es la denominación máxima.
 
 Los valores se almacenan como enteros AC en un tipo de 64 bits con validación contra el saldo máximo. Nunca usar coma flotante para operaciones monetarias.
 
@@ -107,4 +108,4 @@ El saldo virtual principal es la cuenta económica normal del jugador (economy_a
 
 ## 9. Estado actual de esta rama
 
-La primera etapa actualiza las seis denominaciones oficiales y migra la configuración antigua al arrancar el plugin. La implementación de bolsas, pagos físicos y la interacción bancaria todavía está pendiente; no desplegar hasta completar y probar las etapas siguientes.
+La primera etapa actualiza las siete denominaciones oficiales y migra la configuración antigua al arrancar el plugin. La implementación de bolsas, pagos físicos y la interacción bancaria todavía está pendiente; no desplegar hasta completar y probar las etapas siguientes.
