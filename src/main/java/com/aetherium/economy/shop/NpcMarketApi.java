@@ -18,8 +18,8 @@ public interface NpcMarketApi {
     record ShopInfo(String shopId, UUID sellerAccount, String ownerEntityId,
                     long basePriceAc, long targetStock) {}
 
-    /** Returns registered markets in stable order for UI discovery. */
-    List<ShopInfo> shops() throws SQLException;
+    /** Returns registered markets in stable order for UI discovery. Default keeps older/custom providers binary-friendly. */
+    default List<ShopInfo> shops() throws SQLException { return List.of(); }
     void registerShop(String shopId, UUID sellerAccount, String ownerEntityId, long basePriceAc, long targetStock) throws SQLException;
     void setStock(String shopId, String itemKey, long quantity) throws SQLException;
     void setItemBasePrice(String shopId, String itemKey, long basePriceAc) throws SQLException;
