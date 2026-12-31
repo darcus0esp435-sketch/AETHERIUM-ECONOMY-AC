@@ -151,6 +151,78 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
             } catch (Exception ex) { Bukkit.getScheduler().runTask(this, () -> player.sendMessage("§cNo se pudo consultar el historial.")); } }); return true;
         }
         if (command.getName().equalsIgnoreCase("tienda")) {
+            if (args.length >= 1 && args[0].equalsIgnoreCase("crear")) {
+                if (!(sender instanceof Player player)) { sender.sendMessage("Solo jugadores pueden crear mercados."); return true; }
+                if (args.length != 3) { player.sendMessage("§eUso: /tienda crear <precio_base_AC> <stock_objetivo>"); return true; }
+                try {
+                    long base = Long.parseLong(args[1]);
+                    long target = Long.parseLong(args[2]);
+                    if (base <= 0 || target <= 0) throw new NumberFormatException();
+                    String shopId = "player:" + player.getUniqueId();
+                    Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
+                        try {
+                            npcMarket.registerShop(shopId, player.getUniqueId(), "", base, target);
+                            Bukkit.getScheduler().runTask(this, () -> player.sendMessage("§aMercado creado. Publica artículos con §e/tienda publicar <MATERIAL> <cantidad>§a."));
+                        } catch (Exception ex) {
+                            Bukkit.getScheduler().runTask(this, () -> player.sendMessage("§cNo se pudo crear el mercado: " + ex.getMessage()));
+                        }
+                    });
+                } catch (NumberFormatException ex) { player.sendMessage("§cEl precio y el stock objetivo deben ser números positivos."); }
+                return true;
+            }
+            if (args.length >= 1 && args[0].equalsIgnoreCase("publicar")) {
+                if (!(sender instanceof Player player)) { sender.sendMessage("Solo jugadores pueden publicar artículos."); return true; }
+                if (args.length != 3) { player.sendMessage("§eUso: /tienda publicar <MATERIAL> <cantidad>"); return true; }
+                Material material = Material.matchMaterial(args[1]);
+                long quantity;
+                try { quantity = Long.parseLong(args[2]); } catch (NumberFormatException ex) { quantity = -1; }
+                if (material == null || !material.isItem() || material.isAir() || quantity < 1 || quantity > 2304) {
+                    player.sendMessage("§cArtículo o cantidad inválidos (máximo 2304 unidades)."); return true;
+                }
+                final long amount = quantity;
+                final String shopId = "player:" + player.getUniqueId();
+                Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
+                    try {
+                        boolean owns = npcMarket.shops().stream().anyMatch(info -> info.shopId().equals(shopId)
+                                && info.sellerAccount().equals(player.getUniqueId()));
+                        Bukkit.getScheduler().runTask(this, () -> {
+                            if (!player.isOnline()) return;
+                            if (!owns) { player.sendMessage("§cPrimero crea tu mercado con §e/tienda crear <precio_base_AC> <stock_objetivo>§c."); return; }
+                            long available = java.util.Arrays.stream(player.getInventory().getStorageContents())
+                                    .filter(java.util.Objects::nonNull).filter(stack -> stack.getType() == material)
+                                    .mapToLong(ItemStack::getAmount).sum();
+                            if (available < amount) { player.sendMessage("§cNo tienes suficientes unidades de " + material.name() + "."); return; }
+                            long remaining = amount;
+                            for (int slot = 0; slot < player.getInventory().getStorageContents().length && remaining > 0; slot++) {
+                                ItemStack stack = player.getInventory().getItem(slot);
+                                if (stack == null || stack.getType() != material) continue;
+                                int take = (int) Math.min(remaining, stack.getAmount());
+                                stack.setAmount(stack.getAmount() - take);
+                                remaining -= take;
+                                if (stack.getAmount() <= 0) player.getInventory().setItem(slot, null);
+                            }
+                            Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
+                                try {
+                                    npcMarket.setItemBasePrice(shopId, material.name(), defaultVanillaPrice(material));
+                                    npcMarket.restock(shopId, material.name(), amount);
+                                    Bukkit.getScheduler().runTask(this, () -> player.sendMessage("§aPublicaste §e" + amount + "x " + material.name() + "§a en tu mercado."));
+                                } catch (Exception ex) {
+                                    Bukkit.getScheduler().runTask(this, () -> {
+                                        if (!player.isOnline()) return;
+                                        ItemStack refund = new ItemStack(material, (int) amount);
+                                        var leftovers = player.getInventory().addItem(refund);
+                                        leftovers.values().forEach(item -> player.getWorld().dropItemNaturally(player.getLocation(), item));
+                                        player.sendMessage("§cNo se pudo publicar el artículo; se devolvió tu inventario: " + ex.getMessage());
+                                    });
+                                }
+                            });
+                        });
+                    } catch (Exception ex) {
+                        Bukkit.getScheduler().runTask(this, () -> player.sendMessage("§cNo se pudo verificar tu mercado."));
+                    }
+                });
+                return true;
+            }
             if(args.length>=1 && args[0].equalsIgnoreCase("comprar")) {
                 if(!(sender instanceof Player player)){sender.sendMessage("Solo jugadores pueden comprar.");return true;}
                 if(args.length!=4){player.sendMessage("§eUso: /tienda comprar <tienda> <MATERIAL> <cantidad>");return true;}
