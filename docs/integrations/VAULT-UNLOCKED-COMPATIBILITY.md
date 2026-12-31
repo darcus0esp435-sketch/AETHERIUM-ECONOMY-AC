@@ -23,7 +23,7 @@ La API clásica se compila por separado con VaultAPI 1.7. La API moderna se comp
 | Módulo | Contrato |
 |---|---|
 | AETHERIUM-VISUAL Fabric 0.9.11 | Envía solicitudes versionadas a Paper; nunca enlaza Vault ni modifica saldos. |
-| AETHERIUM-CONTROL Paper 0.9.1 | Distribuye manifiestos/recursos por `aetherium:control`; no depende de Vault. |
+| AETHERIUM-CONTROL Paper 0.9.2 | Distribuye manifiestos/recursos por `aetherium:control`; no depende de Vault. |
 | AETHERIUM-PAPER-VISUAL 0.3.0 | Conecta la interfaz del servidor con servicios de dominio; no mantiene saldos. |
 | AETHERIUM-ECONOMY-AC 0.16.1 | Publica EconomyApi de AETHERIUM y los proveedores Vault clásico/VaultUnlocked 2.x. |
 | Otros plugins AETHERIUM | Para compras, mercado, subastas y operaciones internas, consumen la API de dominio de Economy AC. Solo usan Vault si necesitan interoperabilidad con plugins externos. |
