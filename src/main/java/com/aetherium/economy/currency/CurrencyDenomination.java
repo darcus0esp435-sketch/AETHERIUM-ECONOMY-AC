@@ -2,15 +2,17 @@ package com.aetherium.economy.currency;
 
 import java.util.Arrays;
 
-/** Physical representations of the single AC currency. Values are expressed in AC. */
+/**
+ * Denominaciones oficiales de la moneda AC. Cada escalón equivale exactamente a 1.000
+ * monedas de la denominación anterior. Los valores se expresan en AC y caben en long.
+ */
 public enum CurrencyDenomination {
     COPPER("copper", 1L),
-    IRON("iron", 100L),
-    SILVER("silver", 10_000L),
-    GOLD("gold", 1_000_000L),
-    PLATINUM("platinum", 100_000_000L),
-    MITHRIL("mithril", 10_000_000_000L),
-    AETHERIUM("aetherium", 1_000_000_000_000L);
+    IRON("iron", 1_000L),
+    SILVER("silver", 1_000_000L),
+    GOLD("gold", 1_000_000_000L),
+    PLATINUM("platinum", 1_000_000_000_000L),
+    AETHERIUM("aetherium", 1_000_000_000_000_000L);
 
     private final String key;
     private final long value;
