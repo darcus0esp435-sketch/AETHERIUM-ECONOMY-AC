@@ -2,7 +2,7 @@ name: Build AETHERIUM Economy
 
 on:
   push:
-    branches: [ main, 'feature/**', 'develop' ]
+    branches: [ main, 'feature/**', 'develop', 'integration/**' ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
@@ -16,15 +16,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up JDK 21
+      - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.12.1'
+          gradle-version: '8.14.3'
       - name: Build and test
         run: gradle clean test shadowJar --no-daemon
       - name: Upload plugin JAR
