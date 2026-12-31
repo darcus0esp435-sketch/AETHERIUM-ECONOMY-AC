@@ -193,13 +193,13 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
                             if (!player.isOnline()) return;
                             if (!owns) { player.sendMessage("§cPrimero crea tu mercado con §e/tienda crear <precio_base_AC> <stock_objetivo>§c."); return; }
                             long available = java.util.Arrays.stream(player.getInventory().getStorageContents())
-                                    .filter(java.util.Objects::nonNull).filter(stack -> stack.getType() == material)
+                                    .filter(java.util.Objects::nonNull).filter(stack -> stack.getType() == material && !stack.hasItemMeta())
                                     .mapToLong(ItemStack::getAmount).sum();
                             if (available < amount) { player.sendMessage("§cNo tienes suficientes unidades de " + material.name() + "."); return; }
                             long remaining = amount;
                             for (int slot = 0; slot < player.getInventory().getStorageContents().length && remaining > 0; slot++) {
                                 ItemStack stack = player.getInventory().getItem(slot);
-                                if (stack == null || stack.getType() != material) continue;
+                                if (stack == null || stack.getType() != material || stack.hasItemMeta()) continue;
                                 int take = (int) Math.min(remaining, stack.getAmount());
                                 stack.setAmount(stack.getAmount() - take);
                                 remaining -= take;
