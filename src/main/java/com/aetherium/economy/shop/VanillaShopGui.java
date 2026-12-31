@@ -37,7 +37,7 @@ public final class VanillaShopGui implements Listener {
         this.plugin = plugin;
         this.market = market;
         this.catalog = java.util.Arrays.stream(Material.values())
-                .filter(m -> m.isItem() && !m.isAir() && !m.isLegacy() && !m.name().startsWith("DEBUG_") && !m.name().startsWith("LEGACY_") && !adminOnly(m))
+                .filter(VanillaShopBridge::isShopEligible)
                 .sorted(Comparator.comparing(Material::name)).toList();
     }
 
@@ -51,7 +51,9 @@ public final class VanillaShopGui implements Listener {
                             Map<String, Long> existing = market.stockSnapshot(SHOP);
                             for (Material material : catalog) {
                                 if (!existing.containsKey(material.name())) market.setStock(SHOP, material.name(), Long.MAX_VALUE);
-                                if (market.itemBasePrice(SHOP, material.name()) == null) market.setItemBasePrice(SHOP, material.name(), 3L);
+                                if (market.itemBasePrice(SHOP, material.name()) == null)
+                                    market.setItemBasePrice(SHOP, material.name(),
+                                            VanillaShopCatalogPolicy.defaultPriceForName(material.name()));
                             }
                             seeded = true;
                         }
@@ -173,34 +175,7 @@ public final class VanillaShopGui implements Listener {
     }
 
     private static boolean inCategory(Material m, String category) {
-        String n=m.name();
-        return switch(category) {
-            case "building" -> containsAny(n,"_PLANKS","_LOG","_WOOD","_STAIRS","_SLAB","_WALL","_FENCE","_DOOR","_TRAPDOOR","_GLASS","_BRICKS","_CONCRETE","_TERRACOTTA","_WOOL","_CARPET","_STONE","_ORE","_BLOCK","_BUTTON","_PRESSURE_PLATE");
-            case "combat" -> containsAny(n,"SWORD","AXE","BOW","CROSSBOW","TRIDENT","SHIELD","HELMET","CHESTPLATE","LEGGINGS","BOOTS","ARROW","MACE","SPEAR");
-            case "tools" -> containsAny(n,"PICKAXE","SHOVEL","HOE","SHEARS","FLINT_AND_STEEL","FISHING_ROD","BRUSH","COMPASS","CLOCK","SPYGLASS");
-            case "food" -> containsAny(n,"APPLE","BREAD","BEEF","PORKCHOP","CHICKEN","MUTTON","RABBIT","COD","SALMON","CARROT","POTATO","BEETROOT","COOKIE","CAKE","PIE","STEW","SOUP","MELON_SLICE","BERRY","HONEY_BOTTLE","GOLDEN_CARROT","GOLDEN_APPLE");
-            case "nature" -> containsAny(n,"SAPLING","LEAVES","FLOWER","TULIP","DAISY","ORCHID","FERN","GRASS","VINE","MOSS","SEAGRASS","KELP","CORAL","MUSHROOM","ROOTS","LILY_PAD","AZALEA","CACTUS");
-            case "redstone" -> containsAny(n,"REDSTONE","REPEATER","COMPARATOR","PISTON","OBSERVER","HOPPER","DISPENSER","DROPPER","LEVER","DAYLIGHT_DETECTOR","NOTE_BLOCK","TARGET","TRIPWIRE","SCULK_SENSOR");
-            case "transport" -> containsAny(n,"MINECART","RAIL","BOAT","CHEST_BOAT","SADDLE","HORSE_ARMOR","ELYTRA","LEAD");
-            case "brewing" -> containsAny(n,"POTION","BREWING_STAND","BLAZE_POWDER","GHAST_TEAR","FERMENTED_SPIDER_EYE","NETHER_WART","DRAGON_BREATH");
-            case "decoration" -> containsAny(n,"BANNER","CANDLE","PAINTING","ITEM_FRAME","FLOWER_POT","HEAD","SKULL","CARPET","GLOW_INK_SAC","ARMOR_STAND");
-            case "minerals" -> containsAny(n,"INGOT","NUGGET","DIAMOND","EMERALD","LAPIS","QUARTZ","RAW_","COAL","COPPER","IRON_ORE","GOLD_ORE","ANCIENT_DEBRIS","AMETHYST","PRISMARINE_SHARD");
-            case "utility" -> containsAny(n,"CHEST","BARREL","SHULKER_BOX","BOOK","MAP","PAPER","NAME_TAG","BUCKET","BUNDLE","ENDER_PEARL","ENDER_CHEST","ANVIL","GRINDSTONE","SMITHING_TABLE","ENCHANTING_TABLE");
-            case "farming" -> containsAny(n,"SEEDS","WHEAT","FARMLAND","COMPOSTER","BONE_MEAL","SHEARS","SUGAR_CANE","PUMPKIN","MELON","HAY_BLOCK","EGG","MILK_BUCKET");
-            case "aquatic" -> containsAny(n,"FISH","COD","SALMON","PUFFERFISH","TROPICAL","PRISMARINE","NAUTILUS","HEART_OF_THE_SEA","CONDUIT","CORAL","KELP","SEAGRASS","SPONGE");
-            case "nether" -> containsAny(n,"NETHER","BLAZE","GHAST","MAGMA","PIGLIN","WITHER","SOUL_SAND","SOUL_SOIL","CRIMSON","WARPED","QUARTZ");
-            case "end" -> containsAny(n,"END_STONE","END_CRYSTAL","CHORUS","PURPUR","SHULKER","ELYTRA","DRAGON");
-            case "misc" -> !inCategory(m,"building") && !inCategory(m,"combat") && !inCategory(m,"tools")
-                    && !inCategory(m,"food") && !inCategory(m,"nature") && !inCategory(m,"redstone")
-                    && !inCategory(m,"transport") && !inCategory(m,"brewing") && !inCategory(m,"decoration")
-                    && !inCategory(m,"minerals") && !inCategory(m,"utility") && !inCategory(m,"farming")
-                    && !inCategory(m,"aquatic") && !inCategory(m,"nether") && !inCategory(m,"end");
-            default -> true;
-        };
-    }
-    private static boolean containsAny(String value, String... tokens) {
-        for(String token:tokens) if(value.contains(token)) return true;
-        return false;
+        return category.equals("all") || VanillaShopCatalogPolicy.categoryForName(m.name()).equals(category);
     }
     private static String categoryName(String category) {
         return switch(category) {

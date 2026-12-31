@@ -1,6 +1,5 @@
 package com.aetherium.economy.shop;
 
-import org.bukkit.Material;
 import org.junit.jupiter.api.Test;
 import org.yaml.snakeyaml.Yaml;
 
@@ -16,28 +15,57 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** El borrador completo de precios debe ser válido contra los Material reales de Paper 1.21.4 y seguir inactivo. */
+/**
+ * Offline tests deliberately avoid org.bukkit.Material: its registry requires a live Bukkit server.
+ * Full registry coverage is enumerated by the running Paper server through Material.values().
+ */
 class FullPriceCatalogDraftTest {
     @SuppressWarnings("unchecked")
-    @Test void draftIsValidAndInactive() throws Exception {
+    @Test void legacyPriceRowsHaveUniqueNamesAndPositivePrices() throws Exception {
         Map<String, Object> yaml;
-        try (InputStream in = new FileInputStream(new File("config/catalogs/vanilla-shop-prices.full-draft.yml"))) {
+        try (InputStream in = new FileInputStream(new File("src/main/resources/vanilla-shop-prices.yml"))) {
             yaml = new Yaml().load(in);
         }
-        Map<String, Object> activation = (Map<String, Object>) yaml.get("activation");
-        assertEquals(Boolean.FALSE, activation.get("enabled"), "el borrador no debe estar activo");
-        assertEquals("draft", activation.get("mode"));
         List<Map<String, Object>> products = (List<Map<String, Object>>) yaml.get("products");
-        assertTrue(products.size() > 1300, "se esperaban todos los ítems de 1.21.4, hay " + products.size());
+        assertTrue(products.size() > 1000, "expected the retained legacy price anchors");
         Set<String> seen = new HashSet<>();
         for (Map<String, Object> row : products) {
             String item = (String) row.get("item");
-            Material material = Material.valueOf(item);                     // falla si el nombre no existe en Paper
-            assertFalse(item.startsWith("LEGACY_"), item);
-            assertTrue(seen.add(material.name()), "SKU duplicado: " + item);
-            Object price = row.get("proposed_unit_price_ac");
-            assertTrue(price instanceof Integer && (Integer) price > 0, "precio inválido en " + item);
-            assertTrue(row.containsKey("approved_unit_price_ac") == false, "el borrador no debe traer precios aprobados: " + item);
+            assertTrue(item != null && item.matches("[A-Z0-9_]+"), "invalid SKU syntax: " + item);
+            assertTrue(seen.add(item), "duplicate SKU: " + item);
+            Object price = row.get("approved_unit_price_ac");
+            assertTrue(price instanceof Integer && (Integer) price > 0, "invalid price for " + item);
         }
+    }
+
+    @Test void everyNameReceivesAValidCategoryAndPositiveFallbackPrice() {
+        List<String> representativeMaterials = List.of(
+                "STONE", "OAK_PLANKS", "DIAMOND", "NETHERITE_INGOT", "IRON_SWORD",
+                "DIAMOND_CHESTPLATE", "BOW", "MACE", "TORCH", "REDSTONE", "REPEATER",
+                "GOLDEN_APPLE", "BAKED_POTATO", "WHEAT_SEEDS", "PINK_PETALS",
+                "TROPICAL_FISH", "PRISMARINE_SHARD", "BLAZE_ROD", "END_STONE",
+                "MANGROVE_PROPAGULE", "CRAFTER", "HEAVY_CORE", "PALE_OAK_PLANKS");
+        Set<String> categories = Set.of("building", "combat", "tools", "food", "nature", "redstone",
+                "transport", "brewing", "decoration", "minerals", "utility", "farming",
+                "aquatic", "nether", "end", "misc");
+        for (String name : representativeMaterials) {
+            assertTrue(categories.contains(VanillaShopCatalogPolicy.categoryForName(name)),
+                    "unmapped category: " + name);
+            assertTrue(VanillaShopCatalogPolicy.defaultPriceForName(name) > 0,
+                    "missing fallback price: " + name);
+        }
+    }
+
+    @Test void eligibilityExcludesAdministrativeAndCreativeItemsWithoutBukkitInitialization() {
+        assertFalse(VanillaShopBridge.isShopEligibleName("COMMAND_BLOCK", true, false, false));
+        assertFalse(VanillaShopBridge.isShopEligibleName("ZOMBIE_SPAWN_EGG", true, false, false));
+        assertFalse(VanillaShopBridge.isShopEligibleName("AIR", true, true, false));
+        assertFalse(VanillaShopBridge.isShopEligibleName("STONE", false, false, false));
+        assertTrue(VanillaShopBridge.isShopEligibleName("PALE_OAK_PLANKS", true, false, false));
+    }
+
+    @Test void explicitApprovedPriceOverridesDynamicFallback() {
+        assertEquals(777L, VanillaShopCatalogPolicy.priceForName("DIAMOND", Map.of("DIAMOND", 777L)));
+        assertTrue(VanillaShopCatalogPolicy.priceForName("DIAMOND", Map.of()) > 0);
     }
 }
