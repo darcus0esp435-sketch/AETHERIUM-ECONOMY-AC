@@ -14,7 +14,12 @@ public interface NpcMarketApi {
                     long totalPriceAc, long createdAt) {}
     record HistoryEntry(UUID deliveryId, String shopId, String itemKey, long quantity,
                         long totalPriceAc, long createdAt, boolean delivered) {}
+    /** Public shop metadata for CONTROL/Visual catalog discovery; never exposes balances. */
+    record ShopInfo(String shopId, UUID sellerAccount, String ownerEntityId,
+                    long basePriceAc, long targetStock) {}
 
+    /** Returns registered markets in stable order for UI discovery. */
+    List<ShopInfo> shops() throws SQLException;
     void registerShop(String shopId, UUID sellerAccount, String ownerEntityId, long basePriceAc, long targetStock) throws SQLException;
     void setStock(String shopId, String itemKey, long quantity) throws SQLException;
     void setItemBasePrice(String shopId, String itemKey, long basePriceAc) throws SQLException;
