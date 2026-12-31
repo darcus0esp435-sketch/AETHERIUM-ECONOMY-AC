@@ -69,6 +69,15 @@ class SqliteNpcMarketServiceTest {
         assertEquals(150, purchase.totalPriceAc());
     }
 
+    @Test void playerMarketRestockAndShopDirectoryArePersisted() throws Exception {
+        UUID playerSeller = UUID.randomUUID();
+        market.registerShop("player:" + playerSeller, playerSeller, "", 5, 100);
+        market.restock("player:" + playerSeller, "STONE", 24);
+        assertEquals(24L, market.stockSnapshot("player:" + playerSeller).get("STONE"));
+        assertTrue(market.shops().stream().anyMatch(s -> s.shopId().equals("player:" + playerSeller)
+                && s.sellerAccount().equals(playerSeller)));
+    }
+
     @Test void deliveryCanOnlyBeMarkedByItsOwnerAndOnce() throws Exception {
         var purchase = market.purchase(buyer, "constellation:merchant", "DIAMOND", 1);
         assertThrows(IllegalStateException.class, () -> market.markDelivered(seller, purchase.deliveryId()));
