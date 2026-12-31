@@ -6,6 +6,7 @@ import java.util.UUID;
 
 /** Stable Bukkit ServicesManager contract for NPC and off-world civilization markets. */
 public interface NpcMarketApi {
+    record ShopInfo(String shopId, UUID sellerAccount, String ownerEntityId, long basePriceAc, long targetStock) {}
     record Quote(String shopId, String itemKey, long unitPriceAc, long availableStock,
                  long quantity, long totalPriceAc, long quotedAt) {}
     record Purchase(UUID deliveryId, UUID buyer, String shopId, String itemKey,
@@ -17,6 +18,8 @@ public interface NpcMarketApi {
     void setStock(String shopId, String itemKey, long quantity) throws SQLException;
     void setItemBasePrice(String shopId, String itemKey, long basePriceAc) throws SQLException;
     java.util.Map<String, Long> stockSnapshot(String shopId) throws SQLException;
+    List<ShopInfo> shops() throws SQLException;
+    void restock(String shopId, String itemKey, long quantity) throws SQLException;
     Quote quote(String shopId, String itemKey, long quantity) throws SQLException;
     Purchase purchase(UUID buyer, String shopId, String itemKey, long quantity) throws SQLException;
     List<Delivery> pendingDeliveries(UUID buyer) throws SQLException;
