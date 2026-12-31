@@ -148,7 +148,7 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         if (!configured.equals(official)) {
             getConfig().set("currency.physical-denominations", official);
             saveConfig();
-            getLogger().info("Escala monetaria AC migrada a las seis denominaciones oficiales (x1.000).");
+            getLogger().info("Escala monetaria AC migrada a las siete denominaciones oficiales (x1.000).");
         }
         byte[] secret = CoinSecretStore.loadOrCreate(new File(getDataFolder(), "coin-secret.key").toPath());
         coinService = new CoinService(storage, denominations, new CoinSigner(secret), maxBalance,
