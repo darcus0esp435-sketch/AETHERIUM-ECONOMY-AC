@@ -395,6 +395,7 @@ public final class AuctionNetworkBridge implements PluginMessageListener, Listen
                             listing.currentBid(), "auction-sale-settlement");
                     delivery(c, listing.highBidder(), id, listing.material(), listing.itemData(), listing.quantity());
                     notifyBuyer = listing.highBidder();
+                    notifySeller = listing.seller();
                     try (PreparedStatement p = c.prepareStatement("UPDATE auction_listings SET status='SOLD' WHERE id=? AND status='OPEN'")) {
                         p.setLong(1, id); if (p.executeUpdate() != 1) throw new IllegalStateException("La subasta cambió durante el cierre.");
                     }
@@ -413,7 +414,9 @@ public final class AuctionNetworkBridge implements PluginMessageListener, Listen
         } catch (SQLException ex) {
             plugin.getLogger().warning("Error SQL liquidando subasta #" + id + ": " + ex.getMessage());
         }
-        if (notifySeller != null) notify(notifySeller, "Tu subasta #" + id + " terminó sin pujas. Puedes reclamar el objeto.");
+        if (notifySeller != null) notify(notifySeller, notifyBuyer == null
+                ? "Tu subasta #" + id + " terminó sin pujas. Puedes reclamar el objeto."
+                : "Tu objeto de la subasta #" + id + " se vendió por AC. El saldo ya fue acreditado.");
         if (notifyBuyer != null) notify(notifyBuyer, "Ganaste la subasta #" + id + ". Reclama tu objeto desde Comercio.");
         if (notifySeller != null) { Player player = Bukkit.getPlayer(notifySeller); if (player != null) sendClaimables(player); }
         if (notifyBuyer != null) { Player player = Bukkit.getPlayer(notifyBuyer); if (player != null) sendClaimables(player); }
@@ -431,7 +434,7 @@ public final class AuctionNetworkBridge implements PluginMessageListener, Listen
             try (ResultSet r = p.executeQuery()) {
                 if (!r.next()) throw new IllegalArgumentException("Subasta inexistente.");
                 return new Listing(r.getLong("id"), UUID.fromString(r.getString("seller_uuid")),
-                        r.getString("item_material"), r.getInt("quantity"), r.getLong("start_price"),
+                        r.getString("item_material"), r.getBytes("item_data"), r.getInt("quantity"), r.getLong("start_price"),
                         r.getLong("current_bid"), uuid(r.getString("high_bidder_uuid")),
                         r.getLong("ends_at"), r.getString("status"));
             }
