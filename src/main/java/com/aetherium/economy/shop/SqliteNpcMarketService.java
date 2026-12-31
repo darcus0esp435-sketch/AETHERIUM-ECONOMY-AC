@@ -32,6 +32,19 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
 
     public void setPurchaseListener(Consumer<Purchase> listener) { this.purchaseListener = listener == null ? ignored -> {} : listener; }
 
+    @Override public List<ShopInfo> shops() throws SQLException {
+        List<ShopInfo> result = new ArrayList<>();
+        try (Connection c = storage.open(); PreparedStatement p = c.prepareStatement(
+                "SELECT shop_id,seller_uuid,owner_entity_id,base_price_ac,target_stock FROM npc_market_shops ORDER BY shop_id");
+             ResultSet r = p.executeQuery()) {
+            while (r.next()) {
+                result.add(new ShopInfo(r.getString(1), UUID.fromString(r.getString(2)),
+                        r.getString(3), r.getLong(4), r.getLong(5)));
+            }
+        }
+        return List.copyOf(result);
+    }
+
     public void initialize() throws SQLException {
         try (Connection c = storage.open(); var s = c.createStatement()) {
             s.executeUpdate("CREATE TABLE IF NOT EXISTS npc_market_shops (shop_id TEXT PRIMARY KEY, seller_uuid TEXT NOT NULL, owner_entity_id TEXT NOT NULL DEFAULT '', base_price_ac INTEGER NOT NULL CHECK(base_price_ac>0), target_stock INTEGER NOT NULL CHECK(target_stock>0))");
