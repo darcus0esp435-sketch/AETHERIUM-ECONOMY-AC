@@ -55,6 +55,42 @@ public final class SqliteNpcMarketService implements NpcMarketApi {
         ensureAccount(sellerAccount);
     }
 
+    @Override public void initializeCatalog(String shopId, java.util.Map<String, Long> basePrices, long initialStock) throws SQLException {
+        validateShop(shopId);
+        Objects.requireNonNull(basePrices);
+        if (initialStock < 0) throw new IllegalArgumentException("El stock inicial no puede ser negativo.");
+        try (Connection c = storage.open()) {
+            c.setAutoCommit(false);
+            try {
+                shop(c, shopId);
+                try (PreparedStatement stock = c.prepareStatement(
+                            "INSERT OR IGNORE INTO shop_stock(shop_id,item_key,quantity,updated_at) VALUES(?,?,?,?)");
+                     PreparedStatement price = c.prepareStatement(
+                            "INSERT INTO npc_market_item_prices(shop_id,item_key,base_price_ac) VALUES(?,?,?) ON CONFLICT(shop_id,item_key) DO UPDATE SET base_price_ac=excluded.base_price_ac");
+                     PreparedStatement metrics = c.prepareStatement(
+                            "INSERT OR IGNORE INTO npc_market_metrics(shop_id,item_key,demand_count,supply_count) VALUES(?,?,0,0)")) {
+                    long now = System.currentTimeMillis();
+                    for (var entry : basePrices.entrySet()) {
+                        String item = entry.getKey();
+                        Long base = entry.getValue();
+                        validateItem(item);
+                        if (base == null || base <= 0) throw new IllegalArgumentException("Precio base inválido para " + item + ".");
+                        stock.setString(1, shopId); stock.setString(2, item); stock.setLong(3, initialStock); stock.setLong(4, now); stock.addBatch();
+                        price.setString(1, shopId); price.setString(2, item); price.setLong(3, base); price.addBatch();
+                        metrics.setString(1, shopId); metrics.setString(2, item); metrics.addBatch();
+                    }
+                    stock.executeBatch(); price.executeBatch(); metrics.executeBatch();
+                }
+                c.commit();
+            } catch (Exception ex) {
+                c.rollback();
+                if (ex instanceof SQLException sql) throw sql;
+                if (ex instanceof RuntimeException runtime) throw runtime;
+                throw new SQLException("No se pudo inicializar el catálogo.", ex);
+            } finally { c.setAutoCommit(true); }
+        }
+    }
+
     @Override public void setItemBasePrice(String shopId, String itemKey, long basePriceAc) throws SQLException {
         validateShop(shopId); validateItem(itemKey);
         if (basePriceAc <= 0) throw new IllegalArgumentException("El precio base debe ser positivo.");
