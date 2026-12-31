@@ -77,19 +77,18 @@ public final class AetheriumEconomyPlugin extends JavaPlugin {
         long basePrice = Math.max(1L, getConfig().getLong("shops.vanilla.base-price-ac", 1L));
         long initialStock = Math.max(0L, getConfig().getLong("shops.vanilla.initial-stock", targetStock));
         npcMarket.registerShop(shopId, treasury, "", basePrice, targetStock);
-        java.util.Map<String, Long> existing = npcMarket.stockSnapshot(shopId);
         var configuredPrices = getConfig().getConfigurationSection("shops.vanilla.item-prices");
-        int registered = 0;
+        java.util.Map<String, Long> prices = new java.util.LinkedHashMap<>();
         for (Material material : Material.values()) {
             if (!material.isItem() || material.isAir()) continue;
             String key = material.name();
-            if (!existing.containsKey(key)) npcMarket.setStock(shopId, key, initialStock);
             long price = configuredPrices != null && configuredPrices.contains(key)
                     ? configuredPrices.getLong(key, defaultVanillaPrice(material))
                     : defaultVanillaPrice(material);
-            npcMarket.setItemBasePrice(shopId, key, Math.max(1L, price));
-            registered++;
+            prices.put(key, Math.max(1L, price));
         }
+        npcMarket.initializeCatalog(shopId, prices, initialStock);
+        int registered = prices.size();
         getLogger().info("Catálogo vanilla preparado: " + registered + " artículos en " + shopId + ".");
     }
 
